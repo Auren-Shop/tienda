@@ -86,8 +86,13 @@
             text-align: center;
         }
         .watch-card {
+            position: relative;
             display: flex;
             flex-direction: column;
+            width: 100%;
+            max-width: 260px;
+            aspect-ratio: 1 / 1;
+            margin-inline: auto;
             overflow: hidden;
             border: 1px solid rgba(91,76,51,.15);
             background: #fffaf1;
@@ -111,8 +116,13 @@
             object-fit: contain;
         }
         .watch-product-image {
-            aspect-ratio: 9 / 10;
-            padding: 10px;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            aspect-ratio: auto;
+            padding: 0;
+            object-fit: cover;
         }
         .watch-image {
             height: 200px;
@@ -121,7 +131,17 @@
             letter-spacing: .18em;
             text-transform: uppercase;
         }
-        .watch-info { min-height: 5.5rem; flex: 1; padding: 1.1rem 1.2rem 1.25rem; background: #141a1a; }
+        .watch-info {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 1;
+            min-height: 0;
+            flex: none;
+            padding: .8rem 1rem 1rem;
+            background: rgba(20,26,26,.88);
+        }
         .watch-name { color: #c6c4bf; font-size: .9rem; font-weight: 600; }
         .watch-price { margin-top: .45rem; color: #fffaf1; font-size: .85rem; font-weight: 700; }
         #modal {
@@ -230,6 +250,31 @@
         .modal-actions button:first-child:hover { background: #725a32; }
         .modal-actions button:last-child { color: #211f1b; }
         .modal-actions button:last-child:hover { background: #e9e2d6; }
+        .catalog-brand {
+            display: flex;
+            flex-direction: column;
+            gap: .1rem;
+            color: #211f1b;
+            text-decoration: none;
+        }
+        .catalog-brand-kicker {
+            color: #8a6f3e;
+            font-size: .58rem;
+            font-weight: 700;
+            letter-spacing: .24em;
+            line-height: 1;
+        }
+        .catalog-brand-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: .015em;
+            line-height: .95;
+        }
+        .catalog-brand-title span { color: #8a6f3e; }
+        @media (max-width: 640px) {
+            .catalog-brand-title { font-size: 1.7rem; }
+        }
         @media (max-width: 640px) {
             #modal { height: auto; max-height: calc(100vh - 1rem); overflow-y: auto; }
             .modal-layout { height: auto; grid-template-columns: minmax(0, 1fr); }
@@ -249,13 +294,20 @@
 <body class="antialiased">
     <header class="border-b border-[#5b4c32]/15 bg-[#e9e2d6]">
         <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-4 py-4 sm:px-6 lg:px-8">
-            <a href="index.html" class="font-sans text-xl font-extrabold uppercase tracking-[.18em] text-[#211f1b]">Bijouterie<span class="text-[#716b61]">.</span></a>
+            <a href="index.html" class="catalog-brand" aria-label="Auren, colección de bijouterie">
+                <span class="catalog-brand-kicker">Colección Auren</span>
+                <span class="catalog-brand-title">Bijouterie<span>.</span></span>
+            </a>
             <div class="ml-auto flex items-center gap-3">
                 <a href="carrito.html" aria-label="Carrito de compras" class="relative rounded-full border border-[#5b4c32]/30 bg-white/40 p-2.5 transition-colors hover:border-[#8a6f3e] hover:bg-white/70">
                     <img src="icon-carrito.png" class="h-5 w-5" alt="">
                     <span id="agregar-carrito" class="absolute -right-1 -top-1 min-w-5 rounded-full bg-[#8a6f3e] px-1 text-center text-[10px] font-bold leading-5 text-white" aria-live="polite">0</span>
                 </a>
-                <a href="index.html" class="hidden rounded-3xl border border-[#5b4c32]/30 px-4 py-2 text-sm font-semibold text-[#211f1b] transition hover:text-[#8a6f3e] sm:block">Volver a la tienda</a>
+                <a href="index.html" aria-label="Volver a la tienda" title="Volver a la tienda" class="hidden h-11 w-11 items-center justify-center rounded-full border border-[#8a6f3e]/45 bg-[#fffaf1] p-0 text-[#725a32] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-black hover:bg-black hover:text-white hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a6f3e] sm:inline-flex">
+                    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="h-5 w-5">
+                        <path d="M12.5 4.5 7 10l5.5 5.5M7.5 10H17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
             </div>
         </div>
         <section class="catalog-hero">
@@ -278,7 +330,7 @@
                 <p class="mt-3 max-w-xl text-sm leading-relaxed text-[#716b61]">Explorá aros, collares, pulseras y más.</p>
             </div>
 
-            <div class="grid grid-cols-3 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div class="grid grid-cols-2 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 <article class="tarjeta watch-card" 
                 data-id="bijouterie-aros-clasicos" 
                 data-categoria="Joyas y Bijouterie" 
@@ -289,7 +341,7 @@
                 data-marca="AUREN" 
                 data-detalles="Un set, infinitas combinaciones. Argollas plateadas con acabados lisos, trenzados y con perlas. El complemento ideal para usar solos o en capas..">
                     <img src="aros.jpeg" alt="Aros clásicos" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Aros clásicos con forma de C</p><p class="watch-price">$6.000 ARS</p></div>
+                    <div class="watch-info"><p class="watch-name">Aros clásicos con forma de C</p><p class="watch-price text-base">$6,000</p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -302,7 +354,7 @@
                 data-marca="AUREN" 
                 data-detalles="Set de argollas plateadas. Una selección moderna que combina argollas anchas de acabado espejo, diseños trenzados tipo eslabón y aros finos texturados..">
                     <img src="aros-1.jpeg" alt="Aros clásicos" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Aros de aceros inoxidable</p><p class="watch-price">$6.000 ARS</p></div>
+                    <div class="watch-info"><p class="watch-name">Aros de aceros inoxidable</p><p class="watch-price text-base">$6,000</p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -315,7 +367,7 @@
                 data-marca="AUREN" 
                 data-detalles="Set de aros plateados de diseño escultural. Una selección de tendencia con formas orgánicas, estilo gota y argollas gruesas de acabado espejo..">
                     <img src="aros-2.jpeg" alt="Pulsera" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Aros modernos</p><p class="watch-price">$6.000 ARS</p></div>
+                    <div class="watch-info"><p class="watch-name">Aros modernos</p><p class="watch-price text-base">$6,000</p></div>
                 </article>
                
                 <article class="tarjeta watch-card" 
@@ -328,7 +380,7 @@
                 data-marca="AUREN" 
                 data-detalles="Set de aros plateados chunky con volumen. Una selección moderna de diseño escultural que reúne piezas en forma de gota, huggies anchos y curvas orgánicas de acabado espejo.">
                     <img src="aros-4.jpeg" alt="Set de joyas" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Aros de diseño</p><p class="watch-price">$3.000 ARS</p></div>
+                    <div class="watch-info"><p class="watch-name">Aros de diseño</p><p class="watch-price text-base">$3,000</p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -341,7 +393,7 @@
                 data-marca="AUREN" 
                 data-detalles="Sets de hoops plateados combinados. Una colección súper completa que reúne diseños lisos de acabado espejo, aros trenzados, texturados y modelos con perlas..">
                     <img src="aros-5.jpeg" alt="Joya dorada" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Aros de aceros inoxidable</p><p class="watch-price">$6.000 ARS</p></div>
+                    <div class="watch-info"><p class="watch-name">Aros de aceros inoxidable</p><p class="watch-price text-base">$6,000</p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -354,7 +406,7 @@
                 data-marca="AUREN" 
                 data-detalles="Set de aros tipo joya con piedras brillantes. Una selección clásica y sofisticada de aros con cristales facetados en distintos tamaños y engarce plateado.">
                     <img src="aros-6.jpeg" alt="Joya plateada" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Aros de perlas</p><p class="watch-price">$4.000 ARS</p></div>
+                    <div class="watch-info"><p class="watch-name">Aros de perlas</p><p class="watch-price text-base">$4,000</p></div>
                 </article>
                 
                 <article class="tarjeta watch-card" 
@@ -367,7 +419,7 @@
                 data-marca="AUREN" 
                 data-detalles="Set de huggies plateados con textura. Una selección moderna de aros chunky que combina diseños lisos de acabado espejo.">
                     <img src="aros-7.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Aro de diseño</p><p class="watch-price">$3.000 ARS</p></div>
+                    <div class="watch-info"><p class="watch-name">Aro de diseño</p><p class="watch-price text-base">$3,000</p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -380,7 +432,7 @@
                 data-marca="AUREN" 
                 data-detalles="Set dorado con piedras brillantes. Combinación clásica de collar, pulsera, anillo y aros haciendo juego. Elegancia atemporal para elevar cualquier look..">
                     <img src="joyeria.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Set de joyas brillante</p><p class="watch-price">$20.000 ARS</p></div>
+                    <div class="watch-info"><p class="watch-name">Set de joyas brillante</p><p class="watch-price text-base">$20,000</p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -393,7 +445,7 @@
                 data-marca="AUREN" 
                 data-detalles="Cadena plateada con dije de corazón. Diseño delicado de eslabones finos con cierre regulable y un dije liso de acabado espejo con volumen..">
                     <img src="joyeria-3.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Collar corazon</p><p class="watch-price">$4.000 ARS</p></div>
+                    <div class="watch-info"><p class="watch-name">Collar corazon</p><p class="watch-price text-base">$4,000</p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -406,7 +458,7 @@
                 data-marca="AUREN" 
                 data-detalles="Cadena plateada con perla central. Diseño delicado de eslabones finos con pequeñas esferas metálicas intercaladas, cierre regulable y una perla blanca protagonista..">
                     <img src="joyeria-4.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Collar perlas</p><p class="watch-price">$5.000 ARS</p></div>
+                    <div class="watch-info"><p class="watch-name">Collar perlas</p><p class="watch-price text-base">$5,000</p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -419,7 +471,7 @@
                 data-marca="AUREN" 
                 data-detalles="Cadena plateada con dijes de mariposas. Diseño delicado de eslabones finos con cierre regulable y mariposas texturadas distribuidas a lo largo del frente..">
                     <img src="joyeria-5.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Collar mariposa</p><p class="watch-price">$4.000 ARS</p></div>
+                    <div class="watch-info"><p class="watch-name">Collar mariposa</p><p class="watch-price text-base">$4,000</p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -432,7 +484,7 @@
                 data-marca="AUREN" 
                 data-detalles="Cadena doble plateada con dije de corazón. Diseño regulable en capas que combina una tira fina con cuentas metálicas y otra de eslabones con un dije de corazón liso..">
                     <img src="joyeria-6.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Collar duo</p><p class="watch-price">$5.000 ARS</p></div>
+                    <div class="watch-info"><p class="watch-name">Collar duo</p><p class="watch-price text-base">$5,000</p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -445,7 +497,7 @@
                 data-marca="AUREN" 
                 data-detalles="Cadenita plateada con dije de estrella. Diseño minimalista de eslabones finos con cierre regulable y una estrella lisa integrada en el centro..">
                     <img src="joyeria-7.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Collar estrella</p><p class="watch-price">$4.000 ARS</p></div>
+                    <div class="watch-info"><p class="watch-name">Collar estrella</p><p class="watch-price text-base">$4,000</p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -454,21 +506,49 @@
                 data-imagen="" 
                 data-imagenes="" 
                 data-titulo="Accesorio especial" 
-                data-precios="$4.000" 
+                data-precios="$4,000" 
                 data-marca="AUREN" 
                 data-detalles="Pulsera plateada de eslabones Fígaro. Diseño clásico y versátil con eslabones alternados de acabado brillante y cadena extensora regulable con placa lisa.">
                     <img src="pulseria.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Pulsera de plata</p><p class="watch-price">$4.000 ARS</p></div>
+                    <div class="watch-info"><p class="watch-name">Pulsera de plata</p><p class="watch-price text-base">$4,000</p></div>
                 </article>
             </div>
         </section>
     </main>
 
-    <footer class="mt-10 border-t border-[#5b4c32]/15 bg-[#02090a]">
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-sm text-[#716b61] sm:px-6 lg:px-8">
-            <a href="index.html" class="font-bold text-slate-600">AUREN.</a>
-            <span class="text-slate-600">© 2026 Auren. Todos los derechos reservados.</span>
-            <a href="index.html" class="font-semibold text-[#8a6f3e] hover:text-[#725a32]">Volver a la tienda</a>
+    <footer class="mt-10 border-t border-white/10 bg-[#02090a] text-slate-700">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+            <div>
+                <span class="text-xl font-extrabold text-slate-600">AUREN<span class="text-[#a78e68]">.</span></span>
+                <p class="mt-3 text-sm text-slate-600">Tu tienda de accesorios de confianza. Estilo, calidad y buen precio.</p>
+            </div>
+            <div>
+                <h3 class="mb-3 font-semibold text-slate-600">Enlaces</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html" class="text-slate-600 transition-colors hover:text-[#725a32]">Inicio</a></li>
+                    <li><a href="index.html#catalogos" class="text-slate-600 transition-colors hover:text-[#725a32]">Categorías</a></li>
+                    <li><a href="index.html#destacados" class="text-slate-600 transition-colors hover:text-[#725a32]">Productos</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="mb-3 font-semibold text-slate-600">Ayuda</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html#newsletter-title" class="text-slate-600 transition-colors hover:text-[#725a32]">Envíos</a></li>
+                    <li><a href="index.html#newsletter-title" class="text-slate-600 transition-colors hover:text-[#725a32]">Devoluciones</a></li>
+                    <li><a href="index.html#newsletter-title" class="text-slate-600 transition-colors hover:text-[#725a32]">Contacto</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="mb-3 font-semibold text-slate-600">Seguinos</h3>
+                <div class="flex gap-3">
+                    <a href="#" aria-label="Instagram" class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-600 bg-white/5 text-slate-600 transition-colors hover:bg-[#725a32] hover:text-slate-950">IG</a>
+                    <a href="#" aria-label="Facebook" class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-600 bg-white/5 text-slate-600 transition-colors hover:bg-[#725a32] hover:text-slate-950">FB</a>
+                    <a href="#" aria-label="Twitter" class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-600 bg-white/5 text-slate-600 transition-colors hover:bg-[#725a32] hover:text-slate-950">X</a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-black/40 py-4 text-center text-sm text-slate-600">
+            © 2026 Tienda. Todos los derechos reservados.
         </div>
     </footer>
 

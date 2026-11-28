@@ -86,6 +86,11 @@
             text-align: center;
         }
         .watch-card {
+            position: relative;
+            width: 100%;
+            max-width: 260px;
+            aspect-ratio: 1 / 1;
+            margin-inline: auto;
             overflow: hidden;
             border: 1px solid rgba(91,76,51,.15);
             background: #fffaf1;
@@ -114,6 +119,25 @@
             text-transform: uppercase;
         }
         .watch-info { min-height: 5.5rem; padding: 1.1rem 1.2rem 1.25rem; background: #141a1a; }
+        .watch-product-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            aspect-ratio: auto;
+            padding: 0;
+            object-fit: cover;
+        }
+        .watch-info {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 1;
+            min-height: 0;
+            padding: .8rem 1rem 1rem;
+            background: rgba(20,26,26,.88);
+        }
         .watch-name { color: #c6c4bf; font-size: .9rem; font-weight: 600; }
         .watch-price { margin-top: .45rem; color: #fffaf1; font-size: .85rem; font-weight: 700; }
         .catalog-tab {
@@ -197,7 +221,21 @@
         .modal-description { margin-top: 1rem; color: #625d53; font-size: .82rem; line-height: 1.55; }
         .size-selector { margin-top: 1rem; }
         .size-selector[hidden] { display: none; }
-        .size-selector h3 { margin: 0 0 .55rem; color: var(--muted); font: 700 .65rem Montserrat, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+        .size-selector h3 {
+            display: inline-flex;
+            align-items: center;
+            min-height: 2.5rem;
+            margin: 0 0 .65rem;
+            padding: .55rem .75rem;
+            border: 1px solid rgba(138,111,62,.75);
+            border-radius: .45rem;
+            color: #725a32;
+            background: rgba(138,111,62,.08);
+            box-shadow: 0 0 0 1px rgba(138,111,62,.12), 0 0 16px rgba(138,111,62,.3);
+            font: 700 .7rem Montserrat, sans-serif;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
         .size-options { display: flex; flex-wrap: wrap; gap: .45rem; }
         .size-option { min-width: 2.75rem; height: 2.75rem; padding: 0 .7rem; border: 1px solid rgba(39, 39, 38, 0.5); border-radius: .35rem; color: var(--ivory); font-size: .75rem; font-weight: 700; background: #f3f3f2; }
         .size-option:hover { background: #201708; color: #e9e2d6;}
@@ -209,6 +247,31 @@
         .modal-actions button:first-child:disabled { cursor: not-allowed; opacity: .6; }
         .modal-actions button:last-child { color: #211f1b; }
         .modal-actions button:last-child:hover { background: #e9e2d6; }
+        .catalog-brand {
+            display: flex;
+            flex-direction: column;
+            gap: .1rem;
+            color: #211f1b;
+            text-decoration: none;
+        }
+        .catalog-brand-kicker {
+            color: #8a6f3e;
+            font-size: .58rem;
+            font-weight: 700;
+            letter-spacing: .24em;
+            line-height: 1;
+        }
+        .catalog-brand-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: .015em;
+            line-height: .95;
+        }
+        .catalog-brand-title span { color: #8a6f3e; }
+        @media (max-width: 640px) {
+            .catalog-brand-title { font-size: 1.7rem; }
+        }
         @media (max-width: 640px) {
             #modal { height: auto; max-height: calc(100vh - 1rem); overflow-y: auto; }
             .modal-layout { height: auto; grid-template-columns: minmax(0, 1fr); }
@@ -228,13 +291,20 @@
 <body class="antialiased">
     <header class="border-b border-[#5b4c32]/15 bg-[#e9e2d6]">
         <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-4 py-4 sm:px-6 lg:px-8">
-            <a href="index.html" class="font-sans text-xl font-extrabold uppercase tracking-[.18em] text-[#211f1b]">Indumentaria<span class="text-[#716b61]">.</span></a>
+            <a href="index.html" class="catalog-brand" aria-label="Auren, colección de indumentaria">
+                <span class="catalog-brand-kicker">Colección Auren</span>
+                <span class="catalog-brand-title">Indumentaria<span>.</span></span>
+            </a>
             <div class="ml-auto flex items-center gap-3">
                 <a href="carrito.html" aria-label="Carrito de compras" class="relative rounded-full border border-[#5b4c32]/30 bg-white/40 p-2.5 transition-colors hover:border-[#8a6f3e] hover:bg-white/70">
                     <img src="icon-carrito.png" class="h-5 w-5" alt="">
                     <span id="agregar-carrito" class="absolute -right-1 -top-1 min-w-5 rounded-full bg-[#8a6f3e] px-1 text-center text-[10px] font-bold leading-5 text-white" aria-live="polite">0</span>
                 </a>
-                <a href="index.html" class="hidden rounded-3xl border border-[#5b4c32]/30 px-4 py-2 text-sm font-semibold text-[#211f1b] transition hover:text-[#8a6f3e] sm:block">Volver a la tienda</a>
+                <a href="index.html" aria-label="Volver a la tienda" title="Volver a la tienda" class="hidden h-11 w-11 items-center justify-center rounded-full border border-[#8a6f3e]/45 bg-[#fffaf1] p-0 text-[#725a32] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-black hover:bg-black hover:text-white hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a6f3e] sm:inline-flex">
+                    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="h-5 w-5">
+                        <path d="M12.5 4.5 7 10l5.5 5.5M7.5 10H17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
             </div>
         </div>
         <section class="catalog-hero">
@@ -266,35 +336,35 @@
 
                     <article class="tarjeta watch-card" data-id="indumentaria-hombre-abrigo" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="" data-titulo="Remera de hombre" data-precios="$ 30.700" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Remera con cuello redondo color negra grisor con estampado de letras.">
                         <img src="remera-hombre-hugg.png" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">Remera de manga corta con estampado de letra</p><p class="watch-price border-x-0 border-y border-gray-300 text-center">$ 30.700</p></div>
+                        <div class="watch-info"><p class="watch-name">Remera HUGG</p><p class="watch-price border-gray-300 text-base">$ 30,700</p></div>
                     </article>
 
                     <article class="tarjeta watch-card" data-id="indumentaria-hombre-remera" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="" data-titulo="REMERAS" data-precios="$ 31.165" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Remera de manga corta con cuello redondo y estampado minimalista.">
                         <img src="remera-hombre-marron.png" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">Remera de manga corta con estampado minimalista</p><p class="watch-price border-x-0 border-y border-gray-300 text-center">$ 31.165</p></div>
+                        <div class="watch-info"><p class="watch-name">Oversize Marrón</p><p class="watch-price border-gray-300 text-base">$ 31,165</p></div>
                     </article>
 
                     <article class="tarjeta watch-card" data-id="indumentaria-hombre-abrigo" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="" data-titulo="REMERAS" data-precios="$ 38.450" data-marca="Auren" data-talles="S,M,L,XL" 
                     data-detalles="Remera Polo a raya, formal, ceremonial, elegante para salidas de noches y eventos especiales, con tela de textura suave y colores vibrantes.">
                         <img src="remera-hombre-con-cuello.png" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">Remera Polo, formal</p><p class="watch-price border-x-0 border-y border-gray-300 text-center">$ 38.450</p></div>
+                        <div class="watch-info"><p class="watch-name text-sm">Remera polo, formal</p><p class="watch-price border-gray-300 text-base">$ 38,450</p></div>
                     </article>
 
                     <article class="tarjeta watch-card" data-id="indumentaria-hombre-remera" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="" data-titulo="REMERAS" data-precios="$ 25.600" data-marca="Auren" data-talles="S,M,L,XL" 
                     data-detalles="Remera de bloques de color vintage, cuello redondeado, super a la moda, calidad de tela suave con colores vibrantes.">
                         <img src="remera-hombre-gris-black.png" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">Remera de bloques de color vintage</p><p class="watch-price border-x-0 border-y border-gray-300 text-center">$ 25.600</p></div>
+                        <div class="watch-info"><p class="watch-name">Raglan Gris</p><p class="watch-price border-gray-300 text-base">$ 25,600</p></div>
                     </article>
 
                     <article class="tarjeta watch-card" data-id="indumentaria-hombre-remera" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="" data-titulo="REMERAS" data-precios="$ 29.510" data-marca="Auren" data-talles="S,M,L,XL" 
                     data-detalles="Remeras casual de moda para hombre, cuello redondo de manga cortas, lavable a maquina, comoda en todo las estaciones e ideal para el uso diario, con tela de textura suave.">
                         <img src="remeras-hombres-rayas.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">Black grisor</p><p class="watch-price border-x-0 border-y border-gray-300 text-center">$ 29.510</p></div>
+                        <div class="watch-info"><p class="watch-name">Remra polo, casual</p><p class="watch-price border-gray-300 text-base">$ 29,510</p></div>
                     </article>
 
-                    <article class="tarjeta watch-card" data-id="indumentaria-hombre-remera" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="remeras-hombres-tres.jpeg" data-titulo="Set/3 Remeras" data-precios="$ 68.888" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Set de 3 remeras de manga corta con etiqueta casual. Tambien puedes conseguirla individualmente.">
-                        <img src="remeras-hombres-tres.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">pack / 3 remeras de manga corta</p><p class="watch-price border-x-0 border-y border-gray-300 text-center">$ 68.888</p></div>
+                    <article class="tarjeta watch-card" data-id="indumentaria-hombre-remera" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="remeras-hombres-tres.jpeg" data-titulo="Set/3 Remeras" data-precios="$ 15.000" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Set de 3 remeras de manga corta con etiqueta casual. Tambien puedes conseguirla individualmente.">
+                        <img src="remera-casual.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera lisa oscura</p><p class="watch-price border-gray-300 text-base">$ 15,000</p></div>
                     </article>
 
                     <article class="tarjeta watch-card" data-id="indumentaria-hombre-camisa" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="" data-titulo="Camisa clásica" data-precios="Precio a definir" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Completá la descripción, los talles disponibles, el material y el precio de esta prenda.">
@@ -321,26 +391,26 @@
 
             <section id="panel-mujer" role="tabpanel" aria-labelledby="tab-mujer" hidden>
                 <h3 class="sr-only">Ropa de mujer</h3>
-                <div class="grid grid-cols-3 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <div class="grid grid-cols-2 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 
-                    <article class="tarjeta watch-card" data-id="indumentaria-mujer-vestido" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="" data-titulo="Vestido de temporada" data-precios="Precio a definir" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Completá la descripción, los talles disponibles, el material y el precio de esta prenda.">
+                    <article class="tarjeta watch-card" data-id="indumentaria-mujer-vestido" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="" data-titulo="Remera Color Block Geométrica" data-precios="Precio a definir" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Elevá tu look diario con esta remera de diseño moderno y versátil. Confeccionada en un tejido suave y liviano de excelente caída.">
                         <img src="remera-mujer-ping-white.png" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">Remera de ajuste regular, blusa casual</p><p class="watch-price border-x-0 border-y border-gray-300 text-center">$ 22.623</p></div>
+                        <div class="watch-info"><p class="watch-name">Remera de ajuste regular</p><p class="watch-price border-gray-300 text-base">$ 22,623</p></div>
                     </article>
 
-                    <article class="tarjeta watch-card" data-id="indumentaria-mujer-vestido" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="" data-titulo="Vestido de temporada" data-precios="Precio a definir" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Completá la descripción, los talles disponibles, el material y el precio de esta prenda.">
-                        <img src="remeras-mujer-musculosa.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">Conjuto casual de 4 piezas, top ajustable</p><p class="watch-price border-x-0 border-y border-gray-300 text-center">$ 36.700</p></div>
+                    <article class="tarjeta watch-card" data-id="indumentaria-mujer-vestido" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="" data-titulo="Musculosas cortas (crop top)" data-precios="$17,000" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Musculosas de corte crop y cuello redondo, frescas y versátiles. Disponibles en tonos lisos neutros y versión a rayas, ideales para looks casuales de todos los días.">
+                        <img src="remera-negra.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera musculosa, oscura</p><p class="watch-price border-gray-300 text-base">$ 17,000</p></div>
                     </article>
 
-                    <article class="tarjeta watch-card" data-id="indumentaria-mujer-vestido" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="" data-titulo="Vestido de temporada" data-precios="Precio a definir" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Completá la descripción, los talles disponibles, el material y el precio de esta prenda.">
-                        <img src="remeras-mujer-musculosa-grisor.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">3 piezas/set, remera basicas casuales.</p><p class="watch-price border-x-0 border-y border-gray-300 text-center">$ 39.999</p></div>
+                    <article class="tarjeta watch-card" data-id="indumentaria-mujer-vestido" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="" data-titulo="Remeras con manga doblada (tonos neutros)" data-precios="$17,000" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Remeras de calce relajado y cuello redondo con detalle de manga corta doblada. Su paleta en gris oscuro, gris melange y negro las vuelve básicas, cómodas y fáciles de combinar.">
+                        <img src="remera-raya.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera a rayas</p><p class="watch-price border-gray-300 text-base">$ 17,000</p></div>
                     </article>
 
-                    <article class="tarjeta watch-card" data-id="indumentaria-mujer-vestido" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="" data-titulo="Vestido de temporada" data-precios="Precio a definir" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Completá la descripción, los talles disponibles, el material y el precio de esta prenda.">
-                        <img src="remeras-mujer-musculosa-rayas.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">Conjunto de 3 piezas, con manga dolma casual.</p><p class="watch-price border-x-0 border-y border-gray-300 text-center">$ 40.000</p></div>
+                    <article class="tarjeta watch-card" data-id="indumentaria-mujer-vestido" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="" data-titulo="Remeras con manga doblada (bordo, rayas y negro)" data-precios="$17,000" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Remeras de silueta suelta y cuello redondo con manga corta doblada. Combinan un tono bordo intenso con estampado a rayas y negro clásico para sumar un toque distintivo al guardarropa diario.">
+                        <img src="remera-bordo.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera Bordo</p><p class="watch-price border-gray-300 text-base">$ 17,000</p></div>
                     </article>
 
                     <article class="tarjeta watch-card" data-id="indumentaria-mujer-blusa" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="" data-titulo="Blusa clásica" data-precios="Precio a definir" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Completá la descripción, los talles disponibles, el material y el precio de esta prenda.">
@@ -367,11 +437,39 @@
         </section>
     </main>
 
-    <footer class="mt-10 border-t border-[#5b4c32]/15 bg-[#02090a]">
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-sm text-[#716b61] sm:px-6 lg:px-8">
-            <a href="index.html" class="font-bold text-slate-200">AUREN.</a>
-            <span>© 2026 Auren. Todos los derechos reservados.</span>
-            <a href="index.html" class="font-semibold text-[#8a6f3e] hover:text-[#725a32]">Volver a la tienda</a>
+    <footer class="mt-10 border-t border-white/10 bg-[#02090a] text-slate-700">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+            <div>
+                <span class="text-xl font-extrabold text-slate-600">AUREN<span class="text-[#a78e68]">.</span></span>
+                <p class="mt-3 text-sm text-slate-600">Tu tienda de accesorios de confianza. Estilo, calidad y buen precio.</p>
+            </div>
+            <div>
+                <h3 class="mb-3 font-semibold text-slate-600">Enlaces</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html" class="text-slate-600 transition-colors hover:text-[#725a32]">Inicio</a></li>
+                    <li><a href="index.html#catalogos" class="text-slate-600 transition-colors hover:text-[#725a32]">Categorías</a></li>
+                    <li><a href="index.html#destacados" class="text-slate-600 transition-colors hover:text-[#725a32]">Productos</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="mb-3 font-semibold text-slate-600">Ayuda</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html#newsletter-title" class="text-slate-600 transition-colors hover:text-[#725a32]">Envíos</a></li>
+                    <li><a href="index.html#newsletter-title" class="text-slate-600 transition-colors hover:text-[#725a32]">Devoluciones</a></li>
+                    <li><a href="index.html#newsletter-title" class="text-slate-600 transition-colors hover:text-[#725a32]">Contacto</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="mb-3 font-semibold text-slate-600">Seguinos</h3>
+                <div class="flex gap-3">
+                    <a href="#" aria-label="Instagram" class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-600 bg-white/5 text-slate-600 transition-colors hover:bg-[#725a32] hover:text-slate-950">IG</a>
+                    <a href="#" aria-label="Facebook" class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-600 bg-white/5 text-slate-600 transition-colors hover:bg-[#725a32] hover:text-slate-950">FB</a>
+                    <a href="#" aria-label="Twitter" class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-600 bg-white/5 text-slate-600 transition-colors hover:bg-[#725a32] hover:text-slate-950">X</a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-black/40 py-4 text-center text-sm text-slate-600">
+            © 2026 Tienda. Todos los derechos reservados.
         </div>
     </footer>
 

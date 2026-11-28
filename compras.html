@@ -297,7 +297,12 @@
         main [class~="text-[#f4d21f]"] { color: #8a6f3e !important; }
         main [class~="border-white/10"] { border-color: rgba(91,76,51,.15) !important; }
         .watch-card {
-            border-color: rgba(255,255,255,.14) !important;
+            position: relative;
+            width: 100%;
+            max-width: 260px;
+            aspect-ratio: 1 / 1;
+            margin-inline: auto;
+            border-color: rgba(240, 232, 232, 0.14) !important;
             background: #fffaf1 !important;
             box-shadow: 0 8px 24px rgba(55,45,30,.06);
         }
@@ -310,7 +315,26 @@
             border-color: rgba(255,255,255,.14);
             color: #716b61;
         }
-        .watch-info { background: #141a1a; }
+        .watch-product-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            max-width: none;
+            height: 100%;
+            aspect-ratio: auto;
+            padding: 0;
+            object-fit: cover;
+        }
+        .watch-info {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 1;
+            min-height: 0;
+            flex: none;
+            background: rgba(20,26,26,.88);
+        }
         .watch-name, .watch-price { color: #f3eee4; }
         #modal {
             border-color: rgba(138,111,62,.28);
@@ -342,6 +366,31 @@
         .modal-actions button:first-child:hover { background: #725a32; }
         .modal-actions button:last-child { color: #211f1b; }
         .modal-actions button:last-child:hover { color: #211f1b; background: #e9e2d6; }
+        .catalog-brand {
+            display: flex;
+            flex-direction: column;
+            gap: .1rem;
+            color: #211f1b;
+            text-decoration: none;
+        }
+        .catalog-brand-kicker {
+            color: #8a6f3e;
+            font-size: .58rem;
+            font-weight: 700;
+            letter-spacing: .24em;
+            line-height: 1;
+        }
+        .catalog-brand-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: .015em;
+            line-height: .95;
+        }
+        .catalog-brand-title span { color: #8a6f3e; }
+        @media (max-width: 640px) {
+            .catalog-brand-title { font-size: 1.7rem; }
+        }
         @media (prefers-reduced-motion: reduce) {
             .watch-card { transition: none; }
             .watch-card:hover { transform: none; }
@@ -352,13 +401,20 @@
 <body class="antialiased">
     <header class="border-b border-[#5b4c32]/15 bg-[#e9e2d6] backdrop-blur-xl">
         <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-4 py-4 sm:px-6 lg:px-8">
-            <a href="index.html" class="font-sans text-xl font-extrabold uppercase tracking-[.18em] text-[#211f1b]">Relojes<span class="text-[#716b61]">.</span></a>
+            <a href="index.html" class="catalog-brand" aria-label="Auren, colección de relojes">
+                <span class="catalog-brand-kicker">Colección Auren</span>
+                <span class="catalog-brand-title">Relojes<span>.</span></span>
+            </a>
             <div class="ml-auto flex items-center gap-3">
                 <a href="carrito.html" aria-label="Carrito de compras" class="relative rounded-full border border-[#5b4c32]/30 bg-white/40 p-2.5 transition-colors hover:border-[#8a6f3e] hover:bg-white/70">
                     <img src="icon-carrito.png" class="h-5 w-5" alt="">
                     <span id="agregar-carrito" class="absolute -right-1 -top-1 min-w-5 rounded-full bg-[#8a6f3e] px-1 text-center text-[10px] font-bold leading-5 text-white" aria-live="polite">0</span>
                 </a>
-                <a href="index.html" class="hidden rounded-3xl border border-[#5b4c32]/30 px-4 py-2 text-sm font-semibold text-[#211f1b] transition hover:text-[#8a6f3e] sm:block">Volver a la tienda</a>
+                <a href="index.html" aria-label="Volver a la tienda" title="Volver a la tienda" class="hidden h-11 w-11 items-center justify-center rounded-full border border-[#8a6f3e]/45 bg-[#fffaf1] p-0 text-[#725a32] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-black hover:bg-black hover:text-white hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a6f3e] sm:inline-flex">
+                    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="h-5 w-5">
+                        <path d="M12.5 4.5 7 10l5.5 5.5M7.5 10H17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
             </div>
         </div>
         <div class="w-full">
@@ -389,12 +445,12 @@
                 data-imagen="reloj-foto-1.png"
                 data-imagenes="reloj-foto-1.png"
                 data-titulo="Reloj clásico negro" 
-                data-precios="$18.000 ARS" 
+                data-precios="$18,000 ARS" 
                 data-marca="AUREN"
                 data-detalles="Diseño unisex de inspiración minimalista, con esfera limpia y una correa cómoda para acompañarte todos los días. Su estilo sobrio combina fácilmente con looks casuales o más formales.">
                      
                     <img src="reloj-foto-1.png" class="watch-product-image" alt="Reloj clásico negro">
-                    <div class="watch-info"><p class="watch-name">Reloj de cuarzo unisex versatil</p><p class="watch-price">$18.000 ARS</p></div>
+                    <div class="watch-info"><p class="watch-name">Reloj de cuarzo unisex</p><p class="watch-price text-base">$18,000</p></div>
                 </article>
 
 
@@ -402,23 +458,23 @@
                 data-imagen="reloj-mujer-3.jpeg"
                 data-imagenes="reloj-mujer-3.jpeg"
                 data-titulo="Reloj inteligente" 
-                data-precios="$20.000 ARS" 
+                data-precios="$20,000 ARS" 
                 data-marca="AUREN"
                 data-detalles="Reloj inteligente y líneas delicadas para elevar cualquier conjunto. Una pieza luminosa pensada para ocasiones especiales y para sumar un toque refinado a tu estilo diario.">
 
                     <img src="reloj-mujer-3.jpeg" class="watch-product-image" alt="Reloj dorado elegante">
-                    <div class="watch-info"><p class="watch-name">Reloj inteligente deportivo</p><p class="watch-price">$20.000 ARS</p></div>
+                    <div class="watch-info"><p class="watch-name">Reloj inteligente</p><p class="watch-price text-base">$20,000</p></div>
                 </article>
 
 
                 <article class="tarjeta watch-card"
                 data-titulo="Reloj inteligente" 
-                data-precios="$20.000 ARS" 
+                data-precios="$20,000 ARS" 
                 data-marca="AUREN"
                 data-detalles="La expresión más pura del diseño funcional: una esfera equilibrada, proporciones livianas y un acabado fácil de combinar. Perfecto para una estética simple y actual.">
 
                     <img src="reloj-negro.png" class="watch-product-image" alt="Reloj inteligente">
-                    <div class="watch-info"><p class="watch-name">Reloj inteligente deportivo</p><p class="watch-price">$20.000 ARS</p></div>
+                    <div class="watch-info"><p class="watch-name">Reloj inteligente deportivo</p><p class="watch-price text-base">$20,000</p></div>
                 </article>
 
 
@@ -426,12 +482,12 @@
                 data-imagen="reloj-mujer-2.png"
                 data-imagenes="reloj-mujer-2.png,relo-mujer-dorado.jpeg,reloj-mujer-utilidad.jpeg"
                 data-titulo="Reloj deportivo" 
-                data-precios="$18.000 ARS" 
+                data-precios="$18,000 ARS" 
                 data-marca="AUREN"
                 data-detalles="Una opción cómoda y resistente para acompañar tus jornadas activas. Su diseño deportivo mantiene una apariencia cuidada sin perder practicidad.">
 
                     <img src="reloj-mujer-2.png" class="watch-product-image" alt="Reloj deportivo">
-                    <div class="watch-info"><p class="watch-name">Reloj deportivo</p><p class="watch-price">$18.000 ARS</p></div>
+                    <div class="watch-info"><p class="watch-name">Reloj deportivo</p><p class="watch-price text-base">$18,000</p></div>
                 </article>
 
 
@@ -439,12 +495,12 @@
                 data-imagen="reloj-inteligente-h.png"
                 data-imagenes="reloj-inteligente-h.png,maya-metalica-utilidad.jpeg,maya-metalica-detalles.jpeg"
                 data-titulo="Reloj con malla metálica" 
-                data-precios="$30.000 ARS" 
+                data-precios="$30,000 ARS" 
                 data-marca="AUREN"
                 data-detalles="Su malla metálica aporta un ajuste cómodo y un perfil moderno. Un reloj sobrio y urbano, pensado para pasar del trabajo a una salida sin cambiar de accesorio.">
                      
                     <img src="reloj-inteligente-h.png" class="watch-product-image" alt="Reloj con malla metálica">
-                    <div class="watch-info"><p class="watch-name">Reloj con malla metálica</p><p class="watch-price">$30.000 ARS</p></div>
+                    <div class="watch-info"><p class="watch-name">Reloj con malla metálica</p><p class="watch-price text-base">$30,000</p></div>
                 </article>
 
 
@@ -452,29 +508,29 @@
                 data-imagen="reloj-aluminio.jpeg"
                 data-imagenes="reloj-aluminio.jpeg"
                 data-titulo="Reloj clásico marrón" 
-                data-precios="$30.000 ARS" 
+                data-precios="$30,000 ARS" 
                 data-marca="AUREN"
                 data-detalles="Una interpretación cálida del reloj clásico, con carácter atemporal y una presencia elegante. Su tono marrón funciona especialmente bien con prendas neutras y tonos tierra.">
 
                     <img src="reloj-aluminio.jpeg" alt="Reloj clásico marrón" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Reloj clásico marrón</p><p class="watch-price">$30.000 ARS</p></div>
+                    <div class="watch-info"><p class="watch-name">Reloj clásico marrón</p><p class="watch-price text-base">$30,000</p></div>
                 </article>
 
 
                 <article class="tarjeta watch-card"
                 data-titulo="Reloj ejecutivo" 
-                data-precios="$00.000 ARS" 
+                data-precios="$39,920 ARS" 
                 data-marca="AUREN"
                 data-detalles="Una pieza de líneas precisas y presencia distinguida. Diseñada para completar una imagen profesional con un detalle discreto, elegante y fácil de llevar.">
 
                     <img src="reloj-azul.png" alt="Reloj ejecutivo" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name text-green-500">Proximamente disponible</p><p class="watch-price">ARS</p></div>
+                    <div class="watch-info"><p class="watch-name text-green-500">Proximamente disponible</p><p class="watch-price text-base">$39,920</p></div>
                 </article>
 
 
                 <article class="tarjeta watch-card"
                 data-titulo="Reloj negro mate" 
-                data-precios="$00.000 ARS" 
+                data-precios="$00,000 ARS" 
                 data-marca="AUREN"
                 data-detalles="Su acabado negro mate le da una estética moderna y contundente. Un diseño fácil de combinar, ideal para quienes prefieren accesorios sobrios con mucha personalidad.">
 
@@ -485,7 +541,7 @@
 
                 <article class="tarjeta watch-card"
                 data-titulo="Reloj vintage" 
-                data-precios="$00.000 ARS" 
+                data-precios="$00,000 ARS" 
                 data-marca="AUREN"
                 data-detalles="Inspirado en la relojería clásica, combina encanto retro con una lectura actual. Un accesorio con identidad para sumar historia y estilo a tus combinaciones.">
 
@@ -496,7 +552,7 @@
 
                 <article class="tarjeta watch-card"
                 data-titulo="Reloj de cuero negro" 
-                data-precios="$00.000 ARS" 
+                data-precios="$00,000 ARS" 
                 data-marca="AUREN"
                 data-detalles="La textura del cuero negro y su diseño limpio crean una pieza cómoda, elegante y duradera. Una elección segura para usar todos los días.">
 
@@ -507,7 +563,7 @@
 
                 <article class="tarjeta watch-card"
                 data-titulo="Reloj clásico azul" 
-                data-precios="$00.000 ARS" 
+                data-precios="$00,000 ARS" 
                 data-marca="AUREN"
                 data-detalles="El tono azul suma profundidad a una silueta clásica y versátil. Una alternativa fresca para quienes quieren salir de los neutros sin perder elegancia.">
 
@@ -552,38 +608,38 @@
         </section>
     </main>
 
-    <footer class="bg-white border-t border-white/10 text-slate-300 mt-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+    <footer class="mt-10 border-t border-white/10 bg-[#02090a] text-slate-700">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
             <div>
-                <span class="text-xl font-extrabold text-slate-700">AUREN<span class="text-brand-300">.</span></span>
-                <p class="mt-3 text-sm text-slate-700">Tu tienda de accesorios de confianza. Estilo, calidad y buen precio.</p>
+                <span class="text-xl font-extrabold text-slate-600">AUREN<span class="text-[#a78e68]">.</span></span>
+                <p class="mt-3 text-sm text-slate-600">Tu tienda de accesorios de confianza. Estilo, calidad y buen precio.</p>
             </div>
             <div>
-                <h3 class="mb-3 font-semibold text-slate-700">Enlaces</h3>
+                <h3 class="mb-3 font-semibold text-slate-600">Enlaces</h3>
                 <ul class="space-y-2 text-sm">
-                    <li><a href="#" class="text-slate-700 transition-colors hover:text-slate-700">Inicio</a></li>
-                    <li><a href="#catalogos" class="text-slate-700 transition-colors hover:text-slate-700">Categorías</a></li>
-                    <li><a href="#destacados" class="text-slate-700 transition-colors hover:text-slate-700">Productos</a></li>
+                    <li><a href="index.html" class="text-slate-600 transition-colors hover:text-[#725a32]">Inicio</a></li>
+                    <li><a href="index.html#catalogos" class="text-slate-600 transition-colors hover:text-[#725a32]">Categorías</a></li>
+                    <li><a href="index.html#destacados" class="text-slate-600 transition-colors hover:text-[#725a32]">Productos</a></li>
                 </ul>
             </div>
             <div>
-                <h3 class="mb-3 font-semibold text-slate-700">Ayuda</h3>
+                <h3 class="mb-3 font-semibold text-slate-600">Ayuda</h3>
                 <ul class="space-y-2 text-sm">
-                    <li><a href="#" class="text-slate-700 transition-colors hover:text-slate-700">Envíos</a></li>
-                    <li><a href="#" class="text-slate-700 transition-colors hover:text-slate-700">Devoluciones</a></li>
-                    <li><a href="#" class="text-slate-700 transition-colors hover:text-slate-700">Contacto</a></li>
+                    <li><a href="index.html#newsletter-title" class="text-slate-600 transition-colors hover:text-[#725a32]">Envíos</a></li>
+                    <li><a href="index.html#newsletter-title" class="text-slate-600 transition-colors hover:text-[#725a32]">Devoluciones</a></li>
+                    <li><a href="index.html#newsletter-title" class="text-slate-600 transition-colors hover:text-[#725a32]">Contacto</a></li>
                 </ul>
             </div>
             <div>
-                <h3 class="mb-3 font-semibold text-slate-700">Seguinos</h3>
+                <h3 class="mb-3 font-semibold text-slate-600">Seguinos</h3>
                 <div class="flex gap-3">
-                    <a href="#" aria-label="Instagram" class="text-slate-700 h-9 w-9 flex items-center justify-center rounded-full bg-white/5 border border-slate-600 hover:bg-brand-500 hover:text-slate-950 transition-colors">IG</a>
-                    <a href="#" aria-label="Facebook" class="text-slate-700 h-9 w-9 flex items-center justify-center rounded-full bg-white/5 border border-slate-600 hover:bg-brand-500 hover:text-slate-950 transition-colors">FB</a>
-                    <a href="#" aria-label="Twitter" class="text-slate-700 h-9 w-9 flex items-center justify-center rounded-full bg-white/5 border border-slate-600 hover:bg-brand-500 hover:text-slate-950 transition-colors">X</a>
+                    <a href="#" aria-label="Instagram" class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-600 bg-white/5 text-slate-600 transition-colors hover:bg-[#725a32] hover:text-slate-950">IG</a>
+                    <a href="#" aria-label="Facebook" class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-600 bg-white/5 text-slate-600 transition-colors hover:bg-[#725a32] hover:text-slate-950">FB</a>
+                    <a href="#" aria-label="Twitter" class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-600 bg-white/5 text-slate-600 transition-colors hover:bg-[#725a32] hover:text-slate-950">X</a>
                 </div>
             </div>
         </div>
-        <div class="border-t border-slate-800 py-4 text-center text-xs text-slate-700">
+        <div class="border-t border-black/40 py-4 text-center text-sm text-slate-600">
             © 2026 Tienda. Todos los derechos reservados.
         </div>
     </footer>
