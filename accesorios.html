@@ -138,6 +138,19 @@
         }
         .watch-name { color: #29261f; font-size: .9rem; font-weight: 600; }
         .watch-price { margin-top: .45rem; color: #725a32; font-size: .85rem; font-weight: 700; }
+        .watch-price span { font-weight: 400; }
+        .catalog-tab {
+            position: relative;
+            border: 1px solid #000;
+            border-radius: .75rem;
+            background: #000;
+            padding: .65rem 1rem;
+            color: #fffaf1;
+            transition: border-color .2s ease, background-color .2s ease;
+        }
+        .catalog-tab:hover { background: #5b4c32; border-color: #5b4c32; }
+        .catalog-tab[aria-selected="true"] { border-color: #8a6f3e; }
+        .catalog-tab:focus-visible { outline: 2px solid #8a6f3e; outline-offset: 4px; }
         #modal {
             position: fixed;
             inset: 0;
@@ -317,66 +330,29 @@
     </header>
 
     <main>
-        <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-            <div class="mb-10 border-b border-[#5b4c32]/15 pb-6">
-                <p class="mb-3 text-xs font-bold uppercase tracking-[.25em] text-[#8a6f3e]">Colección de joyas y bijouterie</p>
-                <h2 class="text-4xl font-bold leading-none text-[#211f1b] sm:text-5xl">Elegí tu próximo accesorio</h2>
-                <p class="mt-3 max-w-xl text-sm leading-relaxed text-[#716b61]">Explorá aros, collares, pulseras y más.</p>
+
+        <div class="mx-auto mb-8 mt-10 max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="">
+                <h2 class="flex items-center gap-2 text-2xl font-semibold text-[#211f1b] sm:text-3xl">
+                    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="h-5 w-5 text-[#8a6f3e]">
+                        <path d="M6 3.5h8L18 8l-8 9-8-9 4-4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                        <path d="M2 8h16M6 3.5 4 8l6 9 6-9-2-4.5M7 8l3 9 3-9" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+                    </svg>
+                    Detalles que hablan de vos
+                </h2>
+                <p class="mt-2 max-w-xl text-sm leading-relaxed text-[#716b61]">Collares, aros y anillos para darle tu sello a cada look.</p>
             </div>
+        </div>
 
-            <div class="grid grid-cols-2 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-               
-                <article class="tarjeta watch-card" 
-                data-id="bijouterie-set-joyas" 
-                data-categoria="Joyas y Bijouterie" 
-                data-imagen="" 
-                data-imagenes="" 
-                data-titulo="Set de joyas" 
-                data-precios="$3.000" 
-                data-marca="AUREN" 
-                data-detalles="Set de aros plateados chunky con volumen. Una selección moderna de diseño escultural que reúne piezas en forma de gota, huggies anchos y curvas orgánicas de acabado espejo.">
-                    <img src="aros-4.jpeg" alt="Set de joyas" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Aros de diseño</p><p class="watch-price text-base">$3,000</p></div>
-                </article>
+        <div class="mx-auto mb-8 flex w-full max-w-7xl flex-wrap gap-4 px-4 sm:px-6 lg:px-8 border-b border-[#5b4c32]/40 border-t border-[#5b4c32]/40 pb-6 pt-6" role="tablist" aria-label="Categorías de accesorios">
+            <button id="tab-collares" class="catalog-tab text-sm font-bold" type="button" role="tab" aria-selected="true" aria-controls="panel-collares" tabindex="0">Collares</button>
+            <button id="tab-aros" class="catalog-tab text-sm font-bold" type="button" role="tab" aria-selected="false" aria-controls="panel-aros" tabindex="-1">Aros</button>
+            <button id="tab-anillos" class="catalog-tab text-sm font-bold" type="button" role="tab" aria-selected="false" aria-controls="panel-anillos" tabindex="-1">Anillos</button>
+        </div>
 
-                <article class="tarjeta watch-card" 
-                data-id="bijouterie-joya-dorada" 
-                data-categoria="Joyas y Bijouterie" 
-                data-imagen="" 
-                data-imagenes="" 
-                data-titulo="Joya dorada" 
-                data-precios="$6.000" 
-                data-marca="AUREN" 
-                data-detalles="Sets de hoops plateados combinados. Una colección súper completa que reúne diseños lisos de acabado espejo, aros trenzados, texturados y modelos con perlas..">
-                    <img src="aros-5.jpeg" alt="Joya dorada" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Aros de aceros inoxidable</p><p class="watch-price text-base">$6,000</p></div>
-                </article>
+        <section id="panel-collares" role="tabpanel" aria-labelledby="tab-collares" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
 
-                <article class="tarjeta watch-card" 
-                data-id="bijouterie-joya-plateada" 
-                data-categoria="Joyas y Bijouterie" 
-                data-imagen="" 
-                data-imagenes="" 
-                data-titulo="Joya plateada" 
-                data-precios="$4.000" 
-                data-marca="AUREN" 
-                data-detalles="Set de aros tipo joya con piedras brillantes. Una selección clásica y sofisticada de aros con cristales facetados en distintos tamaños y engarce plateado.">
-                    <img src="aros-6.jpeg" alt="Joya plateada" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Aros de perlas</p><p class="watch-price text-base">$4,000</p></div>
-                </article>
-                
-                <article class="tarjeta watch-card" 
-                data-id="bijouterie-accesorio-especial" 
-                data-categoria="Joyas y Bijouterie" 
-                data-imagen="" 
-                data-imagenes="" 
-                data-titulo="Accesorio especial" 
-                data-precios="$3.000" 
-                data-marca="AUREN" 
-                data-detalles="Set de huggies plateados con textura. Una selección moderna de aros chunky que combina diseños lisos de acabado espejo.">
-                    <img src="aros-7.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Aro de diseño</p><p class="watch-price text-base">$3,000</p></div>
-                </article>
+            <div class="grid grid-cols-2 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">                
 
                 <article class="tarjeta watch-card" 
                 data-id="bijouterie-accesorio-especial" 
@@ -387,8 +363,8 @@
                 data-precios="$20.000" 
                 data-marca="AUREN" 
                 data-detalles="Set dorado con piedras brillantes. Combinación clásica de collar, pulsera, anillo y aros haciendo juego. Elegancia atemporal para elevar cualquier look..">
-                    <img src="joyeria.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Set de joyas brillante</p><p class="watch-price text-base">$20,000</p></div>
+                    <img src="collar-oro-caja.jpeg" alt="Accesorio especial" class="watch-product-image">
+                    <div class="watch-info"><p class="watch-name">Set de joyas brillante</p><p class="watch-price text-base text-gray-900">$20,000 <span class="text-gray-400">ARS</span></p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -401,7 +377,7 @@
                 data-marca="AUREN" 
                 data-detalles="Cadena plateada con dije de corazón. Diseño delicado de eslabones finos con cierre regulable y un dije liso de acabado espejo con volumen..">
                     <img src="joyeria-3.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Collar corazon</p><p class="watch-price text-base">$4,000</p></div>
+                    <div class="watch-info"><p class="watch-name">Collar corazon</p><p class="watch-price text-base text-gray-900">$4,000 <span class="text-gray-400">ARS</span></p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -414,7 +390,7 @@
                 data-marca="AUREN" 
                 data-detalles="Cadena plateada con perla central. Diseño delicado de eslabones finos con pequeñas esferas metálicas intercaladas, cierre regulable y una perla blanca protagonista..">
                     <img src="joyeria-4.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Collar perlas</p><p class="watch-price text-base">$5,000</p></div>
+                    <div class="watch-info"><p class="watch-name">Collar perlas</p><p class="watch-price text-base text-gray-900">$5,000 <span class="text-gray-400">ARS</span></p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -426,8 +402,8 @@
                 data-precios="$4.000" 
                 data-marca="AUREN" 
                 data-detalles="Cadena plateada con dijes de mariposas. Diseño delicado de eslabones finos con cierre regulable y mariposas texturadas distribuidas a lo largo del frente..">
-                    <img src="joyeria-5.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Collar mariposa</p><p class="watch-price text-base">$4,000</p></div>
+                    <img src="collar-mariposa.jpeg" alt="Accesorio especial" class="watch-product-image">
+                    <div class="watch-info"><p class="watch-name">Collar mariposa</p><p class="watch-price text-base text-gray-900">$4,000 <span class="text-gray-400">ARS</span></p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -440,7 +416,7 @@
                 data-marca="AUREN" 
                 data-detalles="Cadena doble plateada con dije de corazón. Diseño regulable en capas que combina una tira fina con cuentas metálicas y otra de eslabones con un dije de corazón liso..">
                     <img src="joyeria-6.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Collar duo</p><p class="watch-price text-base">$5,000</p></div>
+                    <div class="watch-info"><p class="watch-name">Collar duo</p><p class="watch-price text-base text-gray-900">$5,000 <span class="text-gray-400">ARS</span></p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -452,8 +428,8 @@
                 data-precios="$4.000" 
                 data-marca="AUREN" 
                 data-detalles="Cadenita plateada con dije de estrella. Diseño minimalista de eslabones finos con cierre regulable y una estrella lisa integrada en el centro..">
-                    <img src="joyeria-7.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Collar estrella</p><p class="watch-price text-base">$4,000</p></div>
+                    <img src="collar-estrella.jpeg" alt="Accesorio especial" class="watch-product-image">
+                    <div class="watch-info"><p class="watch-name">Collar estrella</p><p class="watch-price text-base text-gray-900">$4,000 <span class="text-gray-400">ARS</span></p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -466,10 +442,30 @@
                 data-marca="AUREN" 
                 data-detalles="Pulsera plateada de eslabones Fígaro. Diseño clásico y versátil con eslabones alternados de acabado brillante y cadena extensora regulable con placa lisa.">
                     <img src="pulseria.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Pulsera de plata</p><p class="watch-price text-base">$4,000</p></div>
+                    <div class="watch-info"><p class="watch-name">Pulsera de plata</p><p class="watch-price text-base text-gray-900">$4,000 <span class="text-gray-400">ARS</span></p></div>
                 </article>
 
+            </div>
+        </section>
+
+        <section id="panel-aros" role="tabpanel" aria-labelledby="tab-aros" hidden class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+
+            <div class="grid grid-cols-2 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+
                 <article class="tarjeta watch-card" 
+                data-id="bijouterie-joya-plateada" 
+                data-categoria="Joyas y Bijouterie" 
+                data-imagen="" 
+                data-imagenes="" 
+                data-titulo="Joya plateada" 
+                data-precios="$4.000" 
+                data-marca="AUREN" 
+                data-detalles="Set de aros tipo joya con piedras brillantes. Una selección clásica y sofisticada de aros con cristales facetados en distintos tamaños y engarce plateado.">
+                    <img src="aros-6.jpeg" alt="Joya plateada" class="watch-product-image">
+                    <div class="watch-info"><p class="watch-name">Aros de perlas</p><p class="watch-price text-base text-gray-900">$4,000 <span class="text-gray-400">ARS</span></p></div>
+                </article>
+
+             <article class="tarjeta watch-card" 
                 data-id="bijouterie-accesorio-especial" 
                 data-categoria="Joyas y Bijouterie" 
                 data-imagen="" 
@@ -479,7 +475,7 @@
                 data-marca="AUREN" 
                 data-detalles="Un básico atemporal que no puede faltar en tu joyero. Estas argollas de diseño ancho y acabado pulido espejo aportan un brillo sutil y sofisticado a cualquier look.">
                     <img src="aros-dorado.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Aros de plata</p><p class="watch-price text-base">$3,000</p></div>
+                    <div class="watch-info"><p class="watch-name">Aros de plata</p><p class="watch-price text-base text-gray-900">$3,000 <span class="text-gray-400">ARS</span></p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -492,7 +488,7 @@
                 data-marca="AUREN" 
                 data-detalles="Clásicas, livianas y súper versátiles. Su diseño fino y de gran diámetro estiliza el rostro y eleva cualquier look sin pesar. Cierre integrado cómodo y seguro..">
                     <img src="aros-finos-largos.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Aros largos</p><p class="watch-price text-base">$4,000</p></div>
+                    <div class="watch-info"><p class="watch-name">Aros largos</p><p class="watch-price text-base text-gray-900">$4,000 <span class="text-gray-400">ARS</span></p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -505,7 +501,7 @@
                 data-marca="AUREN" 
                 data-detalles="Un clásico reinventado que aporta luz y distinción al instante. Estas argollas metálicas revestidas con una hilera de perlas brillantes combinan lo mejor de lo atemporal con un toque moderno">
                     <img src="aros-perlas.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Aros de perlas</p><p class="watch-price text-base">$3,000</p></div>
+                    <div class="watch-info"><p class="watch-name">Aros de perlas</p><p class="watch-price text-base text-gray-900">$3,000 <span class="text-gray-400">ARS</span></p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -518,7 +514,7 @@
                 data-marca="AUREN" 
                 data-detalles="Modernos, minimalistas y con un brillo espectacular. Estas argollas plateadas de banda ancha plana y acabado pulido espejo aportan carácter y sofisticación sin resultar pesadas.">
                     <img src="aros-plata-cuadrado.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Aros cuadrados</p><p class="watch-price text-base">$3,000</p></div>
+                    <div class="watch-info"><p class="watch-name">Aros cuadrados</p><p class="watch-price text-base text-gray-900">$3,000 <span class="text-gray-400">ARS</span></p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -531,7 +527,7 @@
                 data-marca="AUREN" 
                 data-detalles="Modernos, minimalistas y con mucha presencia. Estas argollas de banda ancha y acabado pulido espejo aportan un brillo sofisticado y contemporáneo a cualquier outfit">
                     <img src="aros-plata-rectangular.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Aros rectangulares</p><p class="watch-price text-base">$3,000</p></div>
+                    <div class="watch-info"><p class="watch-name">Aros rectangulares</p><p class="watch-price text-base text-gray-900">$3,000 <span class="text-gray-400">ARS</span></p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -544,7 +540,7 @@
                 data-marca="AUREN" 
                 data-detalles="En plena tendencia y con un brillo espectacular. Estas argollas anchas de silueta bombé (tipo gota) y acabado pulido espejo aportan volumen y sofisticación sin resultar pesadas. Con cierre pasante cómodo y seguro, son la pieza protagonista ideal para elevar cualquier look.">
                     <img src="aros-plata-redondo-grueso-2.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Aros redondos gruesos</p><p class="watch-price text-base">$3,000</p></div>
+                    <div class="watch-info"><p class="watch-name">Aros redondos gruesos</p><p class="watch-price text-base text-gray-900">$3,000 <span class="text-gray-400">ARS</span></p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -557,7 +553,7 @@
                 data-marca="AUREN" 
                 data-detalles="Clásicos con un toque extra de luz y textura. Estas argollas plateadas de tamaño medio cuentan con un delicado diseño labrado en espiral que refleja la luz desde todos los ángulos. Livianas y con cierre pasante cómodo y seguro, son el complemento versátil ideal para usar todos los días.">
                     <img src="aros-plata-redondos.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Aros trensados</p><p class="watch-price text-base">$3,000</p></div>
+                    <div class="watch-info"><p class="watch-name">Aros trensados</p><p class="watch-price text-base text-gray-900">$3,000 <span class="text-gray-400">ARS</span></p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -570,7 +566,7 @@
                 data-marca="AUREN" 
                 data-detalles="Textura y brillo en un diseño clásico que nunca falla. Estas argollas plateadas con relieve trenzado suman movimiento y sofisticación a cualquier look. Livianas, cómodas y con cierre pasante seguro para llevar todo el día.">
                     <img src="aros-plata-trensado.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Aros trensados</p><p class="watch-price text-base">$3,000</p></div>
+                    <div class="watch-info"><p class="watch-name">Aros trensados</p><p class="watch-price text-base text-gray-900">$3,000 <span class="text-gray-400">ARS</span></p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -583,7 +579,7 @@
                 data-marca="AUREN" 
                 data-detalles="Un diseño moderno y con mucha presencia. Estas argollas plateadas de eslabones trenzados aportan un brillo intenso y un toque urbano sofisticado a cualquier outfit. Livianas, cómodas y con cierre pasante seguro para usar todo el día.">
                     <img src="aros-plata-trensado-2.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Aros trensados</p><p class="watch-price text-base">$3,000</p></div>
+                    <div class="watch-info"><p class="watch-name">Aros trensados</p><p class="watch-price text-base text-gray-900">$3,000 <span class="text-gray-400">ARS</span></p></div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -596,10 +592,201 @@
                 data-marca="AUREN" 
                 data-detalles="Brillo sutil y máxima elegancia en cada movimiento. Estas argollas plateadas grandes y finas cuentan con un delicado acabado texturado (diamantado) que destella con la luz. Ultra livianas, versátiles y con cierre pasante cómodo y seguro.">
                     <img src="aros-versatil-2.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Aros versátiles</p><p class="watch-price text-base">$4,000</p></div>
+                    <div class="watch-info"><p class="watch-name">Aros versátiles</p><p class="watch-price text-base text-gray-900">$4,000 <span class="text-gray-400">ARS</span></p></div>
                 </article>
+
+                <article class="tarjeta watch-card" 
+                data-id="bijouterie-accesorio-especial" 
+                data-categoria="Joyas y Bijouterie" 
+                data-imagen="" 
+                data-imagenes="aro-2.jpeg" 
+                data-titulo="Accesorio especial" 
+                data-precios="$2,000" 
+                data-marca="AUREN" 
+                data-detalles="Brillo sutil y máxima elegancia en cada movimiento. Estas argollas plateadas grandes y finas cuentan con un delicado acabado texturado (diamantado) que destella con la luz. Ultra livianas, versátiles y con cierre pasante cómodo y seguro.">
+                    <img src="aro.jpeg" alt="Accesorio especial" class="watch-product-image">
+                    <div class="watch-info"><p class="watch-name">Aros versátiles</p><p class="watch-price text-base text-gray-900">$2,000 <span class="text-gray-400">ARS</span></p></div>
+                </article>
+
+                <article class="tarjeta watch-card" 
+                data-id="bijouterie-accesorio-especial" 
+                data-categoria="Joyas y Bijouterie" 
+                data-imagen="" 
+                data-imagenes="aro-r-5-.jpeg" 
+                data-titulo="Accesorio especial" 
+                data-precios="$2,000" 
+                data-marca="AUREN" 
+                data-detalles="Brillo sutil y máxima elegancia en cada movimiento. Estas argollas plateadas grandes y finas cuentan con un delicado acabado texturado (diamantado) que destella con la luz. Ultra livianas, versátiles y con cierre pasante cómodo y seguro.">
+                    <img src="aro-r-5.jpeg" alt="Accesorio especial" class="watch-product-image">
+                    <div class="watch-info"><p class="watch-name">Aros versátiles</p><p class="watch-price text-base text-gray-900">$2,000 <span class="text-gray-400">ARS</span></p></div>
+                </article>
+
+                <article class="tarjeta watch-card" 
+                data-id="bijouterie-accesorio-especial" 
+                data-categoria="Joyas y Bijouterie" 
+                data-imagen="" 
+                data-imagenes="" 
+                data-titulo="Accesorio especial" 
+                data-precios="$2,000" 
+                data-marca="AUREN" 
+                data-detalles="Brillo sutil y máxima elegancia en cada movimiento. Estas argollas plateadas grandes y finas cuentan con un delicado acabado texturado (diamantado) que destella con la luz. Ultra livianas, versátiles y con cierre pasante cómodo y seguro.">
+                    <img src="aro-r.jpeg" alt="Accesorio especial" class="watch-product-image">
+                    <div class="watch-info"><p class="watch-name">Aros versátiles</p><p class="watch-price text-base text-gray-900">$2,000 <span class="text-gray-400">ARS</span></p></div>
+                </article>
+
+                <article class="tarjeta watch-card" 
+                data-id="bijouterie-accesorio-especial" 
+                data-categoria="Joyas y Bijouterie" 
+                data-imagen="" 
+                data-imagenes="" 
+                data-titulo="Accesorio especial" 
+                data-precios="$2,000" 
+                data-marca="AUREN" 
+                data-detalles="Brillo sutil y máxima elegancia en cada movimiento. Estas argollas plateadas grandes y finas cuentan con un delicado acabado texturado (diamantado) que destella con la luz. Ultra livianas, versátiles y con cierre pasante cómodo y seguro.">
+                    <img src="aro-r-2.jpeg" alt="Accesorio especial" class="watch-product-image">
+                    <div class="watch-info"><p class="watch-name">Aros versátiles</p><p class="watch-price text-base text-gray-900">$2,000 <span class="text-gray-400">ARS</span></p></div>
+                </article>
+
+                <article class="tarjeta watch-card" 
+                data-id="bijouterie-accesorio-especial" 
+                data-categoria="Joyas y Bijouterie" 
+                data-imagen="" 
+                data-imagenes="" 
+                data-titulo="Accesorio especial" 
+                data-precios="$2,000" 
+                data-marca="AUREN" 
+                data-detalles="Brillo sutil y máxima elegancia en cada movimiento. Estas argollas plateadas grandes y finas cuentan con un delicado acabado texturado (diamantado) que destella con la luz. Ultra livianas, versátiles y con cierre pasante cómodo y seguro.">
+                    <img src="aro-r-3.jpeg" alt="Accesorio especial" class="watch-product-image">
+                    <div class="watch-info"><p class="watch-name">Aros versátiles</p><p class="watch-price text-base text-gray-900">$2,000 <span class="text-gray-400">ARS</span></p></div>
+                </article>
+
+                <article class="tarjeta watch-card" 
+                data-id="bijouterie-accesorio-especial" 
+                data-categoria="Joyas y Bijouterie" 
+                data-imagen="" 
+                data-imagenes="" 
+                data-titulo="Accesorio especial" 
+                data-precios="$2,000" 
+                data-marca="AUREN" 
+                data-detalles="Brillo sutil y máxima elegancia en cada movimiento. Estas argollas plateadas grandes y finas cuentan con un delicado acabado texturado (diamantado) que destella con la luz. Ultra livianas, versátiles y con cierre pasante cómodo y seguro.">
+                    <img src="aro-r-4.jpeg" alt="Accesorio especial" class="watch-product-image">
+                    <div class="watch-info"><p class="watch-name">Aros versátiles</p><p class="watch-price text-base text-gray-900">$2,000 <span class="text-gray-400">ARS</span></p></div>
+                </article>
+
+                <article class="tarjeta watch-card" 
+                data-id="bijouterie-accesorio-especial" 
+                data-categoria="Joyas y Bijouterie" 
+                data-imagen="" 
+                data-imagenes="aros-plata-casual-2.jpeg" 
+                data-titulo="Accesorio especial" 
+                data-precios="$4,000" 
+                data-marca="AUREN" 
+                data-detalles="Brillo sutil y máxima elegancia en cada movimiento. Estas argollas plateadas grandes y finas cuentan con un delicado acabado texturado (diamantado) que destella con la luz. Ultra livianas, versátiles y con cierre pasante cómodo y seguro.">
+                    <img src="aros-plata-casual.jpeg" alt="Accesorio especial" class="watch-product-image">
+                    <div class="watch-info"><p class="watch-name">Aros versátiles</p><p class="watch-price text-base text-gray-900">$4,000 <span class="text-gray-400">ARS</span></p></div>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section id="panel-anillos" role="tabpanel" aria-labelledby="tab-anillos" hidden class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+            <div class="grid grid-cols-2 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+
+                <article class="tarjeta watch-card" 
+                data-id="bijouterie-accesorio-especial" 
+                data-categoria="Anillos" 
+                data-imagen="" 
+                data-imagenes="" 
+                data-titulo="Accesorio especial" 
+                data-precios="$4,000" 
+                data-marca="AUREN" 
+                data-detalles="Brillo sutil y máxima elegancia en cada movimiento. Estas argollas plateadas grandes y finas cuentan con un delicado acabado texturado (diamantado) que destella con la luz. Ultra livianas, versátiles y con cierre pasante cómodo y seguro.">
+                    <img src="anillo-1.jpeg" alt="Accesorio especial" class="watch-product-image">
+                    <div class="watch-info"><p class="watch-name">Aros versátiles</p><p class="watch-price text-base text-gray-900">$4,000 <span class="text-gray-400">ARS</span></p></div>
+                </article>
+
+                <article class="tarjeta watch-card" 
+                data-id="bijouterie-accesorio-especial" 
+                data-categoria="Anillos" 
+                data-imagen="" 
+                data-imagenes="" 
+                data-titulo="Accesorio especial" 
+                data-precios="$4,000" 
+                data-marca="AUREN" 
+                data-detalles="Brillo sutil y máxima elegancia en cada movimiento. Estas argollas plateadas grandes y finas cuentan con un delicado acabado texturado (diamantado) que destella con la luz. Ultra livianas, versátiles y con cierre pasante cómodo y seguro.">
+                    <img src="anillo-2.jpeg" alt="Accesorio especial" class="watch-product-image">
+                    <div class="watch-info"><p class="watch-name">Aros versátiles</p><p class="watch-price text-base text-gray-900">$4,000 <span class="text-gray-400">ARS</span></p></div>
+                </article>
+
+                <article class="tarjeta watch-card" 
+                data-id="bijouterie-accesorio-especial" 
+                data-categoria="Anillos" 
+                data-imagen="" 
+                data-imagenes="" 
+                data-titulo="Accesorio especial" 
+                data-precios="$4,000" 
+                data-marca="AUREN" 
+                data-detalles="Brillo sutil y máxima elegancia en cada movimiento. Estas argollas plateadas grandes y finas cuentan con un delicado acabado texturado (diamantado) que destella con la luz. Ultra livianas, versátiles y con cierre pasante cómodo y seguro.">
+                    <img src="anillo-3.jpeg" alt="Accesorio especial" class="watch-product-image">
+                    <div class="watch-info"><p class="watch-name">Aros versátiles</p><p class="watch-price text-base text-gray-900">$4,000 <span class="text-gray-400">ARS</span></p></div>
+                </article>
+
+                <article class="tarjeta watch-card" 
+                data-id="bijouterie-accesorio-especial" 
+                data-categoria="Anillos" 
+                data-imagen="" 
+                data-imagenes="" 
+                data-titulo="Accesorio especial" 
+                data-precios="$4,000" 
+                data-marca="AUREN" 
+                data-detalles="Brillo sutil y máxima elegancia en cada movimiento. Estas argollas plateadas grandes y finas cuentan con un delicado acabado texturado (diamantado) que destella con la luz. Ultra livianas, versátiles y con cierre pasante cómodo y seguro.">
+                    <img src="anillo-4.jpeg" alt="Accesorio especial" class="watch-product-image">
+                    <div class="watch-info"><p class="watch-name">Aros versátiles</p><p class="watch-price text-base text-gray-900">$4,000 <span class="text-gray-400">ARS</span></p></div>
+                </article>
+
+                <article class="tarjeta watch-card" 
+                data-id="bijouterie-accesorio-especial" 
+                data-categoria="Anillos" 
+                data-imagen="" 
+                data-imagenes="" 
+                data-titulo="Accesorio especial" 
+                data-precios="$4,000" 
+                data-marca="AUREN" 
+                data-detalles="Brillo sutil y máxima elegancia en cada movimiento. Estas argollas plateadas grandes y finas cuentan con un delicado acabado texturado (diamantado) que destella con la luz. Ultra livianas, versátiles y con cierre pasante cómodo y seguro.">
+                    <img src="anillo-5.jpeg" alt="Accesorio especial" class="watch-product-image">
+                    <div class="watch-info"><p class="watch-name">Aros versátiles</p><p class="watch-price text-base text-gray-900">$4,000 <span class="text-gray-400">ARS</span></p></div>
+                </article>
+
+                <article class="tarjeta watch-card" 
+                data-id="bijouterie-accesorio-especial" 
+                data-categoria="Anillos" 
+                data-imagen="" 
+                data-imagenes="" 
+                data-titulo="Accesorio especial" 
+                data-precios="$4,000" 
+                data-marca="AUREN" 
+                data-detalles="Brillo sutil y máxima elegancia en cada movimiento. Estas argollas plateadas grandes y finas cuentan con un delicado acabado texturado (diamantado) que destella con la luz. Ultra livianas, versátiles y con cierre pasante cómodo y seguro.">
+                    <img src="anillo-6.jpeg" alt="Accesorio especial" class="watch-product-image">
+                    <div class="watch-info"><p class="watch-name">Aros versátiles</p><p class="watch-price text-base text-gray-900">$4,000 <span class="text-gray-400">ARS</span></p></div>
+                </article>
+
+                <article class="tarjeta watch-card" 
+                data-id="bijouterie-accesorio-especial" 
+                data-categoria="Anillos" 
+                data-imagen="" 
+                data-imagenes="" 
+                data-titulo="Accesorio especial" 
+                data-precios="$4,000" 
+                data-marca="AUREN" 
+                data-detalles="Brillo sutil y máxima elegancia en cada movimiento. Estas argollas plateadas grandes y finas cuentan con un delicado acabado texturado (diamantado) que destella con la luz. Ultra livianas, versátiles y con cierre pasante cómodo y seguro.">
+                    <img src="anillo-7.jpeg" alt="Accesorio especial" class="watch-product-image">
+                    <div class="watch-info"><p class="watch-name">Aros versátiles</p><p class="watch-price text-base text-gray-900">$4,000 <span class="text-gray-400">ARS</span></p></div>
+                </article>
+
             </div>
         </section>
+
     </main>
 
     <footer class="mt-10 border-t border-white/10 bg-[#02090a] text-slate-700">
@@ -672,5 +859,35 @@
     </dialog>
 
     <script src="funciones.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = [...document.querySelectorAll('[role="tab"]')];
+
+            const selectTab = (tab) => {
+                tabs.forEach((item) => {
+                    const selected = item === tab;
+                    item.setAttribute('aria-selected', String(selected));
+                    item.tabIndex = selected ? 0 : -1;
+                    document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+                });
+            };
+
+            tabs.forEach((tab, index) => {
+                tab.addEventListener('click', () => selectTab(tab));
+                tab.addEventListener('keydown', (event) => {
+                    let nextIndex = index;
+                    if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+                    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+                    else if (event.key === 'Home') nextIndex = 0;
+                    else if (event.key === 'End') nextIndex = tabs.length - 1;
+                    else return;
+
+                    event.preventDefault();
+                    tabs[nextIndex].focus();
+                    selectTab(tabs[nextIndex]);
+                });
+            });
+        });
+    </script>
 </body>
 </html>
