@@ -84,7 +84,6 @@
         .bg-brand-500 { background-color: var(--accent) !important; }
         .hover\:bg-brand-400:hover { background-color: #725a32 !important; }
         .border-brand-400\/70 { border-color: rgba(138, 111, 62, .5) !important; }
-        .rounded-full { border-radius: 9999px; }
         .rounded-2xl:not(.header-search input), .rounded-xl { border-radius: 1rem; }
         .rounded-lg { border-radius: .5rem; }
         button, a { letter-spacing: .04em; }
@@ -562,8 +561,8 @@
             transition: filter .25s ease;
         }
         #menu-btn {
-            --menu-icon-width: 70px;
-            --menu-icon-height: 50px;
+            --menu-icon-width: 50px;
+            --menu-icon-height: 45px;
             --menu-icon-fit: fill;
             position: relative;
             display: inline-flex;
@@ -933,7 +932,7 @@
             </div>
             <a href="#" aria-current="page" class="mobile-menu-link block rounded-r-sm px-4 py-3">Inicio</a>
             <button id="mobile-categories-trigger" type="button" class="mobile-menu-link" aria-expanded="false" aria-controls="mobile-category-submenu">Categorías</button>
-            <div id="mobile-category-submenu" class="hidden flex-col gap-1 pl-2">
+            <div id="mobile-category-submenu" class="hidden flex-col gap-1">
                 <a href="compras.html?categoria=relOjes" class="mobile-menu-link block rounded-r-sm px-4 py-3">RELOJES</a>
                 <a href="accesorios.html" class="mobile-menu-link block rounded-r-sm px-4 py-3">JOYERIA</a>
                 <a href="indumentaria.html" class="mobile-menu-link block rounded-r-sm px-4 py-3">INDUMENTARIA</a>
@@ -1014,7 +1013,7 @@
                 </button>
 
                 <button class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 rounded p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
-                    <span class="block text-lg text-slate-950 font-bold">Botellas de aluminio</span>
+                    <span class="block text-lg text-slate-950 font-bold">Otros</span>
                 </button>
                 </div>
 
@@ -1036,7 +1035,7 @@
             </div>
 
             <div class="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-                <article data-id="reloj-clasico-negro" class="product-card min-w-0 bg-slate-900/70 border border-white/10 shadow-sm overflow-hidden flex flex-col">
+                <article data-id="reloj-clasico-negro" class="product-card min-w-0 border border-white/10 shadow-sm overflow-hidden flex flex-col">
                     <div class="flex justify-end">
                         <button type="button" class="favorite-button" aria-label="Agregar a favoritos">
                             <img src="favorite.png" class="w-7 h-7 invert" alt="">
@@ -1045,7 +1044,7 @@
             
                     <div class="p-3 sm:p-4 flex flex-col flex-1">
                         <img src="reloj-foto-1.png" class="featured-product-image opacity-100" alt="">
-                        <span class="text-xs font-semibold text-brand-300 uppercase tracking-[0.15em]">Reloj</span>
+                        <span class="text-xs font-semibold text-brand-300 uppercase tracking-[0.15em]">Relojes</span>
                         <p class="font-medium text-slate-100 mt-1">Reloj clásico negro</p>
                         <p class="text-black mt-1">$18,000 <span class="text-xs text-slate-500">ARS</span></p>
                         <button type="button" class="cart-button flex justify-center items-center gap-2 mt-auto pt-2 w-full border border-brand-400/70 text-brand-300 py-2 text-sm font-semibold hover:bg-brand-500 hover:text-slate-900 transition-colors">
@@ -1055,7 +1054,7 @@
                     </div>
                 </article>
 
-                <article data-id="camisa-esencial-beige" class="product-card min-w-0 bg-slate-900/70 border border-white/10 shadow-sm overflow-hidden flex flex-col">
+                <article data-id="camisa-esencial-beige" class="product-card min-w-0 border border-white/10 shadow-sm overflow-hidden flex flex-col">
                     <div class="flex justify-end">
                         <button type="button" class="favorite-button" aria-label="Agregar a favoritos">
                             <img src="favorite.png" class="w-7 h-7 invert" alt="">
@@ -1063,7 +1062,7 @@
                     </div>
 
                     <div class="p-3 sm:p-4 flex flex-col flex-1">
-                        <img src="joyeria.jpeg" class="featured-product-image opacity-100" alt="">
+                        <img src="collares-convinados.jpeg" class="featured-product-image opacity-100" alt="">
                         <span class="text-xs font-semibold text-brand-300 uppercase tracking-[0.15em]">Collares</span>
                         <p class="font-medium text-slate-100 mt-1">Collar de oro</p>
                         <p class="text-black mt-1">$20,000 <span class="text-xs text-slate-500">ARS</span></p>
@@ -1074,7 +1073,7 @@
                     </div>
                 </article>
 
-                <article data-id="esencia-nocturna" class="product-card min-w-0 bg-slate-900/70 border border-white/10 shadow-sm overflow-hidden flex flex-col">
+                <article data-id="esencia-nocturna" class="product-card min-w-0 border border-white/10 shadow-sm overflow-hidden flex flex-col">
                     <div class="flex justify-end">
                         <button type="button" class="favorite-button" aria-label="Agregar a favoritos">
                             <img src="favorite.png" class="w-7 h-7 invert" alt="">
@@ -1082,7 +1081,7 @@
                     </div>
                     <div class="p-3 sm:p-4 flex flex-col flex-1">
                        <img src="reloj-azul.png" class="featured-product-image opacity-100" alt="">
-                        <span class="text-xs font-semibold text-brand-300 uppercase tracking-[0.15em]">Botella de aluminio</span>
+                        <span class="text-xs font-semibold text-brand-300 uppercase tracking-[0.15em]">Relojes</span>
                         <p class="font-medium text-slate-100 mt-1">Reutilizable y portátil</p>
                         <p class="text-black mt-1">$39,920 <span class="text-xs text-slate-500">ARS</span></p>
                         <button type="button" class="cart-button flex justify-center items-center gap-2 mt-auto pt-2 w-full border border-brand-400/70 text-brand-300 py-2 text-sm font-semibold hover:bg-brand-500 hover:text-slate-950 transition-colors">
@@ -1092,7 +1091,7 @@
                     </div>
                 </article>
 
-                <article data-id="lentes-urbano-black" class="product-card min-w-0 bg-slate-900/70 border border-white/10 shadow-sm overflow-hidden flex flex-col">
+                <article data-id="lentes-urbano-black" class="product-card min-w-0 border border-white/10 shadow-sm overflow-hidden flex flex-col">
                     <div class="flex justify-end">
                         <button type="button" class="favorite-button" aria-label="Agregar a favoritos">
                             <img src="favorite.png" class="w-7 h-7 invert" alt="">
@@ -1112,13 +1111,13 @@
             </div>
 
             <div class="mt-10 flex justify-center">
-                <button id="reviews-toggle" type="button" aria-expanded="false" aria-controls="resenas-panel" class="inline-flex w-full max-w-[220px] items-center justify-center gap-2 rounded-full border border-[#8a6f3e] bg-black px-6 py-3 text-center font-semibold text-white transition-colors hover:bg-[#8a6f3e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a6f3e]">
+                <button id="reviews-toggle" type="button" aria-expanded="false" aria-controls="resenas-panel" class="inline-flex w-full max-w-[220px] items-center justify-center gap-2 rounded-full border border-[#8a6f3e] bg-black px-6 py-3 text-center font-semibold text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a6f3e]">
                     <span class="reviews-toggle-label">Ver comentarios</span>
                     <span aria-hidden="true">&rarr;</span>
                 </button>
             </div>
 
-            <section id="resenas-panel" hidden aria-labelledby="reviews-title" class="mt-8 border border-[#8a6f3e]/30 bg-[#fffaf1] p-5 sm:p-8">
+            <section id="resenas-panel" hidden aria-labelledby="reviews-title" class="mt-8 border border-[#8a6f3e]/30 p-5 sm:p-8">
                 <div class="mb-6">
                     <p class="mb-2 text-xs font-bold uppercase tracking-[.2em] text-[#8a6f3e]">Muestra visual</p>
                     <h3 id="reviews-title" class="text-2xl font-bold text-[#29261f] sm:text-3xl">Reseñas y comentarios</h3>
@@ -1146,7 +1145,7 @@
                             <label for="review-comment" class="mb-1 block text-sm font-semibold text-[#29261f]">Tu comentario</label>
                             <textarea id="review-comment" required name="comment" rows="4" placeholder="Contanos cómo fue tu experiencia" class="w-full resize-y border border-[#d6cbb9] bg-white px-3 py-2.5 text-sm text-[#29261f] focus:border-[#8a6f3e] focus:outline-none focus:ring-1 focus:ring-[#8a6f3e]"></textarea>
                         </div>
-                        <button id="enviarResenas" type="submit" class="w-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white sm:w-auto hover:bg-slate-700">Enviar reseña</button>
+                        <button id="enviarResenas" type="submit" class="w-full bg-black rounded-xl px-5 py-3 text-sm font-semibold text-white sm:w-auto hover:bg-black/80">Enviar reseña</button>
                     </form>
 
                     <div aria-live="polite" class="">
