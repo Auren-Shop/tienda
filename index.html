@@ -562,33 +562,40 @@
             transition: filter .25s ease;
         }
         #menu-btn {
+            --menu-icon-width: 70px;
+            --menu-icon-height: 50px;
+            --menu-icon-fit: fill;
             position: relative;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 3.9rem;
-            height: 2.9rem;
+            width: calc(var(--menu-icon-width) + .5rem);
+            height: calc(var(--menu-icon-height) + .75rem);
+            border: 0;
+            background: transparent;
+            box-shadow: none;
             transition: transform .2s ease, border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
         }
-        #menu-btn:hover,
-        #menu-btn:focus-visible {
+        #menu-btn:hover {
             transform: translateY(-1px);
-            border-color: rgba(232,214,182,.42);
-            background: linear-gradient(135deg, rgba(255,255,255,.09), rgba(138,111,62,.22));
-            box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 12px 28px rgba(12,12,12,.26);
-            outline: none;
+        }
+        #menu-btn:focus-visible {
+            outline: 2px solid #8a6f3e;
+            outline-offset: 3px;
         }
         #menu-btn .menu-lines {
             position: relative;
             display: inline-block;
-            width: 50px;
-            height: 24px;
+            width: var(--menu-icon-width);
+            height: var(--menu-icon-height);
         }
         #menu-btn .menu-lines img {
             display: block;
             width: 100%;
             height: 100%;
-            object-fit: fill;
+            border: 0;
+            background: transparent;
+            object-fit: var(--menu-icon-fit);
         }
         #menu-btn .menu-line {
             position: absolute;
@@ -672,9 +679,8 @@
         }
         .site-header.is-scrolled #menu-btn {
             color: #211f1b;
-            border-color: rgba(91,76,51,.2);
-            background: rgba(243,238,228,.9);
-            box-shadow: 0 10px 20px rgba(41,38,31,.08), inset 0 1px 0 rgba(255,255,255,.5);
+            background: transparent;
+            box-shadow: none;
         }
         .site-header.is-scrolled > div > div > a[aria-label="Favoritos"],
         .site-header.is-scrolled > div > div > a[aria-label="Carrito de compras"] {
@@ -913,7 +919,7 @@
                 <!-- Botón menú móvil -->
                 <button id="menu-btn" aria-label="Abrir menú" aria-controls="mobile-menu" aria-expanded="false">
                     <span class="menu-lines" aria-hidden="true">
-                        <img src="menus-icon.png" alt="Menú">
+                        <img src="menu.png" alt="Menú">
                     </span>
                 </button>
             </div>
@@ -1000,7 +1006,7 @@
                 </button>
 
                 <button class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 rounded p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
-                    <span class="block text-lg text-slate-950 font-bold">Mas productos</span>
+                    <span class="block text-lg text-slate-950 font-bold">Infantil</span>
                 </button>
 
                 <button class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 rounded p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
@@ -1141,7 +1147,6 @@
                             <textarea id="review-comment" required name="comment" rows="4" placeholder="Contanos cómo fue tu experiencia" class="w-full resize-y border border-[#d6cbb9] bg-white px-3 py-2.5 text-sm text-[#29261f] focus:border-[#8a6f3e] focus:outline-none focus:ring-1 focus:ring-[#8a6f3e]"></textarea>
                         </div>
                         <button id="enviarResenas" type="submit" class="w-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white sm:w-auto hover:bg-slate-700">Enviar reseña</button>
-                        <p class="text-xs leading-relaxed text-slate-600">Prueba local: las reseñas se guardan en este navegador.</p>
                     </form>
 
                     <div aria-live="polite" class="">
