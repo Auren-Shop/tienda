@@ -94,7 +94,15 @@
             background-size: 42px 42px;
             mask-image: linear-gradient(to bottom, black, transparent);
         }
-        .category-card { min-height: 250px; }
+        .category-card {
+            display: grid;
+            place-items: center;
+            width: 175px;
+            height: 175px;
+            min-height: 175px;
+            flex: 0 0 175px;
+            padding: 0;
+        }
         .catalog-carousel-track {
             display: flex;
             gap: 1rem;
@@ -105,16 +113,14 @@
             scroll-behavior: smooth;
         }
         .catalog-carousel-track::-webkit-scrollbar { display: none; }
-        .catalog-carousel-track > .category-card {
-            flex: 0 0 calc((100% - 3rem) / 4);
-            scroll-snap-align: start;
-        }
+        .catalog-carousel-track > .category-card { scroll-snap-align: start; }
         .catalog-carousel-shell {
             display: flex;
             align-items: center;
             gap: .75rem;
             width: calc(100% + 40px);
-            margin-inline: -20px;
+            max-width: 934px;
+            margin-inline: auto;
         }
         .catalog-carousel-shell > .catalog-carousel-track {
             flex: 1;
@@ -128,8 +134,7 @@
             place-items: center;
             border: 0;
             border-radius: 9999px;
-            background: rgba(255,250,241,.78);
-            color: #0b0905;
+            color: #66665e;
             box-shadow: 0 4px 14px rgba(41,38,31,.08);
             backdrop-filter: blur(10px);
             transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease, color .2s ease;
@@ -139,9 +144,7 @@
         .catalog-carousel-button[hidden] { display: none; }
         .catalog-carousel-button:not(:disabled):hover {
             transform: translateY(-2px);
-            background: #9c9281;
-            color: #fffaf1;
-            box-shadow: 0 8px 20px rgba(75,58,32,.18);
+            color: #090909;
         }
         .catalog-carousel-button:not(:disabled):active { transform: translateY(0) scale(.94); }
         .catalog-carousel-button:focus-visible {
@@ -268,14 +271,12 @@
                 width: calc(100% + 20px);
                 margin-inline: -10px;
             }
-            .catalog-carousel-track > .category-card { flex-basis: calc((100% - 1rem) / 2); }
         }
         @media (max-width: 639px) {
             .catalog-carousel-shell {
                 width: calc(100% + 12.2px);
                 margin-inline: -6.1px;
             }
-            .catalog-carousel-track > .category-card { flex-basis: 82%; }
         }
         @media (max-width: 1023px) {
             .hero-section { min-height: clamp(30rem, 65vw, 42rem); }
@@ -999,19 +1000,15 @@
                 </button>
 
                 <button class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 rounded p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
-                    <span class="block text-lg text-slate-950 font-bold mt-3">Mas productos</span>
+                    <span class="block text-lg text-slate-950 font-bold">Mas productos</span>
                 </button>
 
                 <button class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 rounded p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
-                    <span class="block text-lg text-slate-950 font-bold mt-3">Electrodomésticos</span>
+                    <span class="block text-lg text-slate-950 font-bold">Accesorios</span>
                 </button>
 
                 <button class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 rounded p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
-                    <span class="block text-lg text-slate-950 font-bold mt-3">Accesorios</span>
-                </button>
-
-                <button class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 rounded p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
-                    <span class="block text-lg text-slate-950 font-bold mt-3">Botellas de aluminio</span>
+                    <span class="block text-lg text-slate-950 font-bold">Botellas de aluminio</span>
                 </button>
                 </div>
 
