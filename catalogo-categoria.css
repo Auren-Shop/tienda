@@ -1,0 +1,102 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    color: #211f1b;
+    background: #fff;
+    font-family: Montserrat, Arial, sans-serif;
+}
+
+a {
+    color: inherit;
+}
+
+.category-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem clamp(1.25rem, 5vw, 5rem);
+    border-bottom: 1px solid rgba(91,76,51,.16);
+}
+
+.category-page-brand {
+    font-size: .9rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-decoration: none;
+}
+
+.category-page-back {
+    font-size: .85rem;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .25em;
+}
+
+.category-page-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, .8fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
+    width: min(100% - 2.5rem, 75rem);
+    min-height: calc(100vh - 4.5rem);
+    margin-inline: auto;
+    padding-block: 3rem;
+}
+
+.category-page-copy p {
+    max-width: 34rem;
+    color: #716b61;
+    line-height: 1.7;
+}
+
+.category-page-kicker {
+    margin: 0 0 .75rem;
+    color: #8a6f3e !important;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+.category-page-copy h1 {
+    margin: 0;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1;
+}
+
+.category-page-status {
+    margin-top: 1.5rem;
+    padding-left: 1rem;
+    border-left: 2px solid #8a6f3e;
+    font-size: .95rem;
+}
+
+.category-page-image {
+    display: grid;
+    min-height: 20rem;
+    place-items: center;
+    padding: 1.5rem;
+    background: #f7f3eb;
+}
+
+.category-page-image img {
+    display: block;
+    width: 100%;
+    height: 22rem;
+    object-fit: contain;
+}
+
+@media (max-width: 640px) {
+    .category-page-header { padding-block: 1rem; }
+    .category-page-main {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding-block: 2rem;
+    }
+    .category-page-image { min-height: 15rem; }
+    .category-page-image img { height: 16rem; }
+}

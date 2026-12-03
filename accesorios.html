@@ -140,16 +140,21 @@
         .watch-price { margin-top: .45rem; color: #725a32; font-size: .85rem; font-weight: 700; }
         .watch-price span { font-weight: 400; }
         .catalog-tab {
-            position: relative;
-            border: 1px solid #000;
-            border-radius: .75rem;
-            background: #000;
-            padding: .65rem 1rem;
-            color: #fffaf1;
-            transition: border-color .2s ease, background-color .2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            padding: .65rem .25rem;
+            color: #211f1b;
+            font-size: .875rem;
+            font-weight: 400;
+            transition: color .2s ease;
         }
-        .catalog-tab:hover { background: #5b4c32; border-color: #5b4c32; }
-        .catalog-tab[aria-selected="true"] { border-color: #8a6f3e; }
+        .catalog-tab:hover,
+        .catalog-tab[aria-selected="true"] { color: #8a6f3e; }
+        .catalog-tab svg { width: .75rem; height: .75rem; }
         .catalog-tab:focus-visible { outline: 2px solid #8a6f3e; outline-offset: 4px; }
         #modal {
             position: fixed;
@@ -162,7 +167,7 @@
             padding: 0;
             overflow: hidden;
             border: 1px solid rgba(138,111,62,.28);
-            border-radius: 1rem;
+            border-radius: 0;
             color: var(--ivory);
             background: #fffaf1;
             box-shadow: 0 24px 90px rgba(48,39,25,.24);
@@ -356,9 +361,9 @@
         </div>
 
         <div class="mx-auto mb-8 flex w-full max-w-7xl flex-wrap gap-4 px-4 sm:px-6 lg:px-8 border-b border-[#5b4c32]/40 border-t border-[#5b4c32]/40 pb-6 pt-6" role="tablist" aria-label="Categorías de accesorios">
-            <button id="tab-collares" class="catalog-tab text-sm font-bold" type="button" role="tab" aria-selected="true" aria-controls="panel-collares" tabindex="0">Collares</button>
-            <button id="tab-aros" class="catalog-tab text-sm font-bold" type="button" role="tab" aria-selected="false" aria-controls="panel-aros" tabindex="-1">Aros</button>
-            <button id="tab-anillos" class="catalog-tab text-sm font-bold" type="button" role="tab" aria-selected="false" aria-controls="panel-anillos" tabindex="-1">Anillos</button>
+            <button id="tab-collares" class="catalog-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-collares" tabindex="0">Collares<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg></button>
+            <button id="tab-aros" class="catalog-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-aros" tabindex="-1">Aros<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg></button>
+            <button id="tab-anillos" class="catalog-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-anillos" tabindex="-1">Anillos<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg></button>
         </div>
 
         <section id="panel-collares" role="tabpanel" aria-labelledby="tab-collares" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">

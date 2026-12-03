@@ -629,6 +629,76 @@
         .site-header .header-top {
             transition: padding .25s ease;
         }
+        .desktop-categories-trigger {
+            border: 0;
+            color: #211f1b;
+            background: transparent;
+            font: inherit;
+            cursor: pointer;
+        }
+        .desktop-categories-trigger svg { transition: transform .2s ease; }
+        .desktop-categories-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
+        .catalog-mega-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            left: 0;
+            z-index: 55;
+            padding: 1.75rem clamp(1.5rem, 5vw, 5rem) 2rem;
+            border-top: 1px solid rgba(91,76,51,.14);
+            background: #fff;
+            box-shadow: 0 18px 36px rgba(33,31,27,.16);
+        }
+        .catalog-mega-menu[hidden] { display: none; }
+        .catalog-mega-menu-inner { max-width: 85rem; margin-inline: auto; }
+        .catalog-mega-menu-title {
+            margin: 0 0 1.25rem;
+            color: #211f1b;
+            font: 600 1.5rem/1.2 'Montserrat', sans-serif;
+        }
+        .catalog-mega-menu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: .5rem 1.5rem;
+        }
+        .catalog-mega-menu-link {
+            display: flex;
+            min-width: 0;
+            align-items: center;
+            gap: .85rem;
+            padding: .75rem .25rem;
+            border: 0;
+            color: #211f1b;
+            background: transparent;
+            text-decoration: none;
+            transition: color .2s ease;
+        }
+        .catalog-mega-menu-link:hover,
+        .catalog-mega-menu-link:focus-visible {
+            color: #8a6f3e;
+        }
+        .catalog-mega-menu-link:focus-visible {
+            outline: 2px solid #8a6f3e;
+            outline-offset: 3px;
+        }
+        .catalog-mega-menu-link img {
+            width: 4rem;
+            height: 4rem;
+            flex: 0 0 auto;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            object-fit: cover;
+            transition: transform .2s ease;
+        }
+        .catalog-mega-menu-link:hover img,
+        .catalog-mega-menu-link:focus-visible img {
+            transform: scale(1.04);
+        }
+        .catalog-mega-menu-link span {
+            font-size: .9rem;
+            font-weight: 500;
+        }
         .site-brand img {
             transition: filter .25s ease;
         }
@@ -716,23 +786,22 @@
             width: 100%;
             padding: 1rem 1.25rem;
             border: 0;
-            border-bottom: 1px solid rgba(255,255,255,.12);
+            border-bottom: 1px solid rgba(91,76,51,.14);
             border-radius: 0;
-            color: #f3eee4;
-            background: #000;
+            color: #211f1b;
+            background: transparent;
             font-size: 1.05rem;
             font-weight: 600;
             letter-spacing: .08em;
             text-transform: uppercase;
-            transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+            transition: color .2s ease;
         }
         .mobile-menu-link:hover,
         .mobile-menu-link:focus-visible {
-            background: linear-gradient(90deg, rgba(138,111,62,.18), rgba(255,255,255,.02));
-            border-color: rgba(217,183,119,.38);
-            color: #fffaf1;
-            transform: translateX(2px);
-            box-shadow: inset 0 0 0 1px rgba(217,183,119,.15);
+            background: transparent;
+            color: #8a6f3e;
+            transform: none;
+            box-shadow: none;
             outline: none;
         }
         #mobile-categories-trigger {
@@ -740,10 +809,20 @@
             cursor: pointer;
             text-align: left;
         }
+        #mobile-categories-trigger:hover,
+        #mobile-categories-trigger:focus-visible {
+            color: #8a6f3e;
+            background: transparent;
+            border-color: rgba(91,76,51,.14);
+            transform: none;
+            box-shadow: none;
+        }
         #mobile-categories-trigger::after {
             content: '+';
             float: right;
-            font-size: 1.15rem;
+            font-size: 1.7rem;
+            font-weight: 400;
+            line-height: 1;
         }
         #mobile-categories-trigger[aria-expanded="true"]::after {
             content: '-';
@@ -753,10 +832,21 @@
             margin-left: 1.25rem;
         }
         #mobile-category-submenu .mobile-menu-link {
+            border-bottom-color: rgba(91,76,51,.14);
+            color: #211f1b;
+            background: transparent;
             font-size: 1rem;
             font-weight: 400;
             letter-spacing: normal;
             text-transform: none;
+        }
+        #mobile-category-submenu .mobile-menu-link:hover,
+        #mobile-category-submenu .mobile-menu-link:focus-visible {
+            border-color: rgba(91,76,51,.14);
+            color: #8a6f3e;
+            background: transparent;
+            transform: none;
+            box-shadow: none;
         }
         #mobile-menu {
             position: fixed;
@@ -770,7 +860,7 @@
             margin: 0;
             padding: 1rem 1rem 1.5rem;
             border: 0 !important;
-            background: #000 !important;
+            background: #fff !important;
             box-shadow: none;
             overflow-y: auto;
             opacity: 1;
@@ -789,20 +879,26 @@
             min-height: 3.5rem;
             margin-bottom: .75rem;
             padding: 0 .25rem .75rem .75rem;
-            border-bottom: 1px solid rgba(217,183,119,.18);
+            border-bottom: 1px solid rgba(91,76,51,.18);
         }
         .mobile-menu-title {
-            color: #f3eee4;
+            color: #211f1b;
             font-size: 1rem;
             font-weight: 800;
             letter-spacing: .12em;
             text-transform: uppercase;
         }
-        
+        .mobile-menu-close {
+            border: 0;
+            color: #211f1b;
+            background: transparent;
+            cursor: pointer;
+            transition: color .2s ease;
+        }
         .mobile-menu-close:hover,
         .mobile-menu-close:focus-visible {
-            border-color: rgba(217,183,119,.5);
-            background: rgba(138,111,62,.18);
+            color: #8a6f3e;
+            background: transparent;
             outline: none;
         }
         #mobile-menu.mobile-menu-open {
@@ -912,12 +1008,24 @@
 
         <div class="border-t border-white/10 bg-white">
             <!-- Navegación escritorio -->
-            <nav aria-label="Navegación principal" class="hidden items-center justify-center gap-4 px-4 py-2 text-sm font-semibold xl:flex 2xl:gap-5 2xl:text-sm">
+            <nav aria-label="Navegación principal" class="hidden items-center justify-center gap-14 px-4 py-2 text-sm font-normal xl:flex 2xl:gap-5 2xl:text-sm">
                 <a href="#" aria-current="page" class="relative py-[.65rem] text-black transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-black after:content-[''] after:transition-transform after:duration-200 hover:text-black hover:after:scale-x-100 focus-visible:text-black focus-visible:after:scale-x-100 aria-[current=page]:text-black aria-[current=page]:after:scale-x-100">Inicio</a>
-                <a href="#catalogos" class="relative py-[.65rem] text-black transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-black after:content-[''] after:transition-transform after:duration-200 hover:text-black hover:after:scale-x-100 focus-visible:text-black focus-visible:after:scale-x-100">Categorías</a>
-                <a href="#destacados" class="relative py-[.65rem] text-black transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-black after:content-[''] after:transition-transform after:duration-200 hover:text-black hover:after:scale-x-100 focus-visible:text-black focus-visible:after:scale-x-100">Favoritos</a>
-                <a href="#destacados" class="relative py-[.65rem] text-black transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-black after:content-[''] after:transition-transform after:duration-200 hover:text-black hover:after:scale-x-100 focus-visible:text-black focus-visible:after:scale-x-100">Novedades</a>
-                <a href="#nosotros" class="relative py-[.65rem] text-black transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-black after:content-[''] after:transition-transform after:duration-200 hover:text-black hover:after:scale-x-100 focus-visible:text-black focus-visible:after:scale-x-100">Nosotros</a>
+                <button id="desktop-categories-trigger" type="button" class="desktop-categories-trigger inline-flex items-center gap-1.5 py-[.65rem] text-black transition-colors duration-200 hover:text-black focus-visible:text-black" aria-expanded="false" aria-controls="desktop-catalog-menu">
+                    Categorías
+                    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg>
+                </button>
+                <a href="#destacados" class="inline-flex items-center gap-1.5 py-[.65rem] text-black transition-colors duration-200 hover:text-black focus-visible:text-black">
+                    Favoritos
+                    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg>
+                </a>
+                <a href="#destacados" class="inline-flex items-center gap-1.5 py-[.65rem] text-black transition-colors duration-200 hover:text-black focus-visible:text-black">
+                    Novedades
+                    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg>
+                </a>
+                <a href="#nosotros" class="inline-flex items-center gap-1.5 py-[.65rem] text-black transition-colors duration-200 hover:text-black focus-visible:text-black">
+                    Nosotros
+                    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg>
+                </a>
             </nav>
             <div class="relative flex justify-start px-4 py-2 sm:px-6 xl:hidden">
                 <!-- Botón menú móvil -->
@@ -932,6 +1040,42 @@
             </div>
         </div>
 
+        <nav id="desktop-catalog-menu" class="catalog-mega-menu" aria-label="Catálogos" hidden>
+            <div class="catalog-mega-menu-inner">
+                <h2 class="catalog-mega-menu-title">Catálogos</h2>
+                <div class="catalog-mega-menu-grid">
+                    <a href="accesorios.html" class="catalog-mega-menu-link">
+                        <img src="collares.jpeg" alt="">
+                        <span>Joyería</span>
+                    </a>
+                    <a href="compras.html" class="catalog-mega-menu-link">
+                        <img src="reloj.jpeg" alt="">
+                        <span>Relojes</span>
+                    </a>
+                    <a href="indumentaria.html" class="catalog-mega-menu-link">
+                        <img src="ropa.jpeg" alt="">
+                        <span>Indumentaria</span>
+                    </a>
+                    <a href="perfumes.html" class="catalog-mega-menu-link">
+                        <img src="perfume.jpeg" alt="">
+                        <span>Perfumes</span>
+                    </a>
+                    <a href="infantil.html" class="catalog-mega-menu-link">
+                        <img src="botella-deportivo-niños.png" alt="">
+                        <span>Infantil</span>
+                    </a>
+                    <a href="accesorios-generales.html" class="catalog-mega-menu-link">
+                        <img src="maya-metalica-utilidad.jpeg" alt="">
+                        <span>Accesorios</span>
+                    </a>
+                    <a href="otros.html" class="catalog-mega-menu-link">
+                        <img src="botella.jpg" alt="">
+                        <span>Otros</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
         <!-- Menú móvil desplegable -->
         <nav id="mobile-menu" aria-label="Navegación móvil" class="hidden flex-col gap-1 border-t border-white/10 bg-[#f3eee4] px-4 pb-4 pt-3 text-sm font-medium text-slate-400 sm:px-6 xl:hidden">
             <div class="mobile-menu-header">
@@ -941,10 +1085,13 @@
             <a href="#" aria-current="page" class="mobile-menu-link block rounded-r-sm px-4 py-3">Inicio</a>
             <button id="mobile-categories-trigger" type="button" class="mobile-menu-link" aria-expanded="false" aria-controls="mobile-category-submenu">Categorías</button>
             <div id="mobile-category-submenu" class="hidden flex-col gap-1">
-                <a href="compras.html?categoria=relOjes" class="mobile-menu-link block rounded-r-sm px-4 py-3">RELOJES</a>
-                <a href="accesorios.html" class="mobile-menu-link block rounded-r-sm px-4 py-3">JOYERIA</a>
+                <a href="accesorios.html" class="mobile-menu-link block rounded-r-sm px-4 py-3">JOYERÍA</a>
+                <a href="compras.html" class="mobile-menu-link block rounded-r-sm px-4 py-3">RELOJES</a>
                 <a href="indumentaria.html" class="mobile-menu-link block rounded-r-sm px-4 py-3">INDUMENTARIA</a>
-                <a href="#" class="mobile-menu-link block rounded-r-sm px-4 py-3">PERFUMERIA</a>
+                <a href="perfumes.html" class="mobile-menu-link block rounded-r-sm px-4 py-3">PERFUMES</a>
+                <a href="infantil.html" class="mobile-menu-link block rounded-r-sm px-4 py-3">INFANTIL</a>
+                <a href="accesorios-generales.html" class="mobile-menu-link block rounded-r-sm px-4 py-3">ACCESORIOS</a>
+                <a href="otros.html" class="mobile-menu-link block rounded-r-sm px-4 py-3">OTROS</a>
             </div>
             <a href="#destacados" class="mobile-menu-link block rounded-r-sm px-4 py-3">Productos</a>
             <a href="#destacados" class="mobile-menu-link block rounded-r-sm px-4 py-3">Novedades</a>
@@ -1051,7 +1198,7 @@
                     </div>
             
                     <div class="p-3 sm:p-4 flex flex-col flex-1">
-                        <img src="reloj-foto-1.png" class="featured-product-image opacity-100" alt="">
+                        <img src="favorito-white.jpeg" class="featured-product-image opacity-100" alt="">
                         <span class="text-xs font-semibold text-brand-300 uppercase tracking-[0.15em]">Relojes</span>
                         <p class="font-medium text-slate-100 mt-1">Reloj clásico negro</p>
                         <p class="text-black mt-1">$18,000 <span class="text-xs text-slate-500">ARS</span></p>
@@ -1070,7 +1217,7 @@
                     </div>
 
                     <div class="p-3 sm:p-4 flex flex-col flex-1">
-                        <img src="collares-convinados.jpeg" class="featured-product-image opacity-100" alt="">
+                        <img src="collar-white.jpeg" class="featured-product-image opacity-100" alt="">
                         <span class="text-xs font-semibold text-brand-300 uppercase tracking-[0.15em]">Collares</span>
                         <p class="font-medium text-slate-100 mt-1">Collar de oro</p>
                         <p class="text-black mt-1">$20,000 <span class="text-xs text-slate-500">ARS</span></p>
@@ -1088,7 +1235,7 @@
                         </button>
                     </div>
                     <div class="p-3 sm:p-4 flex flex-col flex-1">
-                       <img src="reloj-azul.png" class="featured-product-image opacity-100" alt="">
+                       <img src="reloj-2-white.webp" class="featured-product-image opacity-100" alt="">
                         <span class="text-xs font-semibold text-brand-300 uppercase tracking-[0.15em]">Relojes</span>
                         <p class="font-medium text-slate-100 mt-1">Reutilizable y portátil</p>
                         <p class="text-black mt-1">$39,920 <span class="text-xs text-slate-500">ARS</span></p>
@@ -1106,7 +1253,7 @@
                         </button>
                     </div>
                     <div class="p-3 sm:p-4 flex flex-col flex-1">
-                        <img src="remera-hombre-gris-black.png" class="featured-product-image opacity-100" alt="">
+                        <img src="remera-white.jpeg" class="featured-product-image opacity-100" alt="">
                         <span class="text-xs font-semibold text-brand-300 uppercase tracking-[0.15em]">Indumentaria</span>
                         <p class="font-medium text-slate-100 mt-1">Remera color bitage</p>
                         <p class="text-black mt-1">$25,600 <span class="text-xs text-slate-500">ARS</span></p>
@@ -1529,6 +1676,8 @@
         const mobileMenuBackdrop = document.getElementById('mobile-menu-backdrop');
         const mobileCategoriesTrigger = document.getElementById('mobile-categories-trigger');
         const mobileCategorySubmenu = document.getElementById('mobile-category-submenu');
+        const desktopCategoriesTrigger = document.getElementById('desktop-categories-trigger');
+        const desktopCatalogMenu = document.getElementById('desktop-catalog-menu');
         const siteHeader = document.querySelector('.site-header');
         const favoritesCount = document.getElementById('cantidad-favoritos');
         const cartCount = document.getElementById('agregar-carrito');
@@ -1598,6 +1747,33 @@
             mobileCategoriesTrigger.setAttribute('aria-expanded', String(!isOpen));
             mobileCategorySubmenu.classList.toggle('hidden', isOpen);
             mobileCategorySubmenu.classList.toggle('flex', !isOpen);
+        });
+        const setDesktopCatalogMenuOpen = (isOpen) => {
+            desktopCategoriesTrigger.setAttribute('aria-expanded', String(isOpen));
+            desktopCatalogMenu.hidden = !isOpen;
+        };
+        desktopCategoriesTrigger.addEventListener('click', () => {
+            const isOpen = desktopCategoriesTrigger.getAttribute('aria-expanded') === 'true';
+            setDesktopCatalogMenuOpen(!isOpen);
+        });
+        desktopCatalogMenu.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => setDesktopCatalogMenuOpen(false));
+        });
+        document.addEventListener('click', (event) => {
+            if (!desktopCatalogMenu.hidden
+                && !desktopCatalogMenu.contains(event.target)
+                && !desktopCategoriesTrigger.contains(event.target)) {
+                setDesktopCatalogMenuOpen(false);
+            }
+        });
+        window.addEventListener('resize', () => {
+            if (window.innerWidth < 1280) setDesktopCatalogMenuOpen(false);
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !desktopCatalogMenu.hidden) {
+                setDesktopCatalogMenuOpen(false);
+                desktopCategoriesTrigger.focus();
+            }
         });
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
