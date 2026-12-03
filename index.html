@@ -96,16 +96,16 @@
         .category-card {
             display: grid;
             place-items: center;
-            width: 175px;
-            height: 175px;
-            min-height: 175px;
-            flex: 0 0 175px;
+            width: 300px;
+            height: 300px;
+            min-height: 300px;
+            flex: 0 0 300px;
             padding: 0;
-            border-radius: 50%;
+            border-radius: 0 !important;
         }
         .catalog-carousel-track {
             display: flex;
-            gap: 1rem;
+            gap: 0;
             overflow-x: auto;
             overscroll-behavior-x: contain;
             scroll-snap-type: x mandatory;
@@ -118,50 +118,63 @@
             display: flex;
             align-items: center;
             gap: .75rem;
-            width: calc(100% + 40px);
-            max-width: 934px;
-            margin-inline: auto;
+            width: 100%;
         }
         .catalog-carousel-shell > .catalog-carousel-track {
             flex: 1;
             min-width: 0;
         }
+        @media (min-width: 1400px) {
+            .category-card {
+                width: 400px;
+                height: 400px;
+                min-height: 400px;
+                flex: 0 0 400px;
+            }
+            .catalog-carousel-shell { position: relative; }
+            .catalog-carousel-button {
+                position: absolute;
+                top: 50%;
+                z-index: 1;
+                transform: translateY(-50%);
+                background: rgba(255,250,241,.92);
+            }
+            #catalog-prev { left: -3.75rem; }
+            #catalog-next { right: -3.75rem; }
+        }
         .catalog-carousel-button {
             display: grid;
             flex: 0 0 auto;
-            width: 5rem;
-            height: 5rem;
+            width: 3rem;
+            height: 3rem;
             place-items: center;
             border: 0;
-            border-radius: 9999px;
+            border-radius: 0;
             color: #66665e;
-            box-shadow: 0 4px 14px rgba(41,38,31,.08);
-            backdrop-filter: blur(10px);
-            transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease, color .2s ease;
+            transition: none;
         }
         .catalog-carousel-button:disabled { cursor: not-allowed; opacity: .75; }
-        .catalog-carousel-button svg { width: 4.5rem; height: 4.5rem; }
+        .catalog-carousel-button svg { width: 2rem; height: 2rem; }
         .catalog-carousel-button[hidden] { display: none; }
-        .catalog-carousel-button:not(:disabled):hover {
-            transform: translateY(-2px);
-            color: #090909;
-        }
-        .catalog-carousel-button:not(:disabled):active { transform: translateY(0) scale(.94); }
         .catalog-carousel-button:focus-visible {
             outline: 2px solid #8a6f3e;
             outline-offset: 3px;
         }
         .catalog-carousel-dots {
-            display: none;
+            display: flex;
             justify-content: center;
             gap: .6rem;
             margin-top: 1.25rem;
         }
         .catalog-carousel-dot {
+            display: block;
             width: .55rem;
             height: .55rem;
+            padding: 0;
+            border: 0;
             border-radius: 9999px;
             background: rgba(91,76,51,.24);
+            cursor: pointer;
             transition: width .2s ease, background-color .2s ease;
         }
         .catalog-carousel-dot.is-active {
@@ -171,7 +184,6 @@
         @media (max-width: 640px) {
             .catalog-carousel-shell { display: block; }
             .catalog-carousel-button { display: none; }
-            .catalog-carousel-dots { display: flex; }
         }
         .category-icon { font-size: 2rem; filter: grayscale(1); transition: transform .3s ease; }
         .category-card:hover .category-icon { transform: translateY(-4px) scale(1.08); }
@@ -265,18 +277,6 @@
         }
         .category-card:hover > img {
             transform: scale(1.04);
-        }
-        @media (max-width: 1023px) {
-            .catalog-carousel-shell {
-                width: calc(100% + 20px);
-                margin-inline: -10px;
-            }
-        }
-        @media (max-width: 639px) {
-            .catalog-carousel-shell {
-                width: calc(100% + 12.2px);
-                margin-inline: -6.1px;
-            }
         }
         @media (max-width: 1023px) {
             .hero-section { min-height: clamp(30rem, 65vw, 42rem); }
@@ -658,14 +658,15 @@
         }
         .catalog-mega-menu-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: .5rem 1.5rem;
+            grid-template-columns: repeat(4, max-content);
+            justify-content: start;
+            gap: calc(1rem + 3px) calc(2rem + 75px);
         }
         .catalog-mega-menu-link {
             display: flex;
             min-width: 0;
             align-items: center;
-            gap: .85rem;
+            gap: .4rem;
             padding: .75rem .25rem;
             border: 0;
             color: #211f1b;
@@ -681,23 +682,58 @@
             outline: 2px solid #8a6f3e;
             outline-offset: 3px;
         }
-        .catalog-mega-menu-link img {
-            width: 4rem;
-            height: 4rem;
+        .catalog-mega-menu-icon {
+            width: 1.5rem;
+            height: 1.5rem;
             flex: 0 0 auto;
+            padding: 0;
             border: 0;
-            border-radius: 50%;
+            color: #000;
             background: transparent;
-            object-fit: cover;
             transition: transform .2s ease;
         }
-        .catalog-mega-menu-link:hover img,
-        .catalog-mega-menu-link:focus-visible img {
+        .catalog-mega-menu-link:hover .catalog-mega-menu-icon,
+        .catalog-mega-menu-link:focus-visible .catalog-mega-menu-icon {
             transform: scale(1.04);
         }
         .catalog-mega-menu-link span {
             font-size: .9rem;
             font-weight: 500;
+        }
+        .favorites-mega-menu-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8rem;
+            max-height: 14rem;
+            overflow-y: auto;
+        }
+        .favorites-mega-menu-item {
+            display: block;
+            width: 6rem;
+            height: 6rem;
+            flex: 0 0 auto;
+            object-fit: cover;
+        }
+        .favorites-mega-menu-card {
+            display: flex;
+            width: 6rem;
+            flex: 0 0 auto;
+            flex-direction: column;
+            gap: .4rem;
+        }
+        .favorites-mega-menu-buy {
+            width: 100%;
+            min-height: 2rem;
+            border: 1px solid #000;
+            color: #fff;
+            background: #000;
+            font-size: .65rem;
+            font-weight: 700;
+            letter-spacing: .04em;
+        }
+        .favorites-mega-menu-buy:focus-visible {
+            outline: 2px solid #8a6f3e;
+            outline-offset: 3px;
         }
         .site-brand img {
             transition: filter .25s ease;
@@ -1014,10 +1050,10 @@
                     Categorías
                     <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg>
                 </button>
-                <a href="#destacados" class="inline-flex items-center gap-1.5 py-[.65rem] text-black transition-colors duration-200 hover:text-black focus-visible:text-black">
+                <button id="desktop-favorites-trigger" type="button" class="desktop-categories-trigger inline-flex items-center gap-1.5 py-[.65rem] text-black transition-colors duration-200 hover:text-black focus-visible:text-black" aria-expanded="false" aria-controls="desktop-favorites-menu">
                     Favoritos
                     <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg>
-                </a>
+                </button>
                 <a href="#destacados" class="inline-flex items-center gap-1.5 py-[.65rem] text-black transition-colors duration-200 hover:text-black focus-visible:text-black">
                     Novedades
                     <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg>
@@ -1045,34 +1081,46 @@
                 <h2 class="catalog-mega-menu-title">Catálogos</h2>
                 <div class="catalog-mega-menu-grid">
                     <a href="accesorios.html" class="catalog-mega-menu-link">
-                        <img src="collares.jpeg" alt="">
+                        <img src="joyas-preciosas.png" class="catalog-mega-menu-icon" alt="joyas">
                         <span>Joyería</span>
                     </a>
                     <a href="compras.html" class="catalog-mega-menu-link">
-                        <img src="reloj.jpeg" alt="">
+                        <img src="mirar.png" class="catalog-mega-menu-icon" alt="relojes">
                         <span>Relojes</span>
                     </a>
                     <a href="indumentaria.html" class="catalog-mega-menu-link">
-                        <img src="ropa.jpeg" alt="">
+                        <img src="camiseta.png" class="catalog-mega-menu-icon" alt="Indumentaria">
                         <span>Indumentaria</span>
                     </a>
                     <a href="perfumes.html" class="catalog-mega-menu-link">
-                        <img src="perfume.jpeg" alt="">
+                        <img src="perfume.png" class="catalog-mega-menu-icon" alt="Perfumes">
                         <span>Perfumes</span>
                     </a>
                     <a href="infantil.html" class="catalog-mega-menu-link">
-                        <img src="botella-deportivo-niños.png" alt="">
+                        <img src="libro-bebe.png" class="catalog-mega-menu-icon" alt="Infantil">
                         <span>Infantil</span>
                     </a>
                     <a href="accesorios-generales.html" class="catalog-mega-menu-link">
-                        <img src="maya-metalica-utilidad.jpeg" alt="">
+                        <svg class="catalog-mega-menu-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 8h16l-1 13H5L4 8Z"></path>
+                            <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+                        </svg>
                         <span>Accesorios</span>
                     </a>
                     <a href="otros.html" class="catalog-mega-menu-link">
-                        <img src="botella.jpg" alt="">
+                        <svg class="catalog-mega-menu-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"></path>
+                            <path d="m19 16 .7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16Z"></path>
+                        </svg>
                         <span>Otros</span>
                     </a>
                 </div>
+            </div>
+        </nav>
+        <nav id="desktop-favorites-menu" class="catalog-mega-menu favorites-mega-menu" aria-label="Favoritos" hidden>
+            <div class="catalog-mega-menu-inner">
+                <h2 class="catalog-mega-menu-title">Favoritos</h2>
+                <div id="favorites-mega-menu-grid" class="favorites-mega-menu-grid" aria-live="polite"></div>
             </div>
         </nav>
 
@@ -1178,7 +1226,7 @@
                     </svg>
                 </button>
             </div>
-            <div id="catalog-carousel-dots" class="catalog-carousel-dots" aria-hidden="true"></div>
+            <div id="catalog-carousel-dots" class="catalog-carousel-dots" role="group" aria-label="Páginas del carrusel de categorías"></div>
         </section>
 
         <!------Segunda seccion tarjetas productos destacados-->
@@ -1404,7 +1452,7 @@
             rel="noopener noreferrer">
             <img src="wp.png" alt="">
         </a>
-                    <img src="quines-somos-2.jpeg" class="full-image border border-[#8a6f3e]/25 mx-auto aspect-square w-full max-w-[490px] rounded-full bg-[#141a1a]" alt="Selección de accesorios de Tienda">
+                    <img src="quines-somos-2.jpeg" class="full-image mx-auto aspect-square w-full max-w-[490px] rounded-full bg-[#141a1a]" alt="Selección de accesorios de Tienda">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"></div>
                 </div>
             </div>
@@ -1420,7 +1468,7 @@
                 <div class="accordion-item">
                     <button type="button" class="accordion-trigger flex w-full items-center justify-between gap-6 py-5 text-left text-lg font-semibold text-white" aria-expanded="true">
                         <span>¿Quiénes somos?</span>
-                        <span class="accordion-icon text-2xl font-normal text-brand-300">−</span>
+                        <span class="accordion-icon text-3xl font-normal text-black bg-white w-6 h-6 flex items-center justify-center">−</span>
                     </button>
                     <div class="accordion-content pb-5 text-sm leading-relaxed text-[#d1d5db]">
                         Somos una tienda que selecciona accesorios con identidad, calidad y diseños pensados para acompañar tu forma de expresarte.
@@ -1429,7 +1477,7 @@
                 <div class="accordion-item">
                     <button type="button" class="accordion-trigger flex w-full items-center justify-between gap-6 py-5 text-left text-lg font-semibold text-white" aria-expanded="false">
                         <span>¿Qué buscamos?</span>
-                        <span class="accordion-icon text-2xl font-normal text-brand-300">+</span>
+                        <span class="accordion-icon text-3xl font-normal text-black bg-white w-6 h-6 flex items-center justify-center">+</span>
                     </button>
                     <div class="accordion-content hidden pb-5 text-sm leading-relaxed text-[#d1d5db]">
                         Buscamos acercarte piezas versátiles y especiales para que encuentres algo que se sienta realmente tuyo.
@@ -1438,7 +1486,7 @@
                 <div class="accordion-item">
                     <button type="button" class="accordion-trigger flex w-full items-center justify-between gap-6 py-5 text-left text-lg font-semibold text-white" aria-expanded="false">
                         <span>¿Por qué elegirnos?</span>
-                        <span class="accordion-icon text-2xl font-normal text-brand-300">+</span>
+                        <span class="accordion-icon text-3xl font-normal text-black bg-white w-6 h-6 flex items-center justify-center">+</span>
                     </button>
                     <div class="accordion-content hidden pb-5 text-sm leading-relaxed text-[#d1d5db]">
                         Porque cuidamos cada detalle de la selección y te ofrecemos una experiencia simple, cercana y confiable.
@@ -1678,6 +1726,9 @@
         const mobileCategorySubmenu = document.getElementById('mobile-category-submenu');
         const desktopCategoriesTrigger = document.getElementById('desktop-categories-trigger');
         const desktopCatalogMenu = document.getElementById('desktop-catalog-menu');
+        const desktopFavoritesTrigger = document.getElementById('desktop-favorites-trigger');
+        const desktopFavoritesMenu = document.getElementById('desktop-favorites-menu');
+        const favoritesMenuGrid = document.getElementById('favorites-mega-menu-grid');
         const siteHeader = document.querySelector('.site-header');
         const favoritesCount = document.getElementById('cantidad-favoritos');
         const cartCount = document.getElementById('agregar-carrito');
@@ -1691,7 +1742,7 @@
         updateHeaderOnScroll();
 
         const productFromCard = (card) => {
-            const image = card.querySelector('.p-4 > img');
+            const image = card.querySelector('.featured-product-image');
             const price = card.querySelector('p.text-black');
 
             return {
@@ -1715,10 +1766,48 @@
             return products;
         };
 
-        const updateCounters = () => {
-            favoritesCount.textContent = readProducts(STORAGE_KEYS.favorites).length;
+        const renderFavoritesMenu = () => {
+            favoritesMenuGrid.replaceChildren();
+            document.querySelectorAll('#destacados .product-card').forEach((productCard) => {
+                const product = productFromCard(productCard);
+                if (!product.image) return;
+
+                const card = document.createElement('div');
+                card.className = 'favorites-mega-menu-card';
+
+                const image = document.createElement('img');
+                image.className = 'favorites-mega-menu-item';
+                image.src = product.image;
+                image.alt = product.title;
+                image.width = 96;
+                image.height = 96;
+                image.loading = 'lazy';
+                image.decoding = 'async';
+
+                const buyButton = document.createElement('button');
+                buyButton.className = 'favorites-mega-menu-buy';
+                buyButton.type = 'button';
+                buyButton.textContent = 'COMPRAR';
+                buyButton.setAttribute('aria-label', `Agregar ${product.title || 'producto favorito'} al carrito`);
+                buyButton.addEventListener('click', () => {
+                    addProduct(STORAGE_KEYS.cart, product);
+                    window.location.href = 'carrito.html';
+                });
+
+                card.append(image, buyButton);
+                favoritesMenuGrid.append(card);
+            });
+        };
+
+        const updateCartCounter = () => {
             cartCount.textContent = readProducts(STORAGE_KEYS.cart)
                 .reduce((total, product) => total + (Number(product.quantity) || 1), 0);
+        };
+
+        const updateCounters = () => {
+            const favorites = readProducts(STORAGE_KEYS.favorites);
+            favoritesCount.textContent = favorites.length;
+            updateCartCounter();
         };
 
         const setMobileMenuOpen = (isOpen) => {
@@ -1748,33 +1837,69 @@
             mobileCategorySubmenu.classList.toggle('hidden', isOpen);
             mobileCategorySubmenu.classList.toggle('flex', !isOpen);
         });
-        const setDesktopCatalogMenuOpen = (isOpen) => {
-            desktopCategoriesTrigger.setAttribute('aria-expanded', String(isOpen));
-            desktopCatalogMenu.hidden = !isOpen;
+        const setupDesktopDropdown = (trigger, menu, closeOtherMenu) => {
+            let hoverActive = false;
+            let closeTimeout;
+            const setOpen = (isOpen) => {
+                trigger.setAttribute('aria-expanded', String(isOpen));
+                menu.hidden = !isOpen;
+            };
+            const openOnHover = () => {
+                window.clearTimeout(closeTimeout);
+                hoverActive = true;
+                closeOtherMenu();
+                setOpen(true);
+            };
+            const scheduleClose = () => {
+                hoverActive = false;
+                window.clearTimeout(closeTimeout);
+                closeTimeout = window.setTimeout(() => setOpen(false), 200);
+            };
+
+            trigger.addEventListener('mouseenter', openOnHover);
+            trigger.addEventListener('mouseleave', scheduleClose);
+            menu.addEventListener('mouseenter', openOnHover);
+            menu.addEventListener('mouseleave', scheduleClose);
+            trigger.addEventListener('click', () => {
+                const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+                const shouldOpen = hoverActive || !isOpen;
+                if (shouldOpen) closeOtherMenu();
+                setOpen(shouldOpen);
+            });
+            menu.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => setOpen(false));
+            });
+            document.addEventListener('click', (event) => {
+                if (!menu.hidden
+                    && !menu.contains(event.target)
+                    && !trigger.contains(event.target)) {
+                    setOpen(false);
+                }
+            });
+            window.addEventListener('resize', () => {
+                if (window.innerWidth < 1280) setOpen(false);
+            });
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && !menu.hidden) {
+                    setOpen(false);
+                    trigger.focus();
+                }
+            });
+
+            return setOpen;
         };
-        desktopCategoriesTrigger.addEventListener('click', () => {
-            const isOpen = desktopCategoriesTrigger.getAttribute('aria-expanded') === 'true';
-            setDesktopCatalogMenuOpen(!isOpen);
-        });
-        desktopCatalogMenu.querySelectorAll('a').forEach((link) => {
-            link.addEventListener('click', () => setDesktopCatalogMenuOpen(false));
-        });
-        document.addEventListener('click', (event) => {
-            if (!desktopCatalogMenu.hidden
-                && !desktopCatalogMenu.contains(event.target)
-                && !desktopCategoriesTrigger.contains(event.target)) {
-                setDesktopCatalogMenuOpen(false);
-            }
-        });
-        window.addEventListener('resize', () => {
-            if (window.innerWidth < 1280) setDesktopCatalogMenuOpen(false);
-        });
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && !desktopCatalogMenu.hidden) {
-                setDesktopCatalogMenuOpen(false);
-                desktopCategoriesTrigger.focus();
-            }
-        });
+        let setDesktopCatalogMenuOpen = () => {};
+        let setDesktopFavoritesMenuOpen = () => {};
+        setDesktopCatalogMenuOpen = setupDesktopDropdown(
+            desktopCategoriesTrigger,
+            desktopCatalogMenu,
+            () => setDesktopFavoritesMenuOpen(false)
+        );
+        setDesktopFavoritesMenuOpen = setupDesktopDropdown(
+            desktopFavoritesTrigger,
+            desktopFavoritesMenu,
+            () => setDesktopCatalogMenuOpen(false)
+        );
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
                 setMobileMenuOpen(false);
@@ -1851,21 +1976,44 @@
         const catalogNext = document.getElementById('catalog-next');
         const catalogCarouselDots = document.getElementById('catalog-carousel-dots');
         const catalogCards = [...catalogCarousel.querySelectorAll('.category-card')];
-        const catalogDots = catalogCards.map((_, index) => {
-            const dot = document.createElement('span');
-            dot.className = 'catalog-carousel-dot';
-            dot.setAttribute('aria-label', `Categoría ${index + 1} de ${catalogCards.length}`);
-            catalogCarouselDots.append(dot);
-            return dot;
-        });
+        let catalogDots = [];
+
+        const getCatalogCarouselLayout = () => {
+            const firstCard = catalogCards[0];
+            const gap = Number.parseFloat(getComputedStyle(catalogCarousel).gap) || 0;
+            const cardStep = firstCard.getBoundingClientRect().width + gap;
+            const visibleCards = Math.max(1, Math.floor((catalogCarousel.clientWidth + gap + 1) / cardStep));
+            const lastPageStart = Math.max(0, catalogCards.length - visibleCards);
+            const pageStarts = Array.from(
+                { length: Math.ceil(catalogCards.length / visibleCards) },
+                (_, pageIndex) => Math.min(pageIndex * visibleCards, lastPageStart)
+            );
+
+            return { visibleCards, pageStarts };
+        };
+
+        const getCatalogCardOffset = (card) => (
+            card.getBoundingClientRect().left
+            - catalogCarousel.getBoundingClientRect().left
+            + catalogCarousel.scrollLeft
+        );
 
         const updateCatalogCarouselDots = () => {
-            const maxScroll = catalogCarousel.scrollWidth - catalogCarousel.clientWidth;
-            const progress = maxScroll > 0 ? catalogCarousel.scrollLeft / maxScroll : 0;
-            const activeIndex = Math.round(progress * (catalogDots.length - 1));
+            const { pageStarts } = getCatalogCarouselLayout();
+            const activeIndex = pageStarts.reduce((closestIndex, startIndex, index) => {
+                const currentDistance = Math.abs(getCatalogCardOffset(catalogCards[startIndex]) - catalogCarousel.scrollLeft);
+                const closestDistance = Math.abs(getCatalogCardOffset(catalogCards[pageStarts[closestIndex]]) - catalogCarousel.scrollLeft);
+                return currentDistance < closestDistance ? index : closestIndex;
+            }, 0);
 
             catalogDots.forEach((dot, index) => {
-                dot.classList.toggle('is-active', index === activeIndex);
+                const isActive = index === activeIndex;
+                dot.classList.toggle('is-active', isActive);
+                if (isActive) {
+                    dot.setAttribute('aria-current', 'page');
+                } else {
+                    dot.removeAttribute('aria-current');
+                }
             });
         };
 
@@ -1877,23 +2025,40 @@
             catalogNext.disabled = catalogCarousel.scrollLeft + catalogCarousel.clientWidth >= catalogCarousel.scrollWidth - 1;
         };
 
+        const renderCatalogCarouselDots = () => {
+            const { visibleCards, pageStarts } = getCatalogCarouselLayout();
+            catalogCarouselDots.replaceChildren();
+            catalogDots = pageStarts.map((startIndex) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'catalog-carousel-dot';
+                dot.setAttribute(
+                    'aria-label',
+                    `Ver categorías ${startIndex + 1} a ${Math.min(startIndex + visibleCards, catalogCards.length)}`
+                );
+                dot.addEventListener('click', () => {
+                    catalogCarousel.scrollTo({
+                        left: getCatalogCardOffset(catalogCards[startIndex]),
+                        behavior: 'smooth'
+                    });
+                });
+                catalogCarouselDots.append(dot);
+                return dot;
+            });
+            updateCatalogCarouselDots();
+        };
+
         const scrollCatalog = (direction) => {
-            const firstCard = catalogCards[0];
-            const gap = Number.parseFloat(getComputedStyle(catalogCarousel).gap) || 0;
-            const cardStep = firstCard.getBoundingClientRect().width + gap;
-            const visibleCards = Math.max(1, Math.round((catalogCarousel.clientWidth + gap) / cardStep));
-            const currentIndex = catalogCards.reduce((closestIndex, card, index) => {
-                const cardPosition = card.offsetLeft - firstCard.offsetLeft;
-                const closestPosition = catalogCards[closestIndex].offsetLeft - firstCard.offsetLeft;
-                return Math.abs(cardPosition - catalogCarousel.scrollLeft) < Math.abs(closestPosition - catalogCarousel.scrollLeft)
-                    ? index
-                    : closestIndex;
+            const { pageStarts } = getCatalogCarouselLayout();
+            const currentPage = pageStarts.reduce((closestIndex, startIndex, index) => {
+                const currentDistance = Math.abs(getCatalogCardOffset(catalogCards[startIndex]) - catalogCarousel.scrollLeft);
+                const closestDistance = Math.abs(getCatalogCardOffset(catalogCards[pageStarts[closestIndex]]) - catalogCarousel.scrollLeft);
+                return currentDistance < closestDistance ? index : closestIndex;
             }, 0);
-            const lastPageStart = Math.max(0, catalogCards.length - visibleCards);
-            const targetIndex = Math.max(0, Math.min(lastPageStart, currentIndex + direction * visibleCards));
+            const targetPage = Math.max(0, Math.min(pageStarts.length - 1, currentPage + direction));
 
             catalogCarousel.scrollTo({
-                left: catalogCards[targetIndex].offsetLeft - firstCard.offsetLeft,
+                left: getCatalogCardOffset(catalogCards[pageStarts[targetPage]]),
                 behavior: 'smooth'
             });
         };
@@ -1903,11 +2068,17 @@
         catalogCarousel.addEventListener('scroll', updateCatalogCarouselControls, { passive: true });
         catalogCarousel.addEventListener('scroll', updateCatalogCarouselDots, { passive: true });
         window.addEventListener('resize', () => {
+            renderCatalogCarouselDots();
             updateCatalogCarouselControls();
-            updateCatalogCarouselDots();
         });
+        catalogCards[0].addEventListener('transitionend', (event) => {
+            if (event.propertyName === 'width') {
+                renderCatalogCarouselDots();
+                updateCatalogCarouselControls();
+            }
+        });
+        renderCatalogCarouselDots();
         updateCatalogCarouselControls();
-        updateCatalogCarouselDots();
 
         const reviewsToggle = document.getElementById('reviews-toggle');
         const reviewsPanel = document.getElementById('resenas-panel');
@@ -1961,6 +2132,12 @@
         });
 
         updateCounters();
+        renderFavoritesMenu();
+        window.addEventListener('storage', (event) => {
+            if (event.key === null || event.key === STORAGE_KEYS.favorites || event.key === STORAGE_KEYS.cart) {
+                updateCounters();
+            }
+        });
 
 
         
