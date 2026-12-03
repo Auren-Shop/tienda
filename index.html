@@ -101,6 +101,7 @@
             min-height: 175px;
             flex: 0 0 175px;
             padding: 0;
+            border-radius: 50%;
         }
         .catalog-carousel-track {
             display: flex;
@@ -373,7 +374,7 @@
         }
         .category-card, article {
             border-color: rgba(91,76,51,.16) !important;
-            background-color: #fffaf1 !important;
+            background-color: #ffffff !important;
             color: #211f1b;
         }
         .category-card:hover, article:hover {
@@ -631,6 +632,21 @@
         .site-brand img {
             transition: filter .25s ease;
         }
+        .mobile-site-brand { display: none; }
+        .mobile-site-brand img {
+            width: 122px;
+            height: 45px;
+            object-fit: contain;
+            filter: brightness(0);
+        }
+        @media (max-width: 1279px) {
+            .site-header .header-top {
+                grid-template-columns: minmax(0, 1fr) auto;
+            }
+            .site-header .header-top > .site-brand { display: none; }
+            .site-header .header-top > .header-search { grid-column: 1; }
+            .mobile-site-brand { display: flex; }
+        }
         .site-header.is-scrolled {
             background-color: #fff !important;
             border-bottom-color: rgba(91,76,51,.14);
@@ -782,18 +798,7 @@
             letter-spacing: .12em;
             text-transform: uppercase;
         }
-        .mobile-menu-close {
-            display: grid;
-            width: 2.5rem;
-            height: 2.5rem;
-            place-items: center;
-            border: 1px solid rgba(217,183,119,.24);
-            border-radius: 9999px;
-            background: rgba(255,255,255,.04);
-            color: #f3eee4;
-            font-size: 1.35rem;
-            line-height: 1;
-        }
+        
         .mobile-menu-close:hover,
         .mobile-menu-close:focus-visible {
             border-color: rgba(217,183,119,.5);
@@ -914,13 +919,16 @@
                 <a href="#destacados" class="relative py-[.65rem] text-black transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-black after:content-[''] after:transition-transform after:duration-200 hover:text-black hover:after:scale-x-100 focus-visible:text-black focus-visible:after:scale-x-100">Novedades</a>
                 <a href="#nosotros" class="relative py-[.65rem] text-black transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-black after:content-[''] after:transition-transform after:duration-200 hover:text-black hover:after:scale-x-100 focus-visible:text-black focus-visible:after:scale-x-100">Nosotros</a>
             </nav>
-            <div class="flex justify-start px-4 py-2 sm:px-6 xl:hidden">
+            <div class="relative flex justify-start px-4 py-2 sm:px-6 xl:hidden">
                 <!-- Botón menú móvil -->
                 <button id="menu-btn" aria-label="Abrir menú" aria-controls="mobile-menu" aria-expanded="false">
                     <span class="menu-lines" aria-hidden="true">
                         <img src="menu.png" alt="Menú">
                     </span>
                 </button>
+                <a href="#" class="mobile-site-brand absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" aria-label="Auren, inicio">
+                    <img src="marca-auren.png" alt="">
+                </a>
             </div>
         </div>
 
@@ -928,7 +936,7 @@
         <nav id="mobile-menu" aria-label="Navegación móvil" class="hidden flex-col gap-1 border-t border-white/10 bg-[#f3eee4] px-4 pb-4 pt-3 text-sm font-medium text-slate-400 sm:px-6 xl:hidden">
             <div class="mobile-menu-header">
                 <span class="mobile-menu-title">Menú</span>
-                <button id="mobile-menu-close" type="button" class="mobile-menu-close" aria-label="Cerrar menú">&times;</button>
+                <button id="mobile-menu-close" type="button" class="mobile-menu-close text-lg" aria-label="Cerrar menú">cerrar</button>
             </div>
             <a href="#" aria-current="page" class="mobile-menu-link block rounded-r-sm px-4 py-3">Inicio</a>
             <button id="mobile-categories-trigger" type="button" class="mobile-menu-link" aria-expanded="false" aria-controls="mobile-category-submenu">Categorías</button>
@@ -984,35 +992,35 @@
                 </button>
                 
                 <div id="catalog-carousel" class="catalog-carousel-track" role="region" aria-label="Categorías del catálogo" aria-roledescription="carrusel" tabindex="0">
-                <button id="btn-bijouterie" class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 rounded p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
+                <button id="btn-bijouterie" class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
                     <img src="collares.jpeg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-100">
                     <span class="absolute inset-0 z-10 flex items-center justify-center bg-black/20 text-lg font-bold text-white">Joyería</span>
                 </button>
 
-                <button id="btn-relojes" class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 rounded p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
+                <button id="btn-relojes" class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
                     <img src="reloj.jpeg" class="absolute inset-0 h-full w-full object-cover opacity-100" alt="">
                     <span class="absolute inset-0 z-10 flex items-center justify-center bg-black/20 text-lg font-bold text-white">Relojes</span>
                 </button>
 
-                <button id="btn-indumentaria" class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 rounded p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
+                <button id="btn-indumentaria" class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
                     <img src="ropa.jpeg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-100">
                     <span class="absolute inset-0 z-10 flex items-center justify-center bg-black/20 text-lg font-bold text-white">Ropa</span>
                 </button>
 
-                <button class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 rounded p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
+                <button class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
                     <img src="perfume.jpeg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-100">
                     <span class="absolute inset-0 z-10 flex items-center justify-center bg-black/20 text-lg font-bold text-white">Perfumes</span>
                 </button>
 
-                <button class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 rounded p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
+                <button class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
                     <span class="block text-lg text-slate-950 font-bold">Infantil</span>
                 </button>
 
-                <button class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 rounded p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
+                <button class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
                     <span class="block text-lg text-slate-950 font-bold">Accesorios</span>
                 </button>
 
-                <button class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 rounded p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
+                <button class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
                     <span class="block text-lg text-slate-950 font-bold">Otros</span>
                 </button>
                 </div>
@@ -1038,7 +1046,7 @@
                 <article data-id="reloj-clasico-negro" class="product-card min-w-0 border border-white/10 shadow-sm overflow-hidden flex flex-col">
                     <div class="flex justify-end">
                         <button type="button" class="favorite-button" aria-label="Agregar a favoritos">
-                            <img src="favorite.png" class="w-7 h-7 invert" alt="">
+                            <img src="favorite.png" class="w-7 h-7 invert hover:invert" alt="">
                         </button>
                     </div>
             
@@ -1047,7 +1055,7 @@
                         <span class="text-xs font-semibold text-brand-300 uppercase tracking-[0.15em]">Relojes</span>
                         <p class="font-medium text-slate-100 mt-1">Reloj clásico negro</p>
                         <p class="text-black mt-1">$18,000 <span class="text-xs text-slate-500">ARS</span></p>
-                        <button type="button" class="cart-button flex justify-center items-center gap-2 mt-auto pt-2 w-full border border-brand-400/70 text-brand-300 py-2 text-sm font-semibold hover:bg-brand-500 hover:text-slate-900 transition-colors">
+                        <button type="button" class="cart-button flex justify-center items-center gap-2 mt-auto pt-2 w-full border border-brand-400/70 text-slate-800 py-2 text-sm font-semibold hover:bg-black hover:text-white transition-colors">
                             <img src="icon-carrito.png" class="w-5 h-5" alt="">
                             Agregar carrito
                         </button>
@@ -1066,7 +1074,7 @@
                         <span class="text-xs font-semibold text-brand-300 uppercase tracking-[0.15em]">Collares</span>
                         <p class="font-medium text-slate-100 mt-1">Collar de oro</p>
                         <p class="text-black mt-1">$20,000 <span class="text-xs text-slate-500">ARS</span></p>
-                        <button type="button" class="cart-button flex justify-center items-center gap-2 mt-auto pt-2 w-full border border-brand-400/70 text-brand-300 py-2 text-sm font-semibold hover:bg-brand-500 hover:text-slate-950 transition-colors">
+                        <button type="button" class="cart-button flex justify-center items-center gap-2 mt-auto pt-2 w-full border border-brand-400/70 text-slate-800 py-2 text-sm font-semibold  hover:bg-black hover:text-white transition-colors">
                             <img src="icon-carrito.png" class="w-5 h-5" alt="">
                             Agregar carrito
                         </button>
@@ -1084,8 +1092,8 @@
                         <span class="text-xs font-semibold text-brand-300 uppercase tracking-[0.15em]">Relojes</span>
                         <p class="font-medium text-slate-100 mt-1">Reutilizable y portátil</p>
                         <p class="text-black mt-1">$39,920 <span class="text-xs text-slate-500">ARS</span></p>
-                        <button type="button" class="cart-button flex justify-center items-center gap-2 mt-auto pt-2 w-full border border-brand-400/70 text-brand-300 py-2 text-sm font-semibold hover:bg-brand-500 hover:text-slate-950 transition-colors">
-                            <img src="icon-carrito.png" class="w-5 h-5" alt="">
+                        <button type="button" class="cart-button flex justify-center items-center gap-2 mt-auto pt-2 w-full border border-brand-400/70 text-slate-800 py-2 text-sm font-semibold  hover:bg-black hover:text-white transition-colors">
+                            <img src="icon-carrito.png" class="w-5 h-5 " alt="">
                             Agregar carrito
                         </button>
                     </div>
@@ -1102,7 +1110,7 @@
                         <span class="text-xs font-semibold text-brand-300 uppercase tracking-[0.15em]">Indumentaria</span>
                         <p class="font-medium text-slate-100 mt-1">Remera color bitage</p>
                         <p class="text-black mt-1">$25,600 <span class="text-xs text-slate-500">ARS</span></p>
-                        <button type="button" class="cart-button flex justify-center items-center gap-2 mt-auto pt-2 w-full border border-brand-400/70 text-brand-300 py-2 text-sm font-semibold hover:bg-brand-500 hover:text-slate-950 transition-colors">
+                        <button type="button" class="cart-button flex justify-center items-center gap-2 mt-auto pt-2 w-full border border-brand-400/70 text-slate-800 py-2 text-sm font-semibold  hover:bg-black hover:text-white transition-colors">
                             <img src="icon-carrito.png" class="w-5 h-5" alt="">
                             Agregar carrito
                         </button>
