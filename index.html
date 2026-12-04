@@ -1207,7 +1207,7 @@
                     <span class="absolute inset-0 z-10 flex items-center justify-center bg-black/20 text-lg font-bold text-white">Perfumes</span>
                 </button>
 
-                <button class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
+                <button id="btn-infatil" class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
                     <span class="block text-lg text-slate-950 font-bold">Infantil</span>
                 </button>
 
@@ -1970,6 +1970,13 @@
         document.getElementById('btn-bijouterie').addEventListener('click', () => {
             window.location.href = 'accesorios.html';
         });
+
+
+        document.getElementById('btn-infatil').addEventListener('click', () => {
+            window.location.href = 'infantil.html';
+        });
+
+
 
         const catalogCarousel = document.getElementById('catalog-carousel');
         const catalogPrevious = document.getElementById('catalog-prev');
