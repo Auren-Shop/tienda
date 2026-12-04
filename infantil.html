@@ -3,23 +3,572 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
     <title>Infantil | Auren</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="catalogo-categoria.css">
+    <style>
+        :root {
+            --ink: #1f1d19;
+            --muted: #777267;
+            --paper: #f7f4ee;
+            --gold: #927349;
+        }
+
+        body {
+            color: var(--ink);
+            background: #fdfcf9;
+            font-family: Montserrat, sans-serif;
+        }
+
+        .category-page-header {
+            position: sticky;
+            z-index: 20;
+            top: 0;
+            border-color: rgba(31, 29, 25, .12);
+            background: rgba(253, 252, 249, .94);
+            backdrop-filter: blur(14px);
+        }
+
+        .category-page-copy p,
+        .category-page-copy h1,
+        .category-page-brand,
+        .category-page-back {
+            color: var(--ink);
+        }
+
+        .category-page-kicker {
+            color: var(--gold) !important;
+        }
+
+        .category-page-status {
+            border-left-color: var(--gold);
+        }
+
+        .category-page-image {
+            background: #fff;
+        }
+
+        .watch-price,
+        .watch-price span {
+            color: var(--ink) !important;
+        }
+
+        .watch-card {
+            position: relative;
+            display: flex;
+            width: 100%;
+            max-width: 310px;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid rgba(31, 29, 25, .12);
+            background: #fff;
+            cursor: pointer;
+            transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+        }
+
+        .watch-card:hover {
+            border-color: rgba(146, 115, 73, .55);
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(52, 43, 31, .12);
+        }
+
+        .watch-card:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 3px;
+        }
+
+        .watch-product-image {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: contain;
+            background: linear-gradient(145deg, #fbfaf7, #f1ede5);
+            transition: transform .35s ease;
+        }
+
+        .watch-card:hover .watch-product-image {
+            transform: scale(1.025);
+        }
+
+        .watch-info {
+            width: 100%;
+            padding: 1.1rem 1.25rem 1.25rem;
+            background: #fff;
+        }
+
+        .watch-name {
+            color: var(--ink);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .watch-price {
+            margin-top: .45rem;
+            font-size: .9rem;
+            font-weight: 700;
+        }
+
+        .watch-card-action {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            margin-top: .9rem;
+            color: var(--gold);
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .watch-card-action::after {
+            content: '→';
+            font-size: 1rem;
+            transition: transform .2s ease;
+        }
+
+        .watch-card:hover .watch-card-action::after {
+            transform: translateX(4px);
+        }
+
+        .infantil-main {
+            max-width: 1180px;
+            min-height: calc(100vh - 73px);
+            margin: 0 auto;
+            padding: 3.5rem 1.5rem 5rem;
+        }
+
+        .catalog-heading {
+            display: grid;
+            grid-template-columns: 1fr minmax(18rem, 31rem);
+            align-items: end;
+            gap: 3rem;
+            min-height: 190px;
+            margin-bottom: 2.25rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(31, 29, 25, .12);
+        }
+
+        .catalog-heading h1 {
+            display: block;
+            margin: 0;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(4rem, 8vw, 6.5rem);
+            line-height: .78;
+        }
+
+        .catalog-heading .category-page-kicker {
+            margin-bottom: 1.25rem;
+        }
+
+        .catalog-heading .category-page-status {
+            margin: 0;
+            max-width: 31rem;
+            border-left: 1px solid var(--gold);
+            color: #686358;
+            line-height: 1.8;
+        }
+
+        .catalog-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+        }
+
+        .catalog-toolbar p {
+            color: var(--muted);
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 310px));
+            justify-content: start;
+            gap: 1.5rem;
+        }
+
+        #modal {
+            position: fixed;
+            inset: 0;
+            display: none;
+            width: min(92vw, 860px);
+            height: min(88vh, 720px);
+            max-height: calc(100vh - 1.5rem);
+            margin: auto;
+            padding: 0;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            color: #000;
+            background: #fff;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, .25);
+        }
+
+        #modal[open] {
+            display: block;
+        }
+
+        #modal::backdrop {
+            background: rgba(181, 177, 177, 0.65);
+        }
+
+        .modal-layout {
+            display: grid;
+            width: 100%;
+            height: 100%;
+            grid-template-columns: minmax(0, 1fr) minmax(280px, .95fr);
+        }
+
+        .modal-visual {
+            display: flex;
+            min-width: 0;
+            min-height: 0;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+            border-right: 1px solid #e4e1e1;
+            background: #fff;
+        }
+
+        .modal-carousel {
+            position: relative;
+            width: 100%;
+            min-height: 0;
+            flex: 1;
+            overflow: hidden;
+            border: 1px solid #e4e1e1;
+            background: #fff;
+        }
+
+        .modal-carousel-track {
+            display: flex;
+            height: 100%;
+            transition: transform .3s ease;
+        }
+
+        .modal-carousel-track:empty::after {
+            display: grid;
+            flex: 0 0 100%;
+            min-height: 230px;
+            place-items: center;
+            content: 'Imagen pendiente de cargar';
+        }
+
+        .modal-carousel img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 230px;
+            flex: 0 0 100%;
+            object-fit: contain;
+        }
+
+        .carousel-control {
+            position: absolute;
+            z-index: 1;
+            top: 50%;
+            display: grid;
+            width: 2.25rem;
+            height: 2.25rem;
+            place-items: center;
+            border: 1px solid #e4e1e1;
+            border-radius: 50%;
+            color: #000;
+            background: #fff;
+            transform: translateY(-50%);
+        }
+
+        .carousel-control.anterior {
+            left: .75rem;
+        }
+
+        .carousel-control.siguiente {
+            right: .75rem;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: .7rem;
+            left: 50%;
+            display: flex;
+            gap: .4rem;
+            transform: translateX(-50%);
+        }
+
+        .carousel-dot {
+            width: .45rem;
+            height: .45rem;
+            border: 1px solid #e4e1e1;
+            border-radius: 50%;
+            background: #fff;
+        }
+
+        .carousel-dot.active {
+            background: #000;
+        }
+
+        .quantity-control {
+            display: grid;
+            width: 100%;
+            grid-template-columns: auto 2.75rem 2.75rem 2.75rem;
+            align-items: center;
+            gap: .5rem;
+            margin-top: .75rem;
+            padding: .4rem;
+            border: 1px solid #e4e1e1;
+            background: #fff;
+        }
+
+        .quantity-control h2 {
+            margin-right: auto;
+            font-size: .7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .quantity-control button,
+        .quantity-control span {
+            display: grid;
+            width: 2.25rem;
+            height: 2.25rem;
+            place-items: center;
+            border: 1px solid #e4e1e1;
+            color: #000;
+            background: #fff;
+        }
+
+        .quantity-control button:hover {
+            color: #fff;
+            background: #000;
+        }
+
+        .quantity-control span {
+            font-weight: 700;
+        }
+
+        .modal-copy {
+            display: flex;
+            min-width: 0;
+            min-height: 0;
+            flex-direction: column;
+            overflow-y: auto;
+            padding: 1.5rem;
+            color: #000;
+            background: #fff;
+        }
+
+        .modal-label,
+        .modal-meta,
+        .modal-description,
+        .modal-copy h2,
+        .modal-price {
+            color: #000;
+        }
+
+        .modal-label {
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+        }
+
+        .modal-copy h2 {
+            margin-top: .5rem;
+            font-size: 2rem;
+        }
+
+        .modal-price {
+            margin-top: .8rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .modal-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .5rem;
+            margin-top: 1rem;
+            padding: .75rem 0;
+            border-block: 1px solid #e4e1e1;
+        }
+
+        .modal-meta span {
+            display: block;
+            margin-bottom: .25rem;
+            font-size: .65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .modal-description {
+            margin-top: 1rem;
+            line-height: 1.55;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: .5rem;
+            margin-top: auto;
+            padding-top: 1rem;
+        }
+
+        .modal-actions button {
+            flex: 1;
+            padding: .7rem .8rem;
+            border: 1px solid #e4e1e1;
+            color: #000;
+            background: #fff;
+            font-size: .7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .modal-actions button:first-child {
+            color: #fff;
+            background: #000;
+        }
+
+        .modal-actions button:first-child:disabled {
+            cursor: not-allowed;
+            opacity: .6;
+        }
+
+        @media (max-width: 640px) {
+            #modal {
+                height: auto;
+                max-height: 92vh;
+                overflow-y: auto;
+            }
+
+            .modal-layout {
+                height: auto;
+                grid-template-columns: 1fr;
+            }
+
+            .modal-visual {
+                height: 18rem;
+                border-right: 0;
+                border-bottom: 1px solid #e4e1e1;
+            }
+
+            .modal-copy {
+                min-height: 20rem;
+                padding: 1.25rem;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .infantil-main {
+                padding: 2.25rem 1rem 3.5rem;
+            }
+
+            .catalog-heading {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .catalog-heading h1 {
+                font-size: 4.25rem;
+            }
+
+            .catalog-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: .75rem;
+            }
+
+            .watch-info {
+                padding: .9rem;
+            }
+
+            .watch-name {
+                font-size: .86rem;
+            }
+
+            .watch-card-action {
+                display: none;
+            }
+        }
+    </style>
 </head>
 <body>
     <header class="category-page-header">
         <a class="category-page-brand" href="index.html">AUREN</a>
-        <a class="category-page-back" href="index.html#catalogos">Volver a catálogos</a>
-    </header>
-    <main class="category-page-main">
-        <div class="category-page-copy">
-            <p class="category-page-kicker">Catálogo Auren</p>
-            <h1>Infantil</h1>
-            <p class="category-page-status">Estamos preparando este catálogo. Pronto vas a encontrar aquí las novedades de esta categoría.</p>
+        <div class="ml-auto flex items-center gap-4">
+            <a class="category-page-back" href="index.html#catalogos">Volver a catálogos</a>
+            <a href="carrito.html" aria-label="Carrito de compras" class="relative flex h-10 w-10 items-center justify-center bg-white">
+                <img src="icon-carrito.png" alt="" class="h-6 w-6">
+                <span id="agregar-carrito" class="absolute -right-2 -top-2 min-w-5 rounded-full bg-white px-1 text-center text-xs font-bold leading-5 text-black" aria-live="polite">0</span>
+            </a>
         </div>
-        <div class="category-page-image">
-            <img src="botella-deportivo-niños.png" alt="Botella deportiva infantil">
+    </header>
+    <main class="infantil-main">
+        <section class="catalog-heading">
+            <div class="category-page-copy">
+                <p class="category-page-kicker">Para los más chicos</p>
+                <h1>Infantil</h1>
+            </div>
+            <p class="category-page-status">Descubrí nuestra selección infantil, con opciones para acompañar sus juegos, paseos y aventuras de cada día. Encontrá algo especial para ellos.</p>
+        </section>
+        <div class="catalog-toolbar">
+            <p>Selección Auren</p>
+            <p>1 producto</p>
+        </div>
+        <div class="catalog-grid">
+            <article class="tarjeta watch-card" 
+            data-id="botella-stitch-infantil" 
+            data-categoria="Infantil" 
+            data-imagen="botella.jpeg" 
+            data-imagenes="botella-1.jpeg,botella-2.jpeg,botella-3.jpeg" 
+            data-titulo="Botella de Stitch" 
+            data-precios="$10.000" 
+            data-marca="AUREN" 
+            data-detalles="Botella infantil de alta durabilidad, diseñada con el estilo de Stitch y Lilo. Práctica, liviana y resistente, ideal para acompañar a los más chicos en el colegio, paseos y actividades diarias.">
+                <img src="botella.jpeg" alt="Botella infantil con diseño de Stitch y Lilo" class="watch-product-image">
+                <div class="watch-info">
+                    <p class="watch-name">Botella de Stitch</p>
+                    <p class="watch-price">$10.000 <span>ARS</span></p>
+                    <p class="watch-card-action">Ver producto</p>
+                </div>
+            </article>
         </div>
     </main>
+    <dialog id="modal" aria-labelledby="titulo" aria-describedby="detalles">
+        <div class="modal-layout">
+            <div class="modal-visual">
+                <div class="modal-carousel" aria-label="Galería del producto">
+                    <div class="modal-carousel-track" id="modal-carousel-track"></div>
+                    <button type="button" class="carousel-control anterior" aria-label="Imagen anterior">❮</button>
+                    <button type="button" class="carousel-control siguiente" aria-label="Imagen siguiente">❯</button>
+                    <div class="carousel-dots" id="carousel-dots" aria-label="Seleccionar imagen"></div>
+                </div>
+                <div class="quantity-control">
+                    <h2>Cantidad</h2>
+                    <button type="button" class="query-min" aria-label="Disminuir cantidad">-</button>
+                    <span class="query-numer">1</span>
+                    <button type="button" class="query-max" aria-label="Aumentar cantidad">+</button>
+                </div>
+            </div>
+            <div class="modal-copy">
+                <p class="modal-label">Detalle del producto</p>
+                <h2 id="titulo"></h2>
+                <p class="modal-price" id="precios"></p>
+                <div class="modal-meta">
+                    <p><span>Marca</span><strong id="marca"></strong></p>
+                    <p><span>Categoría</span><strong>Infantil</strong></p>
+                </div>
+                <p class="modal-description" id="detalles"></p>
+                <form method="dialog" class="modal-actions">
+                    <button type="button">Agregar al carrito</button>
+                    <button type="submit">Cerrar</button>
+                </form>
+            </div>
+        </div>
+    </dialog>
+    <script src="funciones.js" defer></script>
 </body>
 </html>
