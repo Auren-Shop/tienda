@@ -139,6 +139,23 @@
         .watch-name { color: #29261f; font-size: .9rem; font-weight: 600; }
         .watch-price { margin-top: .45rem; color: #725a32; font-size: .85rem; font-weight: 700; }
         .watch-price span { font-weight: 400; }
+        .watch-card-action {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            margin-top: .9rem;
+            color: #8a6f3e;
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+        .watch-card-action::after {
+            content: '→';
+            font-size: 1rem;
+            transition: transform .2s ease;
+        }
+        .watch-card:hover .watch-card-action::after { transform: translateX(4px); }
         .catalog-tab {
             display: inline-flex;
             align-items: center;
@@ -306,6 +323,7 @@
             .quantity-control { width: auto; margin: .75rem; }
             .modal-copy { padding: 1rem; }
             .modal-copy h2 { font-size: 2rem; }
+            .watch-card-action { display: none; }
         }
         @media (prefers-reduced-motion: reduce) {
             .watch-card, .modal-carousel-track { transition: none; }
@@ -321,15 +339,13 @@
                 <span class="catalog-brand-kicker">Colección Auren</span>
                 <span class="catalog-brand-title">Bijouterie<span>.</span></span>
             </a>
-            <div class="ml-auto flex items-center gap-3">
+            <div class="ml-auto flex items-center gap-8">
                 <a href="carrito.html" aria-label="Carrito de compras" class="relative rounded-full p-2.5 transition-colors hover:border-[#8a6f3e] hover:bg-white/70">
                     <img src="icon-carrito.png" class="h-6 w-6" alt="">
                     <span id="agregar-carrito" class="absolute -right-1 -top-1 min-w-5 rounded-full px-1 text-center text-[10px] font-bold leading-5 text-black" aria-live="polite">0</span>
                 </a>
-                <a href="index.html" aria-label="Volver a la tienda" title="Volver a la tienda" class="hidden h-11 w-11 items-center justify-center rounded-full bg-[#fffaf1] p-0 text-[#725a32] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-black hover:bg-black hover:text-white hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a6f3e] sm:inline-flex">
-                    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="h-5 w-6">
-                        <path d="M12.5 4.5 7 10l5.5 5.5M7.5 10H17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+                <a href="index.html" aria-label="Volver a la tienda" title="Volver a la tienda" class="hidden h-11 w-fit cursor-pointer items-center justify-center border-b border-black shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a6f3e] sm:inline-flex">
+                    Volver al inicio.
                 </a>
             </div>
         </div>
@@ -361,9 +377,9 @@
         </div>
 
         <div class="mx-auto mb-8 flex w-full max-w-7xl flex-wrap gap-4 px-4 sm:px-6 lg:px-8 border-b border-[#5b4c32]/40 border-t border-[#5b4c32]/40 pb-6 pt-6" role="tablist" aria-label="Categorías de accesorios">
-            <button id="tab-collares" class="catalog-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-collares" tabindex="0">Collares<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg></button>
-            <button id="tab-aros" class="catalog-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-aros" tabindex="-1">Aros<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg></button>
-            <button id="tab-anillos" class="catalog-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-anillos" tabindex="-1">Anillos<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg></button>
+            <button id="tab-collares" class="catalog-tab text-lg" type="button" role="tab" aria-selected="true" aria-controls="panel-collares" tabindex="0">Collares<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg></button>
+            <button id="tab-aros" class="catalog-tab text-lg" type="button" role="tab" aria-selected="false" aria-controls="panel-aros" tabindex="-1">Aros<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg></button>
+            <button id="tab-anillos" class="catalog-tab text-lg" type="button" role="tab" aria-selected="false" aria-controls="panel-anillos" tabindex="-1">Anillos<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg></button>
         </div>
 
         <section id="panel-collares" role="tabpanel" aria-labelledby="tab-collares" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
@@ -380,7 +396,13 @@
                 data-marca="AUREN" 
                 data-detalles="Set dorado con piedras brillantes. Combinación clásica de collar, pulsera, anillo y aros haciendo juego. Elegancia atemporal para elevar cualquier look..">
                     <img src="collares-convinados.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Set de joyas brillante</p><p class="watch-price text-base text-gray-900">$30,000 <span class="text-gray-400">ARS</span></p></div>
+                    <div class="watch-info">
+                        <p class="watch-name">Set de joyas brillante</p>
+                        <p class="watch-price text-base text-gray-900">$30,000 
+                            <span class="text-gray-400">ARS</span>
+                            <span class="text-gray-400 text-sm ml-1 line-through">$35,000</span>
+                        </p>
+                    </div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -393,7 +415,13 @@
                 data-marca="AUREN" 
                 data-detalles="Cadena plateada con dije de corazón. Diseño delicado de eslabones finos con cierre regulable y un dije liso de acabado espejo con volumen..">
                     <img src="collar-corazon.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Collar corazon</p><p class="watch-price text-base text-gray-900">$6,000 <span class="text-gray-400">ARS</span></p></div>
+                    <div class="watch-info">
+                        <p class="watch-name">Collar corazon</p>
+                        <p class="watch-price text-base text-gray-900">$6,000 
+                            <span class="text-gray-400">ARS</span>
+                            <span class="text-gray-400 text-sm ml-1 line-through">$9,000</span>
+                        </p>
+                    </div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -406,7 +434,13 @@
                 data-marca="AUREN" 
                 data-detalles="Cadena plateada con perla central. Diseño delicado de eslabones finos con pequeñas esferas metálicas intercaladas, cierre regulable y una perla blanca protagonista..">
                     <img src="joyeria-4.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Collar perlas</p><p class="watch-price text-base text-gray-900">$7,000 <span class="text-gray-400">ARS</span></p></div>
+                    <div class="watch-info">
+                        <p class="watch-name">Collar perlas</p>
+                        <p class="watch-price text-base text-gray-900">$7,000 
+                            <span class="text-gray-400">ARS</span>
+                            <span class="text-gray-400 text-sm ml-1 line-through">$10,000</span>
+                        </p>
+                    </div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -419,7 +453,13 @@
                 data-marca="AUREN" 
                 data-detalles="Cadena plateada con dijes de mariposas. Diseño delicado de eslabones finos con cierre regulable y mariposas texturadas distribuidas a lo largo del frente..">
                     <img src="collar-mariposa.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Collar mariposa</p><p class="watch-price text-base text-gray-900">$6,000 <span class="text-gray-400">ARS</span></p></div>
+                    <div class="watch-info">
+                        <p class="watch-name">Collar mariposa</p>
+                        <p class="watch-price text-base text-gray-900">$6,000 
+                            <span class="text-gray-400">ARS</span>
+                            <span class="text-gray-400 text-sm ml-1 line-through">$9,000</span>
+                        </p>
+                    </div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -432,7 +472,13 @@
                 data-marca="AUREN" 
                 data-detalles="Cadena doble plateada con dije de corazón. Diseño regulable en capas que combina una tira fina con cuentas metálicas y otra de eslabones con un dije de corazón liso..">
                     <img src="joyeria-6.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Collar duo</p><p class="watch-price text-base text-gray-900">$7,000 <span class="text-gray-400">ARS</span></p></div>
+                    <div class="watch-info">
+                        <p class="watch-name">Collar duo</p>
+                        <p class="watch-price text-base text-gray-900">$7,000 
+                            <span class="text-gray-400">ARS</span>
+                            <span class="text-gray-400 text-sm ml-1 line-through">$10,000</span>
+                        </p>
+                    </div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -445,7 +491,13 @@
                 data-marca="AUREN" 
                 data-detalles="Cadenita plateada con dije de estrella. Diseño minimalista de eslabones finos con cierre regulable y una estrella lisa integrada en el centro..">
                     <img src="collar-estrella.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Collar estrella</p><p class="watch-price text-base text-gray-900">$6,000 <span class="text-gray-400">ARS</span></p></div>
+                    <div class="watch-info">
+                        <p class="watch-name">Collar estrella</p>
+                        <p class="watch-price text-base text-gray-900">$6,000 
+                            <span class="text-gray-400">ARS</span>
+                            <span class="text-gray-400 text-sm ml-1 line-through">$9,000</span>
+                        </p>
+                    </div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -458,7 +510,13 @@
                 data-marca="AUREN" 
                 data-detalles="Pulsera plateada de eslabones Fígaro. Diseño clásico y versátil con eslabones alternados de acabado brillante y cadena extensora regulable con placa lisa.">
                     <img src="pulseria.jpeg" alt="Accesorio especial" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Pulsera de plata</p><p class="watch-price text-base text-gray-900">$6,000 <span class="text-gray-400">ARS</span></p></div>
+                    <div class="watch-info">
+                        <p class="watch-name">Pulsera de plata</p>
+                        <p class="watch-price text-base text-gray-900">$6,000 
+                            <span class="text-gray-400">ARS</span>
+                            <span class="text-gray-400 text-sm ml-1 line-through">$9,000</span>
+                        </p>
+                    </div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -471,7 +529,13 @@
                 data-marca="AUREN" 
                 data-detalles="Una pulsera de eslabones con detalles brillantes que capturan la luz y aportan un toque elegante. Su diseño combina presencia y versatilidad para acompañarte tanto de día como de noche.">
                     <img src="pulseras-perlas-2.jpeg" alt="Pulsera con Cristales" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Pulsera con Cristales</p><p class="watch-price text-base text-gray-900">$7,000 <span class="text-gray-400">ARS</span></p></div>
+                    <div class="watch-info">
+                        <p class="watch-name">Pulsera con Cristales</p>
+                        <p class="watch-price text-base text-gray-900">$7,000 
+                            <span class="text-gray-400">ARS</span>
+                            <span class="text-gray-400 text-sm ml-1 line-through">$10,000</span>
+                        </p>
+                    </div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -484,7 +548,13 @@
                 data-marca="AUREN" 
                 data-detalles="Sus eslabones en tono plateado y el cristal rectangular central, enmarcado por detalles brillantes, hacen de esta pulsera una pieza protagonista. Ideal para sumar luz y sofisticación a tus ocasiones especiales.">
                     <img src="pulsera-diamante-central.jpeg" alt="Pulsera con Cristal Central" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Pulsera con Cristal Central</p><p class="watch-price text-base text-gray-900">$7,000 <span class="text-gray-400">ARS</span></p></div>
+                    <div class="watch-info">
+                        <p class="watch-name">Pulsera con Cristal Central</p>
+                        <p class="watch-price text-base text-gray-900">$7,000 
+                            <span class="text-gray-400">ARS</span>
+                            <span class="text-gray-400 text-sm ml-1 line-through">$10,000</span>
+                        </p>
+                    </div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -497,7 +567,13 @@
                 data-marca="AUREN" 
                 data-detalles="Su diseño de eslabones con acabado brillante aporta un estilo clásico y fácil de combinar. La cadena extensora permite ajustar el calce; úsala sola o junto a tus accesorios favoritos.">
                     <img src="pulseras-eslavones.jpeg" alt="Pulsera de Eslabones" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Pulsera de Eslabones</p><p class="watch-price text-base text-gray-900">$6,000 <span class="text-gray-400">ARS</span></p></div>
+                    <div class="watch-info">
+                        <p class="watch-name">Pulsera de Eslabones</p>
+                        <p class="watch-price text-base text-gray-900">$6,000 
+                            <span class="text-gray-400">ARS</span>
+                            <span class="text-gray-400 text-sm ml-1 line-through">$9,000</span>
+                        </p>
+                    </div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -510,7 +586,13 @@
                 data-marca="AUREN" 
                 data-detalles="Su cadena de eslabones entrelazados crea una textura llamativa y un brillo sutil. El extensor permite regular el largo para un ajuste cómodo y personal, con un diseño versátil para todos los días.">
                     <img src="pulseras-eslavones-dos.jpeg" alt="Pulsera Trenzada" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Pulsera Trenzada</p><p class="watch-price text-base text-gray-900">$6,000 <span class="text-gray-400">ARS</span></p></div>
+                    <div class="watch-info">
+                        <p class="watch-name">Pulsera Trenzada</p>
+                        <p class="watch-price text-base text-gray-900">$6,000 
+                            <span class="text-gray-400">ARS</span>
+                            <span class="text-gray-400 text-sm ml-1 line-through">$9,000</span>
+                        </p>
+                    </div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -523,7 +605,13 @@
                 data-marca="AUREN" 
                 data-detalles="Su cadena fina de acabado plateado luce pequeños detalles decorativos que aportan un brillo sutil. El extensor permite ajustar el largo para un calce personalizado, ideal para acompañar tus looks de todos los días.">
                     <img src="pulsera-circunferencias.jpeg" alt="Pulsera Ajustable" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Pulsera Ajustable</p><p class="watch-price text-base text-gray-900">$6,000 <span class="text-gray-400">ARS</span></p></div>
+                    <div class="watch-info">
+                        <p class="watch-name">Pulsera Ajustable</p>
+                        <p class="watch-price text-base text-gray-900">$6,000 
+                            <span class="text-gray-400">ARS</span>
+                            <span class="text-gray-400 text-sm ml-1 line-through">$9,000</span>
+                        </p>
+                    </div>
                 </article>
 
                 <article class="tarjeta watch-card" 
@@ -536,7 +624,13 @@
                 data-marca="AUREN" 
                 data-detalles="Un brazalete abierto de líneas delicadas, rematado con cristales brillantes en ambos extremos. Su diseño moderno y elegante aporta un destello sutil y especial, perfecto para realzar tus ocasiones favoritas.">
                     <img src="pulsera-arco.jpeg" alt="Brazalete con Cristales" class="watch-product-image">
-                    <div class="watch-info"><p class="watch-name">Brazalete con Cristales</p><p class="watch-price text-base text-gray-900">$6,000 <span class="text-gray-400">ARS</span></p></div>
+                    <div class="watch-info">
+                        <p class="watch-name">Brazalete con Cristales</p>
+                        <p class="watch-price text-base text-gray-900">$6,000 
+                            <span class="text-gray-400">ARS</span>
+                            <span class="text-gray-400 text-sm ml-1 line-through">$9,000</span>
+                        </p>
+                    </div>
                 </article>
 
             </div>
@@ -980,6 +1074,13 @@
 
     <script src="funciones.js" defer></script>
     <script>
+        document.querySelectorAll('.watch-card .watch-info').forEach((info) => {
+            const action = document.createElement('p');
+            action.className = 'watch-card-action';
+            action.textContent = 'Ver producto';
+            info.append(action);
+        });
+
         document.addEventListener('DOMContentLoaded', () => {
             const tabs = [...document.querySelectorAll('[role="tab"]')];
 

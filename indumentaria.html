@@ -137,6 +137,23 @@
         }
         .watch-name { color: #29261f; font-size: .9rem; font-weight: 600; }
         .watch-price { margin-top: .45rem; color: #725a32; font-size: .85rem; font-weight: 700; }
+        .watch-card-action {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            margin-top: .9rem;
+            color: var(--accent);
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+        .watch-card-action::after {
+            content: '→';
+            font-size: 1rem;
+            transition: transform .2s ease;
+        }
+        .watch-card:hover .watch-card-action::after { transform: translateX(4px); }
         .catalog-tab {
             display: inline-flex;
             align-items: center;
@@ -269,6 +286,7 @@
             .modal-carousel img { min-height: 0; max-height: 230px; }
             .modal-copy { padding: 1rem; }
             .modal-copy h2 { font-size: 2rem; }
+            .watch-card-action { display: none; }
         }
         @media (prefers-reduced-motion: reduce) {
             .watch-card, .modal-carousel-track { transition: none; }
@@ -325,55 +343,59 @@
 
                     <article class="tarjeta watch-card" data-id="indumentaria-hombre-abrigo" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="" data-titulo="Remera de hombre" data-precios="$ 30.700" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Remera con cuello redondo color negra grisor con estampado de letras.">
                         <img src="remera-hombre-hugg.png" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">Remera HUGG</p><p class="watch-price border-gray-300 text-base">$ 30,700</p></div>
+                        <div class="watch-info">
+                            <p class="watch-name">Remera HUGG</p>
+                            <p class="watch-price border-gray-300 text-base">$ 30,700</p>
+                            <p class="watch-card-action">Ver producto</p>
+                        </div>
                     </article>
 
                     <article class="tarjeta watch-card" data-id="indumentaria-hombre-remera" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="" data-titulo="REMERAS" data-precios="$ 31.165" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Remera de manga corta con cuello redondo y estampado minimalista.">
                         <img src="remera-hombre-marron.png" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">Oversize Marrón</p><p class="watch-price border-gray-300 text-base">$ 31,165</p></div>
+                        <div class="watch-info"><p class="watch-name">Oversize Marrón</p><p class="watch-price border-gray-300 text-base">$ 31,165</p><p class="watch-card-action">Ver producto</p></div>
                     </article>
 
                     <article class="tarjeta watch-card" data-id="indumentaria-hombre-abrigo" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="" data-titulo="REMERAS" data-precios="$ 38.450" data-marca="Auren" data-talles="S,M,L,XL" 
                     data-detalles="Remera Polo a raya, formal, ceremonial, elegante para salidas de noches y eventos especiales, con tela de textura suave y colores vibrantes.">
                         <img src="remera-hombre-con-cuello.png" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name text-sm">Remera polo, formal</p><p class="watch-price border-gray-300 text-base">$ 38,450</p></div>
+                        <div class="watch-info"><p class="watch-name text-sm">Remera polo, formal</p><p class="watch-price border-gray-300 text-base">$ 38,450</p><p class="watch-card-action">Ver producto</p></div>
                     </article>
 
                     <article class="tarjeta watch-card" data-id="indumentaria-hombre-remera" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="" data-titulo="REMERAS" data-precios="$ 25.600" data-marca="Auren" data-talles="S,M,L,XL" 
                     data-detalles="Remera de bloques de color vintage, cuello redondeado, super a la moda, calidad de tela suave con colores vibrantes.">
                         <img src="remera-hombre-gris-black.png" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">Raglan Gris</p><p class="watch-price border-gray-300 text-base">$ 25,600</p></div>
+                        <div class="watch-info"><p class="watch-name">Raglan Gris</p><p class="watch-price border-gray-300 text-base">$ 25,600</p><p class="watch-card-action">Ver producto</p></div>
                     </article>
 
                     <article class="tarjeta watch-card" data-id="indumentaria-hombre-remera" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="" data-titulo="REMERAS" data-precios="$ 29.510" data-marca="Auren" data-talles="S,M,L,XL" 
                     data-detalles="Remeras casual de moda para hombre, cuello redondo de manga cortas, lavable a maquina, comoda en todo las estaciones e ideal para el uso diario, con tela de textura suave.">
                         <img src="remeras-hombres-rayas.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">Remra polo, casual</p><p class="watch-price border-gray-300 text-base">$ 29,510</p></div>
+                        <div class="watch-info"><p class="watch-name">Remera polo, casual</p><p class="watch-price border-gray-300 text-base">$ 29,510</p><p class="watch-card-action">Ver producto</p></div>
                     </article>
 
                     <article class="tarjeta watch-card" data-id="indumentaria-hombre-remera" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="remeras-hombres-tres.jpeg" data-titulo="Set/3 Remeras" data-precios="$ 15.000" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Set de 3 remeras de manga corta con etiqueta casual. Tambien puedes conseguirla individualmente.">
                         <img src="remera-casual.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">Remera lisa oscura</p><p class="watch-price border-gray-300 text-base">$ 15,000</p></div>
+                        <div class="watch-info"><p class="watch-name">Remera lisa oscura</p><p class="watch-price border-gray-300 text-base">$ 15,000</p><p class="watch-card-action">Ver producto</p></div>
                     </article>
 
                     <article class="tarjeta watch-card" data-id="indumentaria-hombre-camisa" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="" data-titulo="Camisa clásica" data-precios="Precio a definir" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Completá la descripción, los talles disponibles, el material y el precio de esta prenda.">
                         <img src="remera-black.png" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">Remera Black</p><p class="watch-price text-green-500 font-bold">Proximamente disponible</p></div>
+                        <div class="watch-info"><p class="watch-name">Remera Black</p><p class="watch-price text-green-500 font-bold">Proximamente disponible</p><p class="watch-card-action">Ver producto</p></div>
                     </article>
 
                     <article class="tarjeta watch-card" data-id="indumentaria-hombre-remera" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="" data-titulo="Remera básica" data-precios="Precio a definir" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Completá la descripción, los talles disponibles, el material y el precio de esta prenda.">
                         <img src="remera-hombre-boos.png" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">Remera Boos</p><p class="watch-price text-green-500 font-bold">Proximamente disponible</p></div>
+                        <div class="watch-info"><p class="watch-name">Remera Boos</p><p class="watch-price text-green-500 font-bold">Proximamente disponible</p><p class="watch-card-action">Ver producto</p></div>
                     </article>
 
                     <article class="tarjeta watch-card" data-id="indumentaria-hombre-pantalon" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="" data-titulo="Pantalón urbano" data-precios="Precio a definir" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Completá la descripción, los talles disponibles, el material y el precio de esta prenda.">
                         <img src="remera-hombre-paris.png" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">Remera Paris</p><p class="watch-price text-green-500 font-bold">Proximamente disponible</p></div>
+                        <div class="watch-info"><p class="watch-name">Remera Paris</p><p class="watch-price text-green-500 font-bold">Proximamente disponible</p><p class="watch-card-action">Ver producto</p></div>
                     </article>
 
                     <article class="tarjeta watch-card" data-id="indumentaria-hombre-abrigo" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="" data-titulo="Abrigo de temporada" data-precios="Precio a definir" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Completá la descripción, los talles disponibles, el material y el precio de esta prenda.">
                         <img src="remera-hombre-black-grisor.png" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">Black grisor</p><p class="watch-price text-green-500 font-bold">Proximamente disponible</p></div>
+                        <div class="watch-info"><p class="watch-name">Black grisor</p><p class="watch-price text-green-500 font-bold">Proximamente disponible</p><p class="watch-card-action">Ver producto</p></div>
                     </article>
                 </div>
             </section>
@@ -384,42 +406,42 @@
 
                     <article class="tarjeta watch-card" data-id="indumentaria-mujer-vestido" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="" data-titulo="Remera Color Block Geométrica" data-precios="Precio a definir" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Elevá tu look diario con esta remera de diseño moderno y versátil. Confeccionada en un tejido suave y liviano de excelente caída.">
                         <img src="remera-mujer-ping-white.png" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">Remera de ajuste regular</p><p class="watch-price border-gray-300 text-base">$ 22,623</p></div>
+                        <div class="watch-info"><p class="watch-name">Remera de ajuste regular</p><p class="watch-price border-gray-300 text-base">$ 22,623</p><p class="watch-card-action">Ver producto</p></div>
                     </article>
 
                     <article class="tarjeta watch-card" data-id="indumentaria-mujer-vestido" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="" data-titulo="Musculosas cortas (crop top)" data-precios="$17,000" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Musculosas de corte crop y cuello redondo, frescas y versátiles. Disponibles en tonos lisos neutros y versión a rayas, ideales para looks casuales de todos los días.">
                         <img src="remera-negra.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">Remera musculosa, oscura</p><p class="watch-price border-gray-300 text-base">$ 17,000</p></div>
+                        <div class="watch-info"><p class="watch-name">Remera musculosa, oscura</p><p class="watch-price border-gray-300 text-base">$ 17,000</p><p class="watch-card-action">Ver producto</p></div>
                     </article>
 
                     <article class="tarjeta watch-card" data-id="indumentaria-mujer-vestido" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="" data-titulo="Remeras con manga doblada (tonos neutros)" data-precios="$17,000" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Remeras de calce relajado y cuello redondo con detalle de manga corta doblada. Su paleta en gris oscuro, gris melange y negro las vuelve básicas, cómodas y fáciles de combinar.">
                         <img src="remera-raya.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">Remera a rayas</p><p class="watch-price border-gray-300 text-base">$ 17,000</p></div>
+                        <div class="watch-info"><p class="watch-name">Remera a rayas</p><p class="watch-price border-gray-300 text-base">$ 17,000</p><p class="watch-card-action">Ver producto</p></div>
                     </article>
 
                     <article class="tarjeta watch-card" data-id="indumentaria-mujer-vestido" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="" data-titulo="Remeras con manga doblada (bordo, rayas y negro)" data-precios="$17,000" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Remeras de silueta suelta y cuello redondo con manga corta doblada. Combinan un tono bordo intenso con estampado a rayas y negro clásico para sumar un toque distintivo al guardarropa diario.">
                         <img src="remera-bordo.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">Remera Bordo</p><p class="watch-price border-gray-300 text-base">$ 17,000</p></div>
+                        <div class="watch-info"><p class="watch-name">Remera Bordo</p><p class="watch-price border-gray-300 text-base">$ 17,000</p><p class="watch-card-action">Ver producto</p></div>
                     </article>
 
                     <article class="tarjeta watch-card" data-id="indumentaria-mujer-blusa" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="" data-titulo="Blusa clásica" data-precios="Precio a definir" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Completá la descripción, los talles disponibles, el material y el precio de esta prenda.">
                         <img src="remera-mujer-lunar.png" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">Remera Lunar</p><p class="watch-price text-green-500">Proximamente disponible</p></div>
+                        <div class="watch-info"><p class="watch-name">Remera Lunar</p><p class="watch-price text-green-500">Proximamente disponible</p><p class="watch-card-action">Ver producto</p></div>
                     </article>
                     
                     <article class="tarjeta watch-card" data-id="indumentaria-mujer-remera" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="" data-titulo="Remera básica" data-precios="Precio a definir" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Completá la descripción, los talles disponibles, el material y el precio de esta prenda.">
                         <img src="remera-mujer-religion.png" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">Remera Cristiano</p><p class="watch-price text-green-500">Proximamente disponible</p></div>
+                        <div class="watch-info"><p class="watch-name">Remera Cristiano</p><p class="watch-price text-green-500">Proximamente disponible</p><p class="watch-card-action">Ver producto</p></div>
                     </article>
 
                     <article class="tarjeta watch-card" data-id="indumentaria-mujer-pantalon" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="" data-titulo="Pantalón urbano" data-precios="Precio a definir" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Completá la descripción, los talles disponibles, el material y el precio de esta prenda.">
                         <img src="remera-mujer-casual.png" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">Remera Casual</p><p class="watch-price text-green-500">Proximamente disponible</p></div>
+                        <div class="watch-info"><p class="watch-name">Remera Casual</p><p class="watch-price text-green-500">Proximamente disponible</p><p class="watch-card-action">Ver producto</p></div>
                     </article>
 
                     <article class="tarjeta watch-card" data-id="indumentaria-mujer-vestido" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="" data-titulo="Vestido de temporada" data-precios="Precio a definir" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Completá la descripción, los talles disponibles, el material y el precio de esta prenda.">
                         <img src="remera-mujer-vacaciones.png" alt="Imagen pendiente de cargar" class="watch-product-image">
-                        <div class="watch-info"><p class="watch-name">Remera Vacacional</p><p class="watch-price text-green-500">Proximamente disponible</p></div>
+                        <div class="watch-info"><p class="watch-name">Remera Vacacional</p><p class="watch-price text-green-500">Proximamente disponible</p><p class="watch-card-action">Ver producto</p></div>
                     </article>
                 </div>
             </section>

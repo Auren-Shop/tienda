@@ -64,6 +64,7 @@
             background-image: none !important;
         }
         html { scroll-behavior: smooth; }
+        #catalogos { scroll-margin-top: 8rem; }
         h1, h2, h3, h4 {
             font-family: 'Montserrat', sans-serif;
             letter-spacing: .015em;
@@ -94,14 +95,95 @@
             mask-image: linear-gradient(to bottom, black, transparent);
         }
         .category-card {
-            display: grid;
-            place-items: center;
-            width: 300px;
-            height: 300px;
-            min-height: 300px;
-            flex: 0 0 300px;
-            padding: 0;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-start;
+            width: clamp(16rem, 22vw, 18rem);
+            height: 32rem;
+            min-height: 32rem;
+            flex: 0 0 clamp(16rem, 22vw, 18rem);
+            padding: 2rem;
+            overflow: hidden;
+            border: 0 !important;
             border-radius: 0 !important;
+            background-color: #211f1b !important;
+            color: #fffaf1;
+            text-align: left;
+            isolation: isolate;
+            scroll-snap-align: start;
+        }
+        .category-card::before {
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(20,16,12,.02) 22%, rgba(20,16,12,.18) 48%, rgba(20,16,12,.88) 100%);
+            content: '';
+            pointer-events: none;
+        }
+        .category-card > img {
+            position: absolute;
+            z-index: 0;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .6s cubic-bezier(.2,.65,.3,1);
+        }
+        .category-card:hover > img { transform: scale(1.05); }
+        .category-card-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: .8rem;
+            width: 100%;
+        }
+        .category-card-title {
+            color: #fffaf1;
+            font-size: clamp(1.65rem, 2.4vw, 2.25rem);
+            font-weight: 700;
+            letter-spacing: -.035em;
+            line-height: 1.05;
+        }
+        .category-card-description {
+            max-width: 18rem;
+            color: rgba(255,250,241,.92);
+            font-size: .88rem;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+        .category-card-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: .65rem;
+            margin-top: .2rem;
+            padding: .72rem 1.2rem;
+            border: 1px solid rgba(255,250,241,.9);
+            border-radius: 9999px;
+            color: #fffaf1;
+            background: #8a6f3e;
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            transition: background-color .2s ease, transform .2s ease;
+        }
+        .category-card-cta::after {
+            content: '→';
+            font-size: 1rem;
+            transition: transform .2s ease;
+        }
+        .category-card:hover .category-card-cta {
+            background: #725a32;
+        }
+        .category-card:hover .category-card-cta::after { transform: translateX(3px); }
+        .category-card:focus-visible {
+            outline: 3px solid #8a6f3e;
+            outline-offset: 4px;
         }
         .catalog-carousel-track {
             display: flex;
@@ -113,7 +195,6 @@
             scroll-behavior: smooth;
         }
         .catalog-carousel-track::-webkit-scrollbar { display: none; }
-        .catalog-carousel-track > .category-card { scroll-snap-align: start; }
         .catalog-carousel-shell {
             display: flex;
             align-items: center;
@@ -125,12 +206,6 @@
             min-width: 0;
         }
         @media (min-width: 1400px) {
-            .category-card {
-                width: 400px;
-                height: 400px;
-                min-height: 400px;
-                flex: 0 0 400px;
-            }
             .catalog-carousel-shell { position: relative; }
             .catalog-carousel-button {
                 position: absolute;
@@ -184,6 +259,14 @@
         @media (max-width: 640px) {
             .catalog-carousel-shell { display: block; }
             .catalog-carousel-button { display: none; }
+            .category-card {
+                width: 84vw;
+                height: 27rem;
+                min-height: 27rem;
+                flex-basis: 84vw;
+                padding: 1.5rem;
+            }
+            .category-card-title { font-size: 1.8rem; }
         }
         .category-icon { font-size: 2rem; filter: grayscale(1); transition: transform .3s ease; }
         .category-card:hover .category-icon { transform: translateY(-4px) scale(1.08); }
@@ -262,26 +345,6 @@
         .hero-section p { color: #f3eee4 !important; text-shadow: 0 1px 10px rgba(0,0,0,.65); }
         .hero-section .campaign-kicker { color: #e8dfcf; }
         .hero-section .campaign-kicker::before { background: #8a6f3e; }
-        .category-card > span {
-            color: #211f1b !important;
-            font-family: 'Montserrat', sans-serif;
-            font-size: clamp(1.6rem, 3.2vw, 2.5rem);
-            font-weight: 700;
-            letter-spacing: -.035em;
-            line-height: 1.1;
-        }
-        .category-card > img + span {
-            color: #fffaf1 !important;
-            background: linear-gradient(0deg, rgba(33,31,27,1), rgba(33,31,27,0.60) 72%) !important;
-            text-shadow: 0 2px 8px rgba(0,0,0,.65);
-        }
-        .category-card > img {
-            opacity: 1;
-            transition: transform .35s ease;
-        }
-        .category-card:hover > img {
-            transform: scale(1.04);
-        }
         @media (max-width: 1023px) {
             .hero-section { min-height: clamp(30rem, 65vw, 42rem); }
             .hero-section > .relative { min-height: clamp(30rem, 65vw, 42rem); }
@@ -376,7 +439,7 @@
             vertical-align: top;
             letter-spacing: .06em;
         }
-        .category-card, article {
+        article {
             border-color: rgba(91,76,51,.16) !important;
             background-color: #ffffff !important;
             color: #211f1b;
@@ -1101,7 +1164,7 @@
                     </a>
                     <a href="indumentaria.html" class="catalog-mega-menu-link">
                         <img src="camiseta-de-manga-corta.png" class="catalog-mega-menu-icon" alt="Indumentaria">
-                        <span>Indumentaria</span>
+                        <span>Ropa</span>
                     </a>
                     <a href="perfumes.html" class="catalog-mega-menu-link">
                         <img src="perfume.png" class="catalog-mega-menu-icon" alt="Perfumes">
@@ -1173,7 +1236,7 @@
                 <p class="campaign-kicker mb-5">Auren · Accesorios & Estilo</p>
                 <h1 class="max-w-2xl font-display text-5xl font-extrabold leading-[.98] tracking-tight text-white sm:text-6xl lg:text-8xl">No se trata solo de lo que usás<span class="text-[#8a6f3e]">.</span></h1>
                 <p class="mt-5 max-w-xl text-base font-medium leading-relaxed tracking-wide text-slate-500 sm:text-lg lg:text-xl">Elevá tu estilo con piezas elegidas para acompañarte todos los días.</p>
-                <a href="#destacados" class="mt-8 inline-flex items-center gap-3 rounded-2xl border border-[black] bg-black px-7 py-3.5 text-sm font-bold uppercase tracking-[.12em] text-[#fffaf1] shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-[white] hover:text-black focus:outline-none focus:ring-2 focus:ring-[#a78e68] focus:ring-offset-2 focus:ring-offset-[#f3eee4]">
+                <a href="#catalogos" class="mt-8 inline-flex items-center gap-3 rounded-2xl border border-[black] bg-black px-7 py-3.5 text-sm font-bold uppercase tracking-[.12em] text-[#fffaf1] shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-[white] hover:text-black focus:outline-none focus:ring-2 focus:ring-[#a78e68] focus:ring-offset-2 focus:ring-offset-[#f3eee4]">
                     Explorar colección
                 </a>
             </div>
@@ -1187,7 +1250,6 @@
         <section data-aos="fade-up" data-aos-duration="1000" id="catalogos" class="py-14 sm:py-20">
             <div class="mb-8 max-w-2xl sm:mb-10">
                 <p class="mb-3 text-xs font-bold uppercase tracking-[.25em] text-[#8a6f3e]">Encontrá lo que buscás</p>
-                <h2 class="text-3xl font-bold text-[#29261f] sm:text-4xl">Catálogos</h2>
                 <p class="mt-3 text-base leading-relaxed text-slate-800">Explorá nuestras categorías favoritas y descubrí piezas para cada estilo.</p>
             </div>
             <div class="catalog-carousel-shell">
@@ -1198,36 +1260,65 @@
                 </button>
                 
                 <div id="catalog-carousel" class="catalog-carousel-track" role="region" aria-label="Categorías del catálogo" aria-roledescription="carrusel" tabindex="0">
-                <button id="btn-bijouterie" class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
-                    <img src="collares.jpeg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-100">
-                    <span class="absolute inset-0 z-10 flex items-center justify-center bg-black/20 text-lg text-white">Joyería</span>
+                <button id="btn-bijouterie" class="category-card">
+                    <img src="collares.jpeg" alt="">
+                    <span class="category-card-content">
+                        <span class="category-card-title">Joyería</span>
+                        <span class="category-card-description">Joyas para expresar tu estilo en cada detalle.</span>
+                        <span class="category-card-cta">Ver joyería</span>
+                    </span>
                 </button>
 
-                <button id="btn-relojes" class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
-                    <img src="reloj.jpeg" class="absolute inset-0 h-full w-full object-cover opacity-100" alt="">
-                    <span class="absolute inset-0 z-10 flex items-center justify-center bg-black/20 text-lg  text-white">Relojes</span>
+                <button id="btn-relojes" class="category-card">
+                    <img src="reloj.jpeg" alt="">
+                    <span class="category-card-content">
+                        <span class="category-card-title">Relojes</span>
+                        <span class="category-card-description">Diseños que acompañan cada momento.</span>
+                        <span class="category-card-cta">Ver relojes</span>
+                    </span>
                 </button>
 
-                <button id="btn-indumentaria" class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
-                    <img src="ropa.jpeg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-100">
-                    <span class="absolute inset-0 z-10 flex items-center justify-center bg-black/20 text-lg text-white">Ropa</span>
+                <button id="btn-indumentaria" class="category-card">
+                    <img src="ropa.jpeg" alt="">
+                    <span class="category-card-content">
+                        <span class="category-card-title">Indumentaria</span>
+                        <span class="category-card-description">Prendas versátiles para crear tu propio estilo.</span>
+                        <span class="category-card-cta">Ver indumentaria</span>
+                    </span>
                 </button>
 
-                <button class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
-                    <img src="perfume.jpeg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-100">
-                    <span class="absolute inset-0 z-10 flex items-center justify-center bg-black/20 text-lg text-white">Perfumes</span>
+                <button id="btn-infatil" class="category-card">
+                    <img src="botella.jpeg" alt="">
+                    <span class="category-card-content">
+                        <span class="category-card-title">Infantil</span>
+                        <span class="category-card-description">Detalles alegres para acompañar sus aventuras.</span>
+                        <span class="category-card-cta">Ver infantil</span>
+                    </span>
                 </button>
 
-                <button id="btn-infatil" class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
-                    <span class="block text-lg text-slate-950 font-bold">Infantil</span>
+                <button id="btn-perfumes" class="category-card">
+                    <img src="perfume.jpeg" alt="">
+                    <span class="category-card-content">
+                        <span class="category-card-title">Perfumes</span>
+                        <span class="category-card-description">Aromas que dejan huella y acompañan tu esencia.</span>
+                        <span class="category-card-cta">Ver perfumes</span>
+                    </span>
                 </button>
 
-                <button class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
-                    <span class="block text-lg text-slate-950 font-bold">Accesorios</span>
+                <button id="btn-accesorios" class="category-card">
+                    <span class="category-card-content">
+                        <span class="category-card-title">Accesorios</span>
+                        <span class="category-card-description">Ese toque final que hace único cada look.</span>
+                        <span class="category-card-cta">Ver accesorios</span>
+                    </span>
                 </button>
 
-                <button class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
-                    <span class="block text-lg text-slate-950 font-bold">Otros</span>
+                <button id="btn-otros" class="category-card">
+                    <span class="category-card-content">
+                        <span class="category-card-title">Otros</span>
+                        <span class="category-card-description">Descubrí más productos para tu día a día.</span>
+                        <span class="category-card-cta">Ver más</span>
+                    </span>
                 </button>
                 </div>
 
@@ -1244,7 +1335,7 @@
         <section id="destacados" data-aos="fade-up" data-aos-duration="1000" class="featured-section py-14 sm:py-20">
             <div class="mb-8 max-w-2xl sm:mb-10">
                 <p class="mb-3 text-xs font-bold uppercase tracking-[.25em] text-[#8a6f3e]">Selección Auren</p>
-                <h2 class="text-3xl font-bold text-[#29261f] sm:text-4xl">Productos destacados</h2>
+                <h2 class="text-6xl text-[#29261f] sm:text-4xl">Productos destacados</h2>
                 <p class="mt-3 text-base leading-relaxed text-slate-800">Los favoritos de nuestros clientes, elegidos para acompañar tu estilo.</p>
             </div>
 
@@ -1985,6 +2076,18 @@
 
         document.getElementById('btn-infatil').addEventListener('click', () => {
             window.location.href = 'infantil.html';
+        });
+
+        document.getElementById('btn-perfumes').addEventListener('click', () => {
+            window.location.href = 'perfumes.html';
+        });
+
+        document.getElementById('btn-accesorios').addEventListener('click', () => {
+            window.location.href = 'accesorios-generales.html';
+        });
+
+        document.getElementById('btn-otros').addEventListener('click', () => {
+            window.location.href = 'otros.html';
         });
 
 
