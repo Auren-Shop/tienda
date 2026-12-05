@@ -262,13 +262,17 @@
         .hero-section p { color: #f3eee4 !important; text-shadow: 0 1px 10px rgba(0,0,0,.65); }
         .hero-section .campaign-kicker { color: #e8dfcf; }
         .hero-section .campaign-kicker::before { background: #8a6f3e; }
-        .category-card > span { color: #211f1b !important; }
+        .category-card > span {
+            color: #211f1b !important;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: -.035em;
+            line-height: 1.1;
+        }
         .category-card > img + span {
             color: #fffaf1 !important;
             background: linear-gradient(0deg, rgba(33,31,27,1), rgba(33,31,27,0.60) 72%) !important;
-            font-size: 1.25rem;
-            font-weight: 800;
-            letter-spacing: .08em;
             text-shadow: 0 2px 8px rgba(0,0,0,.65);
         }
         .category-card > img {
@@ -655,6 +659,8 @@
             margin: 0 0 1.25rem;
             color: #211f1b;
             font: 600 1.5rem/1.2 'Montserrat', sans-serif;
+            border-bottom: 2px solid black;
+            max-width: max-content;
         }
         .catalog-mega-menu-grid {
             display: grid;
@@ -673,6 +679,9 @@
             background: transparent;
             text-decoration: none;
             transition: color .2s ease;
+            border: 1px solid rgb(207, 201, 201);
+            border-radius: 10px;
+            padding: .5rem 1rem;
         }
         .catalog-mega-menu-link:hover,
         .catalog-mega-menu-link:focus-visible {
@@ -720,6 +729,8 @@
             flex: 0 0 auto;
             flex-direction: column;
             gap: .4rem;
+            border: 1px solid rgb(186, 181, 181);
+            padding: .5rem;
         }
         .favorites-mega-menu-buy {
             width: 100%;
@@ -1081,15 +1092,15 @@
                 <h2 class="catalog-mega-menu-title">Catálogos</h2>
                 <div class="catalog-mega-menu-grid">
                     <a href="accesorios.html" class="catalog-mega-menu-link">
-                        <img src="joyas-preciosas.png" class="catalog-mega-menu-icon" alt="joyas">
+                        <img src="diamante.png" class="catalog-mega-menu-icon" alt="joyas">
                         <span>Joyería</span>
                     </a>
                     <a href="compras.html" class="catalog-mega-menu-link">
-                        <img src="mirar.png" class="catalog-mega-menu-icon" alt="relojes">
+                        <img src="reloj-inteligente.png" class="catalog-mega-menu-icon" alt="relojes">
                         <span>Relojes</span>
                     </a>
                     <a href="indumentaria.html" class="catalog-mega-menu-link">
-                        <img src="camiseta.png" class="catalog-mega-menu-icon" alt="Indumentaria">
+                        <img src="camiseta-de-manga-corta.png" class="catalog-mega-menu-icon" alt="Indumentaria">
                         <span>Indumentaria</span>
                     </a>
                     <a href="perfumes.html" class="catalog-mega-menu-link">
@@ -1097,7 +1108,7 @@
                         <span>Perfumes</span>
                     </a>
                     <a href="infantil.html" class="catalog-mega-menu-link">
-                        <img src="libro-bebe.png" class="catalog-mega-menu-icon" alt="Infantil">
+                        <img src="rompecabezas.png" class="catalog-mega-menu-icon" alt="Infantil">
                         <span>Infantil</span>
                     </a>
                     <a href="accesorios-generales.html" class="catalog-mega-menu-link">
@@ -1189,22 +1200,22 @@
                 <div id="catalog-carousel" class="catalog-carousel-track" role="region" aria-label="Categorías del catálogo" aria-roledescription="carrusel" tabindex="0">
                 <button id="btn-bijouterie" class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
                     <img src="collares.jpeg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-100">
-                    <span class="absolute inset-0 z-10 flex items-center justify-center bg-black/20 text-lg font-bold text-white">Joyería</span>
+                    <span class="absolute inset-0 z-10 flex items-center justify-center bg-black/20 text-lg text-white">Joyería</span>
                 </button>
 
                 <button id="btn-relojes" class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
                     <img src="reloj.jpeg" class="absolute inset-0 h-full w-full object-cover opacity-100" alt="">
-                    <span class="absolute inset-0 z-10 flex items-center justify-center bg-black/20 text-lg font-bold text-white">Relojes</span>
+                    <span class="absolute inset-0 z-10 flex items-center justify-center bg-black/20 text-lg  text-white">Relojes</span>
                 </button>
 
                 <button id="btn-indumentaria" class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
                     <img src="ropa.jpeg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-100">
-                    <span class="absolute inset-0 z-10 flex items-center justify-center bg-black/20 text-lg font-bold text-white">Ropa</span>
+                    <span class="absolute inset-0 z-10 flex items-center justify-center bg-black/20 text-lg text-white">Ropa</span>
                 </button>
 
                 <button class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
                     <img src="perfume.jpeg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-100">
-                    <span class="absolute inset-0 z-10 flex items-center justify-center bg-black/20 text-lg font-bold text-white">Perfumes</span>
+                    <span class="absolute inset-0 z-10 flex items-center justify-center bg-black/20 text-lg text-white">Perfumes</span>
                 </button>
 
                 <button id="btn-infatil" class="category-card relative overflow-hidden bg-slate-900/70 text-center border border-white/10 p-5 font-medium text-slate-300 shadow-sm hover:shadow-glow hover:border-brand-400/60 hover:text-brand-300 transition-all rounded-full">
