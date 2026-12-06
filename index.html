@@ -513,8 +513,6 @@
         .trust-icon img { width: 2rem; height: 2rem; object-fit: contain; }
         .header-search input {
             height: 2.75rem;
-            border: 0;
-            border-radius: 0;
             background: transparent;
             color: #f3eee4;
             transition: color .2s ease;
@@ -527,7 +525,6 @@
             color: #aaa194;
         }
         .header-search {
-            border-bottom: 1px solid rgba(234, 232, 231, 0.65);
             transition: border-color .2s ease;
         }
         #resultados-busqueda {
@@ -755,8 +752,8 @@
             outline-offset: 3px;
         }
         .catalog-mega-menu-icon {
-            width: 1.5rem;
-            height: 1.5rem;
+            width: 3.5rem;
+            height: 3.5rem;
             flex: 0 0 auto;
             padding: 0;
             border: 0;
@@ -771,6 +768,175 @@
         .catalog-mega-menu-link span {
             font-size: .9rem;
             font-weight: 500;
+        }
+        #desktop-catalog-menu,
+        #desktop-favorites-menu {
+            padding: 1.25rem clamp(1rem, 3vw, 3rem);
+            border-top: 1px solid rgba(91,76,51,.1);
+            background: white;
+            backdrop-filter: blur(16px);
+        }
+        #desktop-catalog-menu .catalog-mega-menu-inner,
+        #desktop-favorites-menu .catalog-mega-menu-inner {
+            display: grid;
+            grid-template-columns: minmax(13rem, .72fr) minmax(0, 2.28fr);
+            gap: 1.5rem;
+            max-width: 100rem;
+            overflow: hidden;
+            border: 1px solid rgba(91,76,51,.12);
+            background: #fff;
+            box-shadow: 0 24px 60px rgba(33,31,27,.14);
+        }
+        #desktop-catalog-menu .catalog-mega-menu-intro,
+        #desktop-favorites-menu .catalog-mega-menu-intro {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 2rem;
+            background: linear-gradient(145deg, #000000, #151414);
+        }
+        #desktop-catalog-menu .catalog-mega-menu-kicker,
+        #desktop-favorites-menu .catalog-mega-menu-kicker {
+            margin: 0 0 .75rem;
+            color: #8a6f3e;
+            font-size: .65rem;
+            font-weight: 700;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+        }
+        #desktop-catalog-menu .catalog-mega-menu-title,
+        #desktop-favorites-menu .catalog-mega-menu-title {
+            max-width: 12rem;
+            margin: 0;
+            border: 0;
+            color: #f7f5f2;
+            font: 600 clamp(1.7rem, 2.4vw, 2.2rem)/1.08 'Montserrat', sans-serif;
+            letter-spacing: -.05em;
+        }
+        #desktop-catalog-menu .catalog-mega-menu-description,
+        #desktop-favorites-menu .catalog-mega-menu-description {
+            max-width: 15rem;
+            margin: 1rem 0 0;
+            color: #8d8c8b;
+            font-size: .82rem;
+            line-height: 1.65;
+        }
+        #desktop-catalog-menu .catalog-mega-menu-grid,
+        #desktop-favorites-menu .catalog-mega-menu-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-content: center;
+            gap: .75rem;
+            padding: 1.25rem 1.25rem 1.25rem 0;
+        }
+        #desktop-catalog-menu .catalog-mega-menu-link {
+            position: relative;
+            min-height: 7.5rem;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            gap: .8rem;
+            padding: 1rem;
+            border: 1px solid rgba(91,76,51,.12);
+            border-radius: .9rem;
+            background: #fff;
+            transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease, background-color .2s ease;
+        }
+        #desktop-catalog-menu .catalog-mega-menu-link::after {
+            position: absolute;
+            top: .9rem;
+            right: .95rem;
+            color: #a69b88;
+            content: '↗';
+            font-size: .9rem;
+            transition: color .2s ease, transform .2s ease;
+        }
+        #desktop-catalog-menu .catalog-mega-menu-link:hover,
+        #desktop-catalog-menu .catalog-mega-menu-link:focus-visible {
+            transform: translateY(-2px);
+            border-color: rgba(138,111,62,.45);
+            background: #fffdf8;
+            box-shadow: 0 10px 24px rgba(33,31,27,.08);
+            color: #211f1b;
+        }
+        #desktop-catalog-menu .catalog-mega-menu-link:hover::after,
+        #desktop-catalog-menu .catalog-mega-menu-link:focus-visible::after {
+            transform: translate(2px, -2px);
+            color: #8a6f3e;
+        }
+        #desktop-catalog-menu .catalog-mega-menu-link:focus-visible {
+            outline: 2px solid #8a6f3e;
+            outline-offset: 2px;
+        }
+        #desktop-catalog-menu .catalog-mega-menu-icon {
+            box-sizing: border-box;
+            width: 4.25rem;
+            height: 4.25rem;
+            padding: .2rem;
+            border: 2px solid rgba(138,111,62,.3);
+            border-radius: 1.15rem;
+            background: linear-gradient(145deg, #f8f4ec, #e9e2d6);
+            box-shadow: 0 6px 14px rgba(33,31,27,.12);
+            object-fit: cover;
+            transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+        }
+        #desktop-catalog-menu .catalog-mega-menu-link:hover .catalog-mega-menu-icon,
+        #desktop-catalog-menu .catalog-mega-menu-link:focus-visible .catalog-mega-menu-icon {
+            transform: scale(1.06);
+            border-color: rgba(138,111,62,.7);
+            box-shadow: 0 9px 18px rgba(33,31,27,.18);
+        }
+        #desktop-catalog-menu .catalog-mega-menu-link span {
+            color: #211f1b;
+            font-size: .84rem;
+            font-weight: 600;
+        }
+        #desktop-favorites-menu .favorites-mega-menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-content: start;
+            gap: .75rem;
+            max-height: 29rem;
+            padding: 1.25rem 1.25rem 1.25rem 0;
+            overflow-y: auto;
+            scrollbar-color: #b7aa94 transparent;
+            scrollbar-width: thin;
+        }
+        #desktop-favorites-menu .favorites-mega-menu-card {
+            display: flex;
+            width: auto;
+            min-width: 0;
+            flex-direction: column;
+            gap: .75rem;
+            padding: .75rem;
+            border: 1px solid rgba(91,76,51,.12);
+            border-radius: .9rem;
+            background: #fff;
+            transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+        }
+        #desktop-favorites-menu .favorites-mega-menu-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(138,111,62,.45);
+            box-shadow: 0 10px 24px rgba(33,31,27,.08);
+        }
+        #desktop-favorites-menu .favorites-mega-menu-item {
+            width: 100%;
+            height: 8rem;
+            border-radius: .65rem;
+            background: #f7f5f2;
+        }
+        #desktop-favorites-menu .favorites-mega-menu-buy {
+            min-height: 2.5rem;
+            border: 0;
+            border-radius: 9999px;
+            color: #fffaf1;
+            background: #211f1b;
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            transition: background-color .2s ease;
+        }
+        #desktop-favorites-menu .favorites-mega-menu-buy:hover {
+            background: #8a6f3e;
         }
         .favorites-mega-menu-grid {
             display: flex;
@@ -1098,7 +1264,7 @@
 
             <div class="header-search relative mx-auto w-full max-w-[24rem]" role="search">
                 <label class="sr-only" for="product-search">Buscar productos</label>
-                <input id="product-search" type="search" aria-controls="resultados-busqueda" aria-expanded="false" autocomplete="off" placeholder="Buscar productos..." class="w-full rounded-2xl border border-slate-500 py-2 pl-4 pr-11 text-sm text-white placeholder:text-slate-500">
+                <input id="product-search" type="search" aria-controls="resultados-busqueda" aria-expanded="false" autocomplete="off" placeholder="Buscar productos..." class="w-full rounded-2xl border border-white py-2 pl-4 pr-11 text-sm text-white placeholder:text-slate-500">
                 <img src="lupa.png" alt="" class="pointer-events-none absolute right-3 top-1/2 h-7 w-7 -translate-y-1/2 object-contain opacity-60">
                 <ul id="resultados-busqueda" role="listbox" aria-label="Resultados de búsqueda" hidden></ul>
             </div>
@@ -1134,7 +1300,6 @@
                 </a>
                 <a href="#nosotros" class="inline-flex items-center gap-1.5 py-[.65rem] text-black transition-colors duration-200 hover:text-black focus-visible:text-black">
                     Nosotros
-                    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg>
                 </a>
             </nav>
             <div class="relative flex justify-start px-4 py-2 sm:px-6 xl:hidden">
@@ -1152,22 +1317,26 @@
 
         <nav id="desktop-catalog-menu" class="catalog-mega-menu" aria-label="Catálogos" hidden>
             <div class="catalog-mega-menu-inner">
-                <h2 class="catalog-mega-menu-title">Catálogos</h2>
+                <div class="catalog-mega-menu-intro">
+                    <p class="catalog-mega-menu-kicker">Colecciones Auren</p>
+                    <h2 class="catalog-mega-menu-title">Todas las categorías</h2>
+                    <p class="catalog-mega-menu-description">Explorá nuestras colecciones y encontrá ese detalle que va con vos.</p>
+                </div>
                 <div class="catalog-mega-menu-grid">
                     <a href="accesorios.html" class="catalog-mega-menu-link">
-                        <img src="diamante.png" class="catalog-mega-menu-icon" alt="joyas">
+                        <img src="collares-convinados.jpeg" class="catalog-mega-menu-icon" alt="joyas">
                         <span>Joyería</span>
                     </a>
                     <a href="compras.html" class="catalog-mega-menu-link">
-                        <img src="reloj-inteligente.png" class="catalog-mega-menu-icon" alt="relojes">
+                        <img src="reloj-dorado.png" class="catalog-mega-menu-icon" alt="relojes">
                         <span>Relojes</span>
                     </a>
                     <a href="indumentaria.html" class="catalog-mega-menu-link">
-                        <img src="camiseta-de-manga-corta.png" class="catalog-mega-menu-icon" alt="Indumentaria">
+                        <img src="remera-casual.jpeg" class="catalog-mega-menu-icon" alt="Indumentaria">
                         <span>Ropa</span>
                     </a>
                     <a href="perfumes.html" class="catalog-mega-menu-link">
-                        <img src="perfume.png" class="catalog-mega-menu-icon" alt="Perfumes">
+                        <img src="perfume.jpeg" class="catalog-mega-menu-icon" alt="Perfumes">
                         <span>Perfumes</span>
                     </a>
                     <a href="infantil.html" class="catalog-mega-menu-link">
@@ -1193,7 +1362,11 @@
         </nav>
         <nav id="desktop-favorites-menu" class="catalog-mega-menu favorites-mega-menu" aria-label="Favoritos" hidden>
             <div class="catalog-mega-menu-inner">
-                <h2 class="catalog-mega-menu-title">Favoritos</h2>
+                <div class="catalog-mega-menu-intro">
+                    <p class="catalog-mega-menu-kicker">Tu selección</p>
+                    <h2 class="catalog-mega-menu-title">Favoritos</h2>
+                    <p class="catalog-mega-menu-description">Tus productos elegidos, listos para volver a descubrirlos.</p>
+                </div>
                 <div id="favorites-mega-menu-grid" class="favorites-mega-menu-grid" aria-live="polite"></div>
             </div>
         </nav>
@@ -1228,7 +1401,7 @@
 
         <div class="hero-grid pointer-events-none absolute inset-0 opacity-30"></div>
         <div class="hero-background">
-            <video src="publicidad.mp4" autoplay muted loop playsinline class="h-full w-full object-cover" aria-hidden="true"></video>
+            <video src="movie-production-3.mp4" autoplay muted loop playsinline class="h-full w-full object-cover" aria-hidden="true"></video>
         </div>
 
         <div class="relative z-10 mx-auto flex min-h-[34rem] w-full max-w-7xl items-center px-5 py-16 sm:px-8 lg:min-h-[48rem] lg:px-12">
