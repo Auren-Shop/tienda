@@ -125,13 +125,25 @@ tarjetas.forEach(tarjeta => {
 addToCartButton.addEventListener('click', () => {
     if (tarjetaActual?.dataset.talles && !talleSeleccionado) return
     const cart = readCart()
-    const title = tarjetaActual.dataset.titulo
+    const title = tarjetaActual.querySelector('.watch-name')?.textContent.trim() || tarjetaActual.dataset.titulo
+    const image = tarjetaActual.dataset.imagen ||
+        tarjetaActual.querySelector('.watch-product-image')?.getAttribute('src') ||
+        tarjetaActual.dataset.imagenes?.split(',')[0]?.trim() ||
+        ''
+    const priceElement = tarjetaActual.querySelector('.watch-price')
+    const currentPrice = Array.from(priceElement?.childNodes || [])
+        .filter(node => node.nodeType === Node.TEXT_NODE)
+        .map(node => node.textContent)
+        .join('')
+        .trim() || tarjetaActual.dataset.precios
+    const originalPrice = priceElement?.querySelector('.line-through')?.textContent.trim() || ''
     const product = {
-        id: tarjetaActual.dataset.id || `reloj-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
-        image: tarjetaActual.dataset.imagen,
+        id: `${tarjetaActual.dataset.id || title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}:${image}`,
+        image,
         category: tarjetaActual.dataset.categoria || 'Relojes',
         title,
-        price: tarjetaActual.querySelector('.watch-price')?.textContent.trim() || tarjetaActual.dataset.precios,
+        price: currentPrice,
+        originalPrice,
         quantity: cantidad,
         size: talleSeleccionado
     }
