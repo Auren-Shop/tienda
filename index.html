@@ -626,7 +626,7 @@
             transition: filter .25s ease;
         }
         #menu-btn {
-            --menu-icon-width: 50px;
+            --menu-icon-width: 40px;
             --menu-icon-height: 35px;
             --menu-icon-fit: fill;
             position: relative;
@@ -694,11 +694,30 @@
             transition: padding .25s ease;
         }
         .desktop-categories-trigger {
-            border: 0;
             color: #211f1b;
             background: transparent;
             font: inherit;
             cursor: pointer;
+        }
+        .nav-hover-line {
+            position: relative;
+        }
+        .nav-hover-line::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 1px;
+            background: #000;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .3s ease-in-out;
+        }
+        .nav-hover-line:hover::after,
+        .nav-hover-line:focus-visible::after,
+        .nav-hover-line[aria-current="page"]::after {
+            transform: scaleX(1);
         }
         .desktop-categories-trigger svg { transition: transform .2s ease; }
         .desktop-categories-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
@@ -709,7 +728,6 @@
             left: 0;
             z-index: 55;
             padding: 1.75rem clamp(1.5rem, 5vw, 5rem) 2rem;
-            border-top: 1px solid rgba(91,76,51,.14);
             background: #fff;
             box-shadow: 0 18px 36px rgba(33,31,27,.16);
         }
@@ -740,7 +758,7 @@
             text-decoration: none;
             transition: color .2s ease;
             border: 1px solid rgb(207, 201, 201);
-            border-radius: 10px;
+            border-radius: 50px;
             padding: .5rem 1rem;
         }
         .catalog-mega-menu-link:hover,
@@ -771,8 +789,7 @@
         }
         #desktop-catalog-menu,
         #desktop-favorites-menu {
-            padding: 1.25rem clamp(1rem, 3vw, 3rem);
-            border-top: 1px solid rgba(91,76,51,.1);
+            padding: 1.25rem 0;
             background: white;
             backdrop-filter: blur(16px);
         }
@@ -781,11 +798,11 @@
             display: grid;
             grid-template-columns: minmax(13rem, .72fr) minmax(0, 2.28fr);
             gap: 1.5rem;
-            max-width: 100rem;
             overflow: hidden;
-            border: 1px solid rgba(91,76,51,.12);
             background: #fff;
-            box-shadow: 0 24px 60px rgba(33,31,27,.14);
+            width: 100%;
+            max-width: none;
+            box-shadow: none;
         }
         #desktop-catalog-menu .catalog-mega-menu-intro,
         #desktop-favorites-menu .catalog-mega-menu-intro {
@@ -869,11 +886,11 @@
         }
         #desktop-catalog-menu .catalog-mega-menu-icon {
             box-sizing: border-box;
-            width: 4.25rem;
-            height: 4.25rem;
+            width: 5.25rem;
+            height: 5.25rem;
             padding: .2rem;
-            border: 2px solid rgba(138,111,62,.3);
-            border-radius: 1.15rem;
+            border: 1px solid rgba(138,111,62,.3);
+            border-radius: 9999px !important;
             background: linear-gradient(145deg, #f8f4ec, #e9e2d6);
             box-shadow: 0 6px 14px rgba(33,31,27,.12);
             object-fit: cover;
@@ -1264,7 +1281,7 @@
 
             <div class="header-search relative mx-auto w-full max-w-[24rem]" role="search">
                 <label class="sr-only" for="product-search">Buscar productos</label>
-                <input id="product-search" type="search" aria-controls="resultados-busqueda" aria-expanded="false" autocomplete="off" placeholder="Buscar productos..." class="w-full rounded-2xl border border-white py-2 pl-4 pr-11 text-sm text-white placeholder:text-slate-500">
+                <input id="product-search" type="search" aria-controls="resultados-busqueda" aria-expanded="false" autocomplete="off" placeholder="Buscar productos..." class="w-full rounded-full border border-white py-2 pl-4 pr-11 text-sm text-white placeholder:text-slate-500">
                 <img src="lupa.png" alt="" class="pointer-events-none absolute right-3 top-1/2 h-7 w-7 -translate-y-1/2 object-contain opacity-60">
                 <ul id="resultados-busqueda" role="listbox" aria-label="Resultados de búsqueda" hidden></ul>
             </div>
@@ -1285,20 +1302,20 @@
         <div class="border-t border-white/10 bg-white">
             <!-- Navegación escritorio -->
             <nav aria-label="Navegación principal" class="hidden items-center justify-center gap-14 px-4 py-2 text-sm font-normal xl:flex 2xl:gap-5 2xl:text-sm">
-                <a href="#" aria-current="page" class="relative py-[.65rem] text-black transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-black after:content-[''] after:transition-transform after:duration-200 hover:text-black hover:after:scale-x-100 focus-visible:text-black focus-visible:after:scale-x-100 aria-[current=page]:text-black aria-[current=page]:after:scale-x-100">Inicio</a>
-                <button id="desktop-categories-trigger" type="button" class="desktop-categories-trigger inline-flex items-center gap-1.5 py-[.65rem] text-black transition-colors duration-200 hover:text-black focus-visible:text-black" aria-expanded="false" aria-controls="desktop-catalog-menu">
+                <a href="#" aria-current="page" class="nav-hover-line py-[.65rem] text-black">Inicio</a>
+                <button id="desktop-categories-trigger" type="button" class="desktop-categories-trigger nav-hover-line inline-flex items-center gap-1.5 py-[.65rem] text-black" aria-expanded="false" aria-controls="desktop-catalog-menu">
                     Categorías
                     <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg>
                 </button>
-                <button id="desktop-favorites-trigger" type="button" class="desktop-categories-trigger inline-flex items-center gap-1.5 py-[.65rem] text-black transition-colors duration-200 hover:text-black focus-visible:text-black" aria-expanded="false" aria-controls="desktop-favorites-menu">
+                <button id="desktop-favorites-trigger" type="button" class="desktop-categories-trigger nav-hover-line inline-flex items-center gap-1.5 py-[.65rem] text-black" aria-expanded="false" aria-controls="desktop-favorites-menu">
                     Favoritos
                     <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg>
                 </button>
-                <a href="#destacados" class="inline-flex items-center gap-1.5 py-[.65rem] text-black transition-colors duration-200 hover:text-black focus-visible:text-black">
+                <a href="#destacados" class="nav-hover-line inline-flex items-center gap-1.5 py-[.65rem] text-black">
                     Novedades
                     <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg>
                 </a>
-                <a href="#nosotros" class="inline-flex items-center gap-1.5 py-[.65rem] text-black transition-colors duration-200 hover:text-black focus-visible:text-black">
+                <a href="#nosotros" class="nav-hover-line inline-flex items-center gap-1.5 py-[.65rem] text-black">
                     Nosotros
                 </a>
             </nav>
