@@ -406,16 +406,25 @@
         @media (max-width: 640px) {
             .catalog-brand-title { font-size: 1.7rem; }
         }
+        #catalog-header-bar {
+            background-color: #fff;
+            transition: background-color 220ms ease, backdrop-filter 220ms ease;
+        }
+        #catalog-header-bar.is-scrolled {
+            background-color: rgba(255, 255, 255, .94);
+            backdrop-filter: blur(4px);
+        }
         @media (prefers-reduced-motion: reduce) {
             .watch-card { transition: none; }
             .watch-card:hover { transform: none; }
+            #catalog-header-bar { transition: none; }
         }
     </style>
     <title>Compras | Tienda</title>
 </head>
 <body class="antialiased">
-    <header class="border-b border-[#5b4c32]/15 bg-[#e9e2d6] backdrop-blur-xl">
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-4 py-4 sm:px-6 lg:px-8">
+    <header class="border-b border-[#5b4c32]/15 bg-[#e9e2d6]">
+        <div id="catalog-header-bar" class="fixed top-0 left-0 z-50 w-full mx-auto flex flex-wrap items-center justify-between gap-5 px-4 py-4 sm:px-6 lg:px-8">
             <a href="index.html" class="catalog-brand" aria-label="Auren, colección de relojes">
                 <span class="catalog-brand-kicker">Colección Auren</span>
                 <span class="catalog-brand-title">Relojes<span>.</span></span>
@@ -644,6 +653,13 @@
     </footer>
 
     <script>
+        const catalogHeader = document.getElementById('catalog-header-bar');
+        const updateCatalogHeader = () => {
+            catalogHeader.classList.toggle('is-scrolled', window.scrollY > 8);
+        };
+        window.addEventListener('scroll', updateCatalogHeader, { passive: true });
+        updateCatalogHeader();
+
         document.querySelectorAll('.watch-card .watch-info').forEach((info) => {
             const action = document.createElement('p');
             action.className = 'watch-card-action';

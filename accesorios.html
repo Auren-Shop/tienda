@@ -325,16 +325,25 @@
             .modal-copy h2 { font-size: 2rem; }
             .watch-card-action { display: none; }
         }
+        #catalog-header-bar {
+            background-color: #fff;
+            transition: background-color 220ms ease, backdrop-filter 220ms ease;
+        }
+        #catalog-header-bar.is-scrolled {
+            background-color: rgba(255, 255, 255, .94);
+            backdrop-filter: blur(4px);
+        }
         @media (prefers-reduced-motion: reduce) {
             .watch-card, .modal-carousel-track { transition: none; }
             .watch-card:hover { transform: none; }
+            #catalog-header-bar { transition: none; }
         }
     </style>
     <title>Joyas y Bijouterie | Auren</title>
 </head>
 <body class="antialiased">
     <header class="border-b border-[#5b4c32]/15 bg-[#e9e2d6]">
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-4 py-4 sm:px-6 lg:px-8">
+        <div id="catalog-header-bar" class="fixed top-0 left-0 z-50 w-full mx-auto flex flex-wrap items-center justify-between gap-5 px-4 py-4 sm:px-6 lg:px-8">
             <a href="index.html" class="catalog-brand" aria-label="Auren, colección de bijouterie">
                 <span class="catalog-brand-kicker">Colección Auren</span>
                 <span class="catalog-brand-title">Bijouterie<span>.</span></span>
@@ -1082,6 +1091,13 @@
         });
 
         document.addEventListener('DOMContentLoaded', () => {
+            const catalogHeader = document.getElementById('catalog-header-bar');
+            const updateCatalogHeader = () => {
+                catalogHeader.classList.toggle('is-scrolled', window.scrollY > 8);
+            };
+            window.addEventListener('scroll', updateCatalogHeader, { passive: true });
+            updateCatalogHeader();
+
             const tabs = [...document.querySelectorAll('[role="tab"]')];
 
             const selectTab = (tab) => {

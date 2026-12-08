@@ -527,7 +527,8 @@
         .header-search {
             transition: border-color .2s ease;
         }
-        #resultados-busqueda {
+        #resultados-busqueda,
+        #mobile-resultados-busqueda {
             position: absolute;
             top: calc(100% + .5rem);
             right: 0;
@@ -539,7 +540,8 @@
             background: #fffaf1;
             box-shadow: 0 12px 30px rgba(33,31,27,.16);
         }
-        #resultados-busqueda[hidden] { display: none; }
+        #resultados-busqueda[hidden],
+        #mobile-resultados-busqueda[hidden] { display: none; }
         .search-result {
             display: flex;
             width: 100%;
@@ -995,20 +997,77 @@
         .site-brand img {
             transition: filter .25s ease;
         }
-        .mobile-site-brand { display: none; }
-        .mobile-site-brand img {
-            width: 122px;
-            height: 45px;
-            object-fit: contain;
-            filter: brightness(0);
-        }
+        .mobile-search-toggle { display: none; }
+        .mobile-delivery-cart { display: none; }
         @media (max-width: 1279px) {
             .site-header .header-top {
-                grid-template-columns: minmax(0, 1fr) auto;
+                position: relative;
+                grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
             }
-            .site-header .header-top > .site-brand { display: none; }
-            .site-header .header-top > .header-search { grid-column: 1; }
-            .mobile-site-brand { display: flex; }
+            .header-brand-controls {
+                grid-column: 1;
+                display: flex;
+                align-items: center;
+            }
+            .header-brand-controls .site-brand {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                display: flex;
+                transform: translate(-50%, -50%);
+            }
+            .site-header .header-top > .header-search { display: none; }
+            .site-header .header-top > div:last-child { grid-column: 3; }
+            .site-header .header-top > div:last-child > a[aria-label="Carrito de compras"] { display: none; }
+            .site-header .header-nav-row { display: none; }
+            .mobile-search-toggle {
+                display: inline-flex;
+                width: 2.5rem;
+                height: 2.5rem;
+                align-items: center;
+                justify-content: center;
+                border: 0;
+                background: transparent;
+                cursor: pointer;
+            }
+            .mobile-search-toggle img {
+                width: 1.25rem;
+                height: 1.25rem;
+                filter: brightness(0);
+            }
+            .site-header.mobile-search-open .header-top > .header-search {
+                position: absolute;
+                top: calc(100% + .35rem);
+                right: .75rem;
+                z-index: 65;
+                display: block;
+                width: min(24rem, calc(100vw - 3rem));
+                max-width: none;
+                margin: 0;
+                padding: .75rem;
+                border: 1px solid rgba(91,76,51,.18);
+                border-radius: .75rem;
+                background: #fff;
+                box-shadow: 0 12px 30px rgba(33,31,27,.16);
+            }
+            .site-header.mobile-search-open .header-search input {
+                border-color: rgba(91,76,51,.28);
+                background: #fff;
+                color: #211f1b !important;
+            }
+            .site-header.mobile-search-open .header-search > img {
+                filter: none;
+                opacity: .65;
+            }
+            .mobile-delivery-cart {
+                position: absolute;
+                top: 50%;
+                right: .75rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transform: translateY(-50%);
+            }
         }
         .site-header.is-scrolled {
             background-color: #fff !important;
@@ -1073,6 +1132,35 @@
         .site-header.is-scrolled a[aria-label="Carrito de compras"] span {
             border-color: rgba(91,76,51,.25);
             color: #5d4929;
+        }
+        @media (max-width: 1279px) {
+            .site-header {
+                background-color: #fff !important;
+                border-bottom-color: rgba(91,76,51,.14);
+            }
+            .site-header .header-top {
+                background-color: #fff;
+            }
+            .site-header .header-brand-controls .site-brand img {
+                filter: invert(1) !important;
+            }
+            .site-header .header-brand-controls #menu-btn img {
+                filter: brightness(0);
+            }
+            .site-header .header-top a[aria-label="Favoritos"] img,
+            .site-header .header-top a[aria-label="Carrito de compras"] img {
+                filter: none !important;
+                opacity: 1;
+            }
+            .site-header .header-top a[aria-label="Favoritos"] span,
+            .site-header .header-top a[aria-label="Carrito de compras"] span {
+                border-color: rgba(91,76,51,.25);
+                color: #8a6f3e;
+            }
+            .site-header.is-scrolled .mobile-delivery-cart img {
+                filter: invert(1) !important;
+                opacity: 1;
+            }
         }
         .mobile-menu-link {
             display: block;
@@ -1274,12 +1362,29 @@
 <body class="font-sans bg-slate-950 text-slate-200 antialiased selection:bg-brand-500/30">
     <!---------ENCABEZADO DE LA PAGINA WEB-->
     <header class="site-header sticky top-0 z-50 border-b border-[rgba(243,238,228,0.14)] bg-[#02090a] shadow-[0_4px_24px_rgba(33,31,27,0.16)] backdrop-blur-xl">
-        <div class="header-top mx-auto grid max-w-[85rem] grid-cols-[minmax(5.75rem,1fr)_minmax(0,24rem)_minmax(5.75rem,1fr)] items-center gap-x-2 px-3 py-2 sm:gap-x-6 sm:px-6 sm:py-3 lg:px-4 lg:py-4">
-            <a href="#" class="site-brand flex text-xl tracking-tight text-brand-300">
-                <img src="marca-auren.png" class="h-10 w-[92px] object-contain sm:h-16 sm:w-[165px]" alt="Marca Auren">
+        
+        <div class="relative flex w-full items-center justify-center bg-black py-2 text-center text-[10px] text-white">
+            <span class="inline-flex items-center gap-1">
+                <img src="entrega.png" class="h-5 w-5 invert" alt="">
+                Envios sin costos
+            </span>
+            <a href="carrito.html" aria-label="Carrito de compras" class="mobile-delivery-cart">
+                <img src="carrito-de-compras.png" class="h-5 w-5 invert" alt="">
             </a>
+        </div>
+        <div class="header-top mx-auto grid max-w-[85rem] grid-cols-[minmax(5.75rem,1fr)_minmax(0,24rem)_minmax(5.75rem,1fr)] items-center gap-x-2 px-3 py-2 sm:gap-x-6 sm:px-6 sm:py-3 lg:px-4 lg:py-4">
+            <div class="header-brand-controls">
+                <button id="menu-btn" aria-label="Abrir menú" aria-controls="mobile-menu" aria-expanded="false">
+                    <span class="menu-lines" aria-hidden="true">
+                        <img src="menu.png" alt="Menú">
+                    </span>
+                </button>
+                <a href="#" class="site-brand flex text-xl tracking-tight text-brand-300">
+                    <img src="marca-auren.png" class="h-10 w-[92px] object-contain sm:h-16 sm:w-[165px]" alt="Marca Auren">
+                </a>
+            </div>
 
-            <div class="header-search relative mx-auto w-full max-w-[24rem]" role="search">
+            <div id="header-search-dropdown" class="header-search relative mx-auto w-full max-w-[24rem]" role="search">
                 <label class="sr-only" for="product-search">Buscar productos</label>
                 <input id="product-search" type="search" aria-controls="resultados-busqueda" aria-expanded="false" autocomplete="off" placeholder="Buscar productos..." class="w-full rounded-full border border-white py-2 pl-4 pr-11 text-sm text-white placeholder:text-slate-500">
                 <img src="lupa.png" alt="" class="pointer-events-none absolute right-3 top-1/2 h-7 w-7 -translate-y-1/2 object-contain opacity-60">
@@ -1291,6 +1396,9 @@
                     <img src="me-gusta.png" class="h-5 w-5 invert" alt="Favoritos">
                     <span id="cantidad-favoritos" class="hidden min-w-3 border-l border-white pl-2 text-[13px] font-bold tabular-nums text-[#d5c5a8] sm:inline">0</span>
                 </a>
+                <button id="mobile-search-toggle" type="button" class="mobile-search-toggle" aria-label="Abrir búsqueda" aria-controls="header-search-dropdown" aria-expanded="false">
+                    <img src="lupa.png" alt="">
+                </button>
 
                 <a href="carrito.html" aria-label="Carrito de compras" class="flex items-center gap-2 rounded-full p-2 transition-colors hover:border-white hover:bg-brand-500/10 sm:p-2.5">
                     <img src="carrito-de-compras.png" class="h-6 w-6 invert opacity-80" alt="Carrito">
@@ -1299,7 +1407,7 @@
             </div>
         </div>
 
-        <div class="border-t border-white/10 bg-white">
+        <div class="header-nav-row border-t border-white/10 bg-white">
             <!-- Navegación escritorio -->
             <nav aria-label="Navegación principal" class="hidden items-center justify-center gap-14 px-4 py-2 text-sm font-normal xl:flex 2xl:gap-5 2xl:text-sm">
                 <a href="#" aria-current="page" class="nav-hover-line py-[.65rem] text-black">Inicio</a>
@@ -1319,17 +1427,6 @@
                     Nosotros
                 </a>
             </nav>
-            <div class="relative flex justify-start px-4 py-2 sm:px-6 xl:hidden">
-                <!-- Botón menú móvil -->
-                <button id="menu-btn" aria-label="Abrir menú" aria-controls="mobile-menu" aria-expanded="false">
-                    <span class="menu-lines" aria-hidden="true">
-                        <img src="menu.png" alt="Menú">
-                    </span>
-                </button>
-                <a href="#" class="mobile-site-brand absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" aria-label="Auren, inicio">
-                    <img src="marca-auren.png" alt="">
-                </a>
-            </div>
         </div>
 
         <nav id="desktop-catalog-menu" class="catalog-mega-menu" aria-label="Catálogos" hidden>
@@ -1392,9 +1489,10 @@
         <nav id="mobile-menu" aria-label="Navegación móvil" class="hidden flex-col gap-1 border-t border-white/10 bg-[#f3eee4] px-4 pb-4 pt-3 text-sm font-medium text-slate-400 sm:px-6 xl:hidden">
             <div class="mobile-menu-header flex gap-4">
                 <span class="mobile-menu-title">Menú</span>
-                <div class="relative w-full max-w-[20rem] border border-slate-500" role="search">
+                <div class="mobile-search relative w-full max-w-[20rem] border border-slate-500" role="search">
                     <input type="search" id="mobile-product-search" aria-controls="mobile-resultados-busqueda" aria-expanded="false" autocomplete="off" placeholder="Buscar productos..." class="w-full rounded-full border border-white py-2 pl-4 pr-11 text-sm text-black placeholder:text-slate-500">
                     <img src="lupa.png" class="absolute w-5 h-5 right-3 top-1/2 -translate-y-1/2" alt="Buscar productos">
+                    <ul id="mobile-resultados-busqueda" role="listbox" aria-label="Resultados de búsqueda" hidden></ul>
                 </div>
                 <button id="mobile-menu-close" type="button" class="mobile-menu-close text-lg" aria-label="Cerrar menú">cerrar</button>
             </div>
@@ -1902,8 +2000,16 @@
             { title: 'Remera Vacacional', category: 'Indumentaria mujer', image: 'remera-mujer-vacaciones.png', page: 'indumentaria.html', searchTerms: 'Vestido de temporada ropa' }
         ];
 
-        const buscador = document.getElementById('product-search');
-        const resultados = document.getElementById('resultados-busqueda');
+        const buscadores = [
+            {
+                input: document.getElementById('product-search'),
+                results: document.getElementById('resultados-busqueda')
+            },
+            {
+                input: document.getElementById('mobile-product-search'),
+                results: document.getElementById('mobile-resultados-busqueda')
+            }
+        ];
         const normalizarBusqueda = (text) => text
             .toLowerCase()
             .normalize('NFD')
@@ -1920,7 +2026,7 @@
             window.location.href = new URL(pagina, window.location.href).href;
         };
 
-        const filtrarProductos = () => {
+        const filtrarProductos = (buscador, resultados) => {
             const text = normalizarBusqueda(buscador.value);
             const palabras = text.split(/\s+/).filter((palabra) =>
                 palabra.length > 2 && !['con', 'del', 'las', 'los', 'para', 'una', 'uno'].includes(palabra)
@@ -1991,24 +2097,26 @@
             }
         };
 
-        buscador.addEventListener('input', filtrarProductos);
-        buscador.addEventListener('keydown', (event) => {
-            if (event.key === 'Enter') {
-                const primerResultado = resultados.querySelector('[data-catalog-page]');
-                if (primerResultado) {
-                    event.preventDefault();
-                    abrirCatalogo(primerResultado.dataset.catalogPage);
+        buscadores.forEach(({ input, results }) => {
+            input.addEventListener('input', () => filtrarProductos(input, results));
+            input.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter') {
+                    const primerResultado = results.querySelector('[data-catalog-page]');
+                    if (primerResultado) {
+                        event.preventDefault();
+                        abrirCatalogo(primerResultado.dataset.catalogPage);
+                    }
+                } else if (event.key === 'Escape') {
+                    results.hidden = true;
+                    input.setAttribute('aria-expanded', 'false');
                 }
-            } else if (event.key === 'Escape') {
-                resultados.hidden = true;
-                buscador.setAttribute('aria-expanded', 'false');
-            }
-        });
-        resultados.addEventListener('click', (event) => {
-            const button = event.target.closest('[data-catalog-page]');
-            if (!button) return;
+            });
+            results.addEventListener('click', (event) => {
+                const button = event.target.closest('[data-catalog-page]');
+                if (!button) return;
 
-            abrirCatalogo(button.dataset.catalogPage);
+                abrirCatalogo(button.dataset.catalogPage);
+            });
         });
 
 
@@ -2026,10 +2134,38 @@
         const desktopFavoritesMenu = document.getElementById('desktop-favorites-menu');
         const favoritesMenuGrid = document.getElementById('favorites-mega-menu-grid');
         const siteHeader = document.querySelector('.site-header');
+        const mobileSearchToggle = document.getElementById('mobile-search-toggle');
+        const headerSearchInput = document.getElementById('product-search');
+        const headerSearchResults = document.getElementById('resultados-busqueda');
         const favoritesCount = document.getElementById('cantidad-favoritos');
         const cartCount = document.getElementById('agregar-carrito');
         const readProducts = (key) => JSON.parse(localStorage.getItem(key) || '[]');
         const saveProducts = (key, products) => localStorage.setItem(key, JSON.stringify(products));
+
+        const closeHeaderSearchDropdown = () => {
+            siteHeader.classList.remove('mobile-search-open');
+            mobileSearchToggle.setAttribute('aria-expanded', 'false');
+            headerSearchResults.hidden = true;
+            headerSearchInput.setAttribute('aria-expanded', 'false');
+        };
+        mobileSearchToggle.addEventListener('click', () => {
+            const isOpen = siteHeader.classList.toggle('mobile-search-open');
+            mobileSearchToggle.setAttribute('aria-expanded', String(isOpen));
+            if (isOpen) {
+                headerSearchInput.focus();
+            } else {
+                closeHeaderSearchDropdown();
+            }
+        });
+        headerSearchInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') closeHeaderSearchDropdown();
+        });
+        document.addEventListener('click', (event) => {
+            if (!siteHeader.classList.contains('mobile-search-open')) return;
+            if (!(event.target instanceof Element)) return;
+            if (event.target.closest('#header-search-dropdown, #mobile-search-toggle')) return;
+            closeHeaderSearchDropdown();
+        });
 
         const updateHeaderOnScroll = () => {
             siteHeader.classList.toggle('is-scrolled', window.scrollY > 20);
