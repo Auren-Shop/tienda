@@ -1390,8 +1390,12 @@
 
         <!-- Menú móvil desplegable -->
         <nav id="mobile-menu" aria-label="Navegación móvil" class="hidden flex-col gap-1 border-t border-white/10 bg-[#f3eee4] px-4 pb-4 pt-3 text-sm font-medium text-slate-400 sm:px-6 xl:hidden">
-            <div class="mobile-menu-header">
+            <div class="mobile-menu-header flex gap-4">
                 <span class="mobile-menu-title">Menú</span>
+                <div class="relative w-full max-w-[20rem] border border-slate-500" role="search">
+                    <input type="search" id="mobile-product-search" aria-controls="mobile-resultados-busqueda" aria-expanded="false" autocomplete="off" placeholder="Buscar productos..." class="w-full rounded-full border border-white py-2 pl-4 pr-11 text-sm text-black placeholder:text-slate-500">
+                    <img src="lupa.png" class="absolute w-5 h-5 right-3 top-1/2 -translate-y-1/2" alt="Buscar productos">
+                </div>
                 <button id="mobile-menu-close" type="button" class="mobile-menu-close text-lg" aria-label="Cerrar menú">cerrar</button>
             </div>
             <a href="#" aria-current="page" class="mobile-menu-link block rounded-r-sm px-4 py-3">Inicio</a>
