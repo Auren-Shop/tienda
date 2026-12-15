@@ -64,7 +64,39 @@
             background-image: none !important;
         }
         html { scroll-behavior: smooth; }
+        html, body { overflow-x: clip; }
         #catalogos { scroll-margin-top: 8rem; }
+        #catalogos {
+            width: 100vw;
+            margin-left: calc(50% - 50vw);
+            margin-right: calc(50% - 50vw);
+            box-sizing: border-box;
+            padding: 5.5rem clamp(1.25rem, 5vw, 5rem);
+            background:
+                radial-gradient(circle at 76% 18%, rgba(255, 255, 255, .025), transparent 24rem),
+                linear-gradient(135deg, #1b1b1b 0%, #111111 58%, #090909 100%);
+            color: #f4efe5;
+        }
+        #catalogos > .mb-8 {
+            max-width: none !important;
+            margin: 0 auto 2.75rem;
+            text-align: center;
+        }
+        #catalogos > .mb-8 p:first-child {
+            color: #c7ad73 !important;
+        }
+        #catalogos > .mb-8 p:nth-child(2) {
+            color: #f4efe5;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: clamp(2rem, 4vw, 3.25rem);
+            font-weight: 400;
+            letter-spacing: -.02em;
+        }
+        #catalogos > .mb-8 p:last-child {
+            max-width: 34rem;
+            margin-inline: auto;
+            color: rgba(244, 239, 229, .62) !important;
+        }
         h1, h2, h3, h4 {
             font-family: 'Montserrat', sans-serif;
             letter-spacing: .015em;
@@ -106,9 +138,11 @@
             flex: 0 0 clamp(16rem, 22vw, 18rem);
             padding: 2rem;
             overflow: hidden;
-            border: 0 !important;
+            border: 1px solid rgba(210, 195, 158, .08) !important;
             border-radius: 0 !important;
-            background-color: #211f1b !important;
+            background:
+                radial-gradient(circle at 50% 28%, rgba(255, 255, 255, .045), transparent 52%),
+                #171717 !important;
             color: #fffaf1;
             text-align: left;
             isolation: isolate;
@@ -118,7 +152,7 @@
             position: absolute;
             z-index: 1;
             inset: 0;
-            background: linear-gradient(180deg, rgba(20,16,12,.02) 22%, rgba(20,16,12,.18) 48%, rgba(20,16,12,.88) 100%);
+            background: linear-gradient(180deg, rgba(10,15,32,.02) 22%, rgba(10,15,32,.18) 48%, rgba(10,15,32,.92) 100%);
             content: '';
             pointer-events: none;
         }
@@ -150,7 +184,7 @@
         }
         .category-card-description {
             max-width: 18rem;
-            color: rgba(255,250,241,.92);
+            color: rgba(244,239,229,.72);
             font-size: .88rem;
             font-weight: 500;
             line-height: 1.5;
@@ -161,16 +195,16 @@
             gap: .65rem;
             margin-top: .2rem;
             padding: .72rem 1.2rem;
-            border: 1px solid rgba(255,250,241,.9);
-            border-radius: 9999px;
+            border: 1px solid rgba(244,239,229,.28);
+            border-radius: 0;
             color: #fffaf1;
-            background: #8a6f3e;
+            background: transparent;
             font-size: .7rem;
             font-weight: 700;
             letter-spacing: .12em;
             text-transform: uppercase;
             white-space: nowrap;
-            transition: background-color .2s ease, transform .2s ease;
+            transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
         }
         .category-card-cta::after {
             content: '→';
@@ -178,7 +212,8 @@
             transition: transform .2s ease;
         }
         .category-card:hover .category-card-cta {
-            background: #725a32;
+            border-color: #c7ad73;
+            background: rgba(199,173,115,.12);
         }
         .category-card:hover .category-card-cta::after { transform: translateX(3px); }
         .category-card:focus-visible {
@@ -223,9 +258,10 @@
             width: 3rem;
             height: 3rem;
             place-items: center;
-            border: 0;
+            border: 1px solid rgba(244,239,229,.16);
             border-radius: 0;
-            color: #66665e;
+            color: #f4efe5;
+            background: rgba(244,239,229,.04);
             transition: none;
         }
         .catalog-carousel-button:disabled { cursor: not-allowed; opacity: .75; }
@@ -248,13 +284,13 @@
             padding: 0;
             border: 0;
             border-radius: 9999px;
-            background: rgba(91,76,51,.24);
+            background: rgba(244,239,229,.22);
             cursor: pointer;
             transition: width .2s ease, background-color .2s ease;
         }
         .catalog-carousel-dot.is-active {
             width: 1.5rem;
-            background: #8a6f3e;
+            background: #c7ad73;
         }
         @media (max-width: 640px) {
             .catalog-carousel-shell { display: block; }
@@ -458,13 +494,228 @@
         .featured-section {
             position: relative;
         }
+        #destacados.featured-section {
+            width: 100vw;
+            margin-left: calc(50% - 50vw);
+            margin-right: calc(50% - 50vw);
+            box-sizing: border-box;
+            padding: 5.5rem clamp(1.25rem, 5vw, 5rem);
+            background:
+                radial-gradient(circle at 50% 12%, rgba(255, 255, 255, .035), transparent 28rem),
+                #0d0d0d;
+        }
+        #destacados.featured-section::before,
+        #destacados.featured-section::after {
+            display: none;
+        }
+        #destacados.featured-section > .featured-heading,
+        #destacados.featured-section > .featured-grid,
+        #destacados.featured-section > .featured-actions {
+            max-width: 86rem;
+            margin-inline: auto;
+        }
+        #destacados.featured-section > .featured-heading {
+            margin-bottom: 2.75rem;
+            text-align: center;
+        }
+        #destacados.featured-section > .featured-heading p:first-child {
+            color: #c7ad73;
+        }
+        #destacados.featured-section > .featured-heading h2 {
+            color: #f4efe5;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: clamp(2.25rem, 5vw, 4.5rem);
+            font-weight: 400;
+            letter-spacing: -.035em;
+            text-transform: uppercase;
+        }
+        #destacados.featured-section > .featured-heading p:last-child {
+            max-width: 34rem;
+            margin-inline: auto;
+            color: rgba(244,239,229,.58);
+        }
+        #destacados .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+        #destacados .product-card {
+            position: relative;
+            display: grid !important;
+            min-height: 35rem;
+            overflow: hidden;
+            border: 1px solid rgba(244,239,229,.09) !important;
+            border-radius: 0 !important;
+            background: #111722 !important;
+            box-shadow: none !important;
+            transition: border-color .35s ease, transform .35s ease;
+        }
+        #destacados .product-card[hidden] {
+            display: none !important;
+        }
+        #destacados .product-card:hover {
+            border-color: rgba(199,173,115,.42) !important;
+            box-shadow: none !important;
+            transform: translateY(-4px);
+        }
+        #destacados .favorite-button {
+            position: absolute;
+            z-index: 4;
+            top: 1.25rem;
+            right: 1.25rem;
+            display: grid;
+            width: 2.75rem;
+            height: 2.75rem;
+            padding: 0;
+            place-items: center;
+            border: 1px solid rgba(244,239,229,.16);
+            border-radius: 50%;
+            background: rgba(13,13,13,.72);
+            backdrop-filter: blur(8px);
+        }
+        #destacados .favorite-button img {
+            width: 1.15rem;
+            height: 1.15rem;
+            filter: brightness(0) invert(1);
+        }
+        #destacados .favorite-button.is-favorite {
+            border-color: #c7ad73;
+            background: #c7ad73;
+        }
         .featured-product-image {
             display: block;
             width: 100%;
-            aspect-ratio: 1 / 1;
+            aspect-ratio: auto;
+            height: 35rem;
             object-fit: cover;
             object-position: center;
-            background: #f4f0e8;
+            background: #111722;
+        }
+        #destacados .featured-product-image {
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+            filter: saturate(.78) contrast(1.05);
+            transition: transform .65s cubic-bezier(.2,.65,.3,1), filter .35s ease;
+        }
+        #destacados .product-card:hover .featured-product-image {
+            filter: saturate(.95) contrast(1.05);
+            transform: scale(1.035);
+        }
+        #destacados .featured-card-content {
+            position: absolute;
+            z-index: 3;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            display: flex;
+            min-height: 9.5rem;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-start;
+            gap: .35rem;
+            padding: 1.5rem 1.75rem;
+            background: linear-gradient(180deg, transparent 0%, rgba(9,12,20,.78) 28%, rgba(9,12,20,.98) 100%);
+        }
+        #destacados .featured-card-kicker {
+            color: #c7ad73;
+            font-size: .68rem;
+            font-weight: 800;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+        }
+        #destacados .featured-card-title {
+            margin: 0;
+            color: #f4efe5;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: clamp(1.45rem, 2.4vw, 2.35rem);
+            font-weight: 400;
+            line-height: 1.1;
+        }
+        #destacados .featured-card-category {
+            color: rgba(244,239,229,.72);
+            font-size: .78rem;
+            letter-spacing: .04em;
+        }
+        #destacados .featured-card-actions {
+            position: absolute;
+            z-index: 5;
+            right: 1.75rem;
+            bottom: 1.75rem;
+        }
+        #destacados .cart-button {
+            min-height: 2.55rem;
+            width: auto;
+            margin: 0;
+            padding: .7rem 1rem;
+            border: 1px solid rgba(244,239,229,.22);
+            border-radius: 0;
+            color: #f4efe5;
+            background: rgba(13,13,13,.74);
+            backdrop-filter: blur(8px);
+            font-size: .68rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+        #destacados .cart-button img {
+            filter: brightness(0) invert(1);
+        }
+        #destacados .featured-actions {
+            display: flex;
+            justify-content: center;
+            margin-top: 2.5rem;
+        }
+        #destacados .featured-view-all {
+            display: inline-flex;
+            min-width: 18.5rem;
+            align-items: center;
+            justify-content: center;
+            gap: .85rem;
+            padding: 1rem 1.5rem;
+            border: 1px solid rgba(199,173,115,.22);
+            border-radius: 0;
+            color: #c7ad73;
+            background: transparent;
+            font-size: .78rem;
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            transition: border-color .2s ease, background-color .2s ease;
+        }
+        #destacados .featured-view-all:hover {
+            border-color: #c7ad73;
+            background: rgba(199,173,115,.08);
+        }
+        @media (max-width: 767px) {
+            #destacados.featured-section {
+                padding-block: 4rem;
+            }
+            #destacados .featured-grid {
+                grid-template-columns: 1fr;
+            }
+            #destacados .product-card,
+            #destacados .featured-product-image {
+                min-height: 29rem;
+                height: 29rem;
+            }
+            #destacados .featured-card-actions {
+                right: 1.25rem;
+                bottom: 1.25rem;
+            }
+            #destacados .featured-card-content {
+                min-height: 10.5rem;
+                padding: 1.25rem 1.25rem;
+                padding-right: 8.5rem;
+            }
+            #destacados .cart-button {
+                width: 2.75rem;
+                padding: .65rem;
+                font-size: 0;
+            }
+            #destacados .cart-button img {
+                width: 1.25rem;
+                height: 1.25rem;
+            }
         }
         .featured-section::after {
             content: '';
@@ -1398,6 +1649,376 @@
             background-color: rgb(160, 153, 153);
         }
 
+        @media (min-width: 1280px) {
+            .site-header,
+            .site-header.is-scrolled {
+                border: 0 !important;
+                background: rgba(6,6,6,.9) !important;
+                box-shadow: none !important;
+                backdrop-filter: blur(18px);
+                -webkit-backdrop-filter: blur(18px);
+            }
+            .site-header .header-top {
+                display: grid;
+                width: min(calc(100% - 3rem), 85rem);
+                grid-template-columns: minmax(8rem, auto) minmax(0, 1fr) minmax(11rem, 17rem) auto;
+                gap: 1rem;
+                margin: .35rem auto 0;
+                padding: .6rem 1.25rem;
+                border: 1px solid rgba(244,239,229,.18);
+                border-radius: 9999px;
+                background: rgba(13,13,13,.76);
+                box-shadow: 0 12px 36px rgba(0,0,0,.24);
+                backdrop-filter: blur(22px);
+                -webkit-backdrop-filter: blur(22px);
+            }
+            .site-header .header-nav-row {
+                display: block;
+                min-width: 0;
+                border: 0;
+                background: transparent;
+            }
+            .desktop-main-nav {
+                display: flex !important;
+                justify-content: center;
+                gap: clamp(.7rem, 1.3vw, 1.35rem);
+                padding: 0;
+                white-space: nowrap;
+            }
+            .desktop-main-nav a,
+            .desktop-main-nav .desktop-categories-trigger {
+                color: #f4efe5 !important;
+                font-size: .78rem;
+                font-weight: 500;
+                letter-spacing: .02em;
+            }
+            .desktop-main-nav .nav-hover-line::after {
+                background: #c7ad73;
+            }
+            .desktop-main-nav a[aria-current="page"] {
+                color: #d7bc7a !important;
+            }
+            .site-header .header-search {
+                max-width: none;
+                margin: 0;
+                overflow: visible;
+                border: 1px solid rgba(244,239,229,.16);
+                border-radius: 9999px;
+                background: rgba(255,255,255,.07);
+            }
+            .site-header .header-search input {
+                border: 0 !important;
+                color: #f4efe5 !important;
+            }
+            .site-header .header-search input::placeholder {
+                color: rgba(244,239,229,.55);
+            }
+            .site-header .header-top > div:last-child {
+                gap: .35rem;
+            }
+            .site-header .header-top > div:last-child > a {
+                min-width: 2.5rem;
+                min-height: 2.5rem;
+                justify-content: center;
+                border: 1px solid transparent;
+            }
+            .site-header .header-top > div:last-child > a:hover {
+                border-color: rgba(199,173,115,.38);
+                background: rgba(199,173,115,.1);
+            }
+            .site-header .header-top > div:last-child > a img {
+                filter: brightness(0) invert(1) !important;
+            }
+            .site-header .header-top > div:last-child > a span {
+                border-color: rgba(244,239,229,.32);
+                color: #d7bc7a;
+            }
+            .site-header.is-scrolled .header-top {
+                padding-top: .45rem;
+                padding-bottom: .45rem;
+                background: rgba(13,13,13,.88);
+            }
+            .site-header.is-scrolled .site-brand img {
+                filter: none;
+            }
+            .site-header.is-scrolled .desktop-main-nav a,
+            .site-header.is-scrolled .desktop-main-nav .desktop-categories-trigger {
+                color: #f4efe5 !important;
+            }
+            .site-header.is-scrolled nav.desktop-main-nav a {
+                color: rgba(244,239,229,.76) !important;
+            }
+            .site-header.is-scrolled nav.desktop-main-nav a[aria-current="page"] {
+                color: #d7bc7a !important;
+            }
+            .site-header.is-scrolled nav.desktop-main-nav a::after {
+                background: #c7ad73 !important;
+            }
+            .site-header.is-scrolled .header-search input {
+                color: #f4efe5 !important;
+            }
+            .site-header.is-scrolled .header-search input::placeholder {
+                color: rgba(244,239,229,.55);
+            }
+            .site-header.is-scrolled .header-top > div:last-child > a {
+                background-color: transparent !important;
+            }
+            #desktop-catalog-menu,
+            #desktop-favorites-menu {
+                top: calc(100% - .25rem);
+                width: min(calc(100% - 3rem), 85rem);
+                left: 50%;
+                padding: 1rem;
+                transform: translateX(-50%);
+                border: 1px solid rgba(244,239,229,.16);
+                border-radius: 1.25rem;
+                background: rgba(12,12,12,.92) !important;
+                box-shadow: 0 24px 60px rgba(0,0,0,.42);
+                backdrop-filter: blur(24px);
+                -webkit-backdrop-filter: blur(24px);
+            }
+            #desktop-catalog-menu .catalog-mega-menu-inner,
+            #desktop-favorites-menu .catalog-mega-menu-inner {
+                grid-template-columns: minmax(12rem, .65fr) minmax(0, 2.35fr);
+                gap: 1rem;
+                background: transparent;
+            }
+            #desktop-catalog-menu .catalog-mega-menu-intro,
+            #desktop-favorites-menu .catalog-mega-menu-intro {
+                border: 1px solid rgba(244,239,229,.1);
+                border-radius: .9rem;
+                background: linear-gradient(145deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+            }
+            #desktop-catalog-menu .catalog-mega-menu-grid,
+            #desktop-favorites-menu .catalog-mega-menu-grid {
+                padding: 0;
+            }
+            #desktop-catalog-menu .catalog-mega-menu-link,
+            #desktop-favorites-menu .favorites-mega-menu-card {
+                border-color: rgba(244,239,229,.12);
+                background: rgba(255,255,255,.045);
+            }
+            #desktop-catalog-menu .catalog-mega-menu-link:hover,
+            #desktop-catalog-menu .catalog-mega-menu-link:focus-visible,
+            #desktop-favorites-menu .favorites-mega-menu-card:hover {
+                border-color: rgba(199,173,115,.56);
+                background: rgba(255,255,255,.09);
+                color: #f4efe5;
+            }
+            #desktop-catalog-menu .catalog-mega-menu-link span {
+                color: #f4efe5;
+            }
+            #desktop-catalog-menu .catalog-mega-menu-link::after {
+                color: #c7ad73;
+            }
+            #desktop-favorites-menu .favorites-mega-menu-item {
+                background: rgba(255,255,255,.08);
+            }
+            #desktop-favorites-menu .favorites-mega-menu-buy {
+                border: 1px solid rgba(199,173,115,.5);
+                color: #ead9aa;
+                background: rgba(199,173,115,.12);
+            }
+        }
+        @media (max-width: 1279px) {
+            .site-header,
+            .site-header.is-scrolled {
+                border: 0 !important;
+                background: rgba(6,6,6,.9) !important;
+                box-shadow: none !important;
+                backdrop-filter: blur(18px);
+                -webkit-backdrop-filter: blur(18px);
+            }
+            .site-header .header-top {
+                box-sizing: border-box;
+                width: calc(100% - 1rem);
+                margin: .2rem auto 0;
+                padding: .45rem .75rem;
+                border: 1px solid rgba(244,239,229,.18);
+                border-radius: 1rem;
+                background: rgba(13,13,13,.82);
+                box-shadow: 0 10px 28px rgba(0,0,0,.2);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+            }
+            .site-header .header-top .site-brand img,
+            .site-header .header-brand-controls .site-brand img {
+                filter: none !important;
+            }
+            .site-header .header-brand-controls #menu-btn img,
+            .site-header .header-top a[aria-label="Favoritos"] img,
+            .site-header .header-top .mobile-search-toggle img {
+                filter: brightness(0) invert(1) !important;
+            }
+            .site-header .header-top a[aria-label="Favoritos"] {
+                border: 1px solid transparent;
+            }
+            .site-header .header-top a[aria-label="Favoritos"]:hover {
+                border-color: rgba(199,173,115,.38);
+                background: rgba(199,173,115,.1);
+            }
+            .site-header .header-top a[aria-label="Favoritos"] span {
+                border-color: rgba(244,239,229,.32);
+                color: #d7bc7a;
+            }
+            .site-header .header-top .mobile-search-toggle {
+                border: 1px solid transparent;
+                border-radius: 50%;
+            }
+            .site-header .header-top .mobile-search-toggle:hover {
+                border-color: rgba(199,173,115,.38);
+                background: rgba(199,173,115,.1);
+            }
+            .site-header .header-top > .header-search {
+                display: none;
+            }
+            .site-header .header-nav-row {
+                display: none !important;
+            }
+            .site-header.mobile-search-open .header-top > .header-search {
+                top: calc(100% + .35rem);
+                right: .25rem;
+                width: min(24rem, calc(100vw - 2rem));
+                padding: .5rem;
+                border-color: rgba(244,239,229,.18);
+                border-radius: 1rem;
+                background: rgba(13,13,13,.94);
+                box-shadow: 0 16px 36px rgba(0,0,0,.38);
+                backdrop-filter: blur(22px);
+            }
+            .site-header.mobile-search-open .header-search input {
+                border-color: rgba(244,239,229,.22);
+                color: #f4efe5 !important;
+            }
+            .site-header.mobile-search-open .header-search input::placeholder {
+                color: rgba(244,239,229,.5);
+            }
+            .site-header.mobile-search-open .header-search > img {
+                filter: brightness(0) invert(1);
+                opacity: .8;
+            }
+            #mobile-menu {
+                box-sizing: border-box;
+                top: 1rem;
+                left: 1rem;
+                width: min(88vw, 23rem);
+                height: calc(100dvh - 2rem);
+                max-height: calc(100dvh - 2rem);
+                padding: 1.1rem 1.1rem 1.5rem;
+                border: 1px solid rgba(244,239,229,.18) !important;
+                border-radius: 1.35rem;
+                color: #f4efe5 !important;
+                background: linear-gradient(145deg, rgba(23,23,23,.985), rgba(8,8,8,.97)) !important;
+                box-shadow: 0 28px 80px rgba(0,0,0,.52);
+                backdrop-filter: blur(28px);
+                -webkit-backdrop-filter: blur(28px);
+            }
+            #mobile-menu.hidden {
+                display: none !important;
+                transform: translateX(-110%);
+            }
+            #mobile-menu.mobile-menu-open {
+                display: flex !important;
+            }
+            .mobile-menu-header {
+                min-height: 3.75rem;
+                margin-bottom: 1rem;
+                padding: 0 .25rem .85rem;
+                border-bottom-color: rgba(244,239,229,.16);
+            }
+            .mobile-menu-title {
+                color: #f4efe5;
+                font-family: Georgia, 'Times New Roman', serif;
+                font-size: 1.6rem;
+                font-weight: 400;
+                letter-spacing: .06em;
+            }
+            .mobile-menu-close {
+                display: grid;
+                width: 2.5rem;
+                height: 2.5rem;
+                place-items: center;
+                border: 1px solid rgba(244,239,229,.18);
+                border-radius: 50%;
+                color: #f4efe5;
+                font-size: 1.8rem;
+                line-height: 1;
+            }
+            .mobile-menu-close:hover,
+            .mobile-menu-close:focus-visible {
+                border-color: #c7ad73;
+                color: #d7bc7a;
+            }
+            #mobile-menu .mobile-search {
+                margin-bottom: 1rem;
+                border: 1px solid rgba(244,239,229,.18) !important;
+                border-radius: 9999px;
+                background: rgba(255,255,255,.07);
+            }
+            #mobile-menu .mobile-search input {
+                border: 0 !important;
+                background: rgba(255,255,255,.07) !important;
+                color: #f4efe5 !important;
+            }
+            #mobile-menu .mobile-search input::placeholder {
+                color: rgba(244,239,229,.5);
+            }
+            #mobile-menu .mobile-search > img {
+                filter: brightness(0) invert(1);
+                opacity: .8;
+            }
+            .mobile-menu-link {
+                display: flex;
+                min-height: 3.5rem;
+                align-items: center;
+                gap: .8rem;
+                padding: .85rem .75rem;
+                border-bottom-color: rgba(244,239,229,.1);
+                border-radius: .7rem;
+                color: #f4efe5;
+                font-size: .88rem;
+                letter-spacing: .08em;
+                text-transform: uppercase;
+            }
+            .mobile-menu-link::before {
+                width: .38rem;
+                height: .38rem;
+                flex: 0 0 auto;
+                border: 1px solid #c7ad73;
+                content: '';
+                transform: rotate(45deg);
+            }
+            .mobile-menu-link:hover,
+            .mobile-menu-link:focus-visible {
+                color: #e4c77e;
+                background: rgba(199,173,115,.08);
+            }
+            #mobile-categories-trigger {
+                justify-content: space-between;
+            }
+            #mobile-categories-trigger::after {
+                margin-left: auto;
+                color: #d7bc7a;
+            }
+            #mobile-category-submenu {
+                margin: .25rem 0 .5rem .85rem;
+                padding-left: .6rem;
+                border-left-color: rgba(199,173,115,.38);
+            }
+            #mobile-category-submenu .mobile-menu-link {
+                min-height: 2.8rem;
+                border-bottom-color: rgba(244,239,229,.08);
+                color: rgba(244,239,229,.76);
+                font-size: .75rem;
+                letter-spacing: .08em;
+            }
+            #mobile-menu-backdrop {
+                background: rgba(0,0,0,.68);
+                backdrop-filter: blur(5px);
+                -webkit-backdrop-filter: blur(5px);
+            }
+        }
+
 
     </style>
     <title>Tienda | Elige tu estilo</title>
@@ -1436,6 +2057,22 @@
                 </a>
             </div>
 
+            <div class="header-nav-row">
+                <nav aria-label="Navegación principal" class="desktop-main-nav hidden items-center justify-center gap-14 px-4 py-2 text-sm font-normal xl:flex 2xl:gap-5 2xl:text-sm">
+                    <a href="#" aria-current="page" class="nav-hover-line py-[.65rem] text-black">Inicio</a>
+                    <button id="desktop-categories-trigger" type="button" class="desktop-categories-trigger nav-hover-line inline-flex items-center gap-1.5 py-[.65rem] text-black" aria-expanded="false" aria-controls="desktop-catalog-menu">
+                        Categorías
+                        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg>
+                    </button>
+                    <button id="desktop-favorites-trigger" type="button" class="desktop-categories-trigger nav-hover-line inline-flex items-center gap-1.5 py-[.65rem] text-black" aria-expanded="false" aria-controls="desktop-favorites-menu">
+                        Favoritos
+                        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg>
+                    </button>
+                    <a href="#destacados" class="nav-hover-line inline-flex items-center gap-1.5 py-[.65rem] text-black">Novedades</a>
+                    <a href="#nosotros" class="nav-hover-line py-[.65rem] text-black">Nosotros</a>
+                </nav>
+            </div>
+
             <div id="header-search-dropdown" class="header-search relative mx-auto w-full max-w-[24rem]" role="search">
                 <label class="sr-only" for="product-search">Buscar productos</label>
                 <input id="product-search" type="search" aria-controls="resultados-busqueda" aria-expanded="false" autocomplete="off" placeholder="Buscar productos..." class="w-full rounded-full border border-white py-2 pl-4 pr-11 text-sm text-white placeholder:text-slate-500">
@@ -1457,28 +2094,6 @@
                     <span id="agregar-carrito" class="hidden min-w-3 border-l border-white pl-2 text-[13px] font-bold tabular-nums text-[#d5c5a8] sm:inline">0</span>
                 </a>
             </div>
-        </div>
-
-        <div class="header-nav-row border-t border-white/10 bg-white">
-            <!-- Navegación escritorio -->
-            <nav aria-label="Navegación principal" class="hidden items-center justify-center gap-14 px-4 py-2 text-sm font-normal xl:flex 2xl:gap-5 2xl:text-sm">
-                <a href="#" aria-current="page" class="nav-hover-line py-[.65rem] text-black">Inicio</a>
-                <button id="desktop-categories-trigger" type="button" class="desktop-categories-trigger nav-hover-line inline-flex items-center gap-1.5 py-[.65rem] text-black" aria-expanded="false" aria-controls="desktop-catalog-menu">
-                    Categorías
-                    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg>
-                </button>
-                <button id="desktop-favorites-trigger" type="button" class="desktop-categories-trigger nav-hover-line inline-flex items-center gap-1.5 py-[.65rem] text-black" aria-expanded="false" aria-controls="desktop-favorites-menu">
-                    Favoritos
-                    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg>
-                </button>
-                <a href="#destacados" class="nav-hover-line inline-flex items-center gap-1.5 py-[.65rem] text-black">
-                    Novedades
-                    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg>
-                </a>
-                <a href="#nosotros" class="nav-hover-line inline-flex items-center gap-1.5 py-[.65rem] text-black">
-                    Nosotros
-                </a>
-            </nav>
         </div>
 
         <nav id="desktop-catalog-menu" class="catalog-mega-menu" aria-label="Catálogos" hidden>
@@ -1531,13 +2146,14 @@
         <!-- Menú móvil desplegable -->
         <nav id="mobile-menu" aria-label="Navegación móvil" class="hidden flex-col gap-1 border-t border-white/10 bg-[#f3eee4] px-4 pb-4 pt-3 text-sm font-medium text-slate-400 sm:px-6 xl:hidden">
             <div class="mobile-menu-header flex gap-4">
-                <span class="mobile-menu-title">Menú</span>
-                <div class="mobile-search relative w-full max-w-[20rem] border border-slate-500" role="search">
-                    <input type="search" id="mobile-product-search" aria-controls="mobile-resultados-busqueda" aria-expanded="false" autocomplete="off" placeholder="Buscar productos..." class="w-full rounded-full border border-white py-2 pl-4 pr-11 text-sm text-black placeholder:text-slate-500">
-                    <img src="lupa.png" class="absolute w-5 h-5 right-3 top-1/2 -translate-y-1/2" alt="Buscar productos">
-                    <ul id="mobile-resultados-busqueda" role="listbox" aria-label="Resultados de búsqueda" hidden></ul>
-                </div>
-                <button id="mobile-menu-close" type="button" class="mobile-menu-close text-lg" aria-label="Cerrar menú">cerrar</button>
+                <span class="mobile-menu-title">AUREN.</span>
+                <button id="mobile-menu-close" type="button" class="mobile-menu-close" aria-label="Cerrar menú">×</button>
+            </div>
+            <div class="mobile-search relative w-full border border-slate-500" role="search">
+                <label class="sr-only" for="mobile-product-search">Buscar productos</label>
+                <input type="search" id="mobile-product-search" aria-controls="mobile-resultados-busqueda" aria-expanded="false" autocomplete="off" placeholder="Buscar productos..." class="w-full rounded-full border border-white py-2 pl-4 pr-11 text-sm text-black placeholder:text-slate-500">
+                <img src="lupa.png" class="absolute w-5 h-5 right-3 top-1/2 -translate-y-1/2" alt="">
+                <ul id="mobile-resultados-busqueda" role="listbox" aria-label="Resultados de búsqueda" hidden></ul>
             </div>
             <a href="#" aria-current="page" class="mobile-menu-link block rounded-r-sm px-4 py-3">Inicio</a>
             <button id="mobile-categories-trigger" type="button" class="mobile-menu-link" aria-expanded="false" aria-controls="mobile-category-submenu">Categorías</button>
@@ -1584,8 +2200,8 @@
         <!----Primera seccion de catalogos-->
         <section data-aos="fade-up" data-aos-duration="1000" id="catalogos" class="py-14 sm:py-20">
             <div class="mb-8 max-w-2xl sm:mb-10">
-                <p class="mb-3 text-xs font-bold uppercase tracking-[.25em] text-[#8a6f3e]">Encontrá lo que buscás</p>
-                <p class="text-xl sm:text-lg font-bold">NUESTRO CATALOGOS</p>
+                <p class="mb-3 text-xs font-bold uppercase tracking-[.25em] text-[#8a6f3e]">Colección Auren</p>
+                <p class="text-xl sm:text-lg font-bold">La selección Auren</p>
                 <p class="mt-3 text-base leading-relaxed text-slate-800">Explorá nuestras categorías favoritas y descubrí piezas para cada estilo.</p>
             </div>
             <div class="catalog-carousel-shell">
@@ -1669,25 +2285,25 @@
 
         <!------Segunda seccion tarjetas productos destacados-->
         <section id="destacados" data-aos="fade-up" data-aos-duration="1000" class="featured-section py-14 sm:py-20">
-            <div class="mb-8 max-w-2xl sm:mb-10">
+            <div class="featured-heading mb-8 max-w-2xl sm:mb-10">
                 <p class="mb-3 text-xs font-bold uppercase tracking-[.25em] text-[#8a6f3e]">Selección Auren</p>
-                <h2 class="text-xl text-[#29261f] sm:text-lg font-bold">PRODUCTO DESTACADOS.</h2>
+                <h2 class="text-xl text-[#29261f] sm:text-lg font-bold">Los favoritos</h2>
                 <p class="mt-3 text-base leading-relaxed text-slate-800">Los favoritos de nuestros clientes, elegidos para acompañar tu estilo.</p>
             </div>
 
-            <div class="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+            <div class="featured-grid grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
                 <article data-id="reloj-clasico-negro" class="product-card min-w-0 border border-white/10 shadow-sm overflow-hidden flex flex-col">
-                    <div class="flex justify-end">
-                        <button type="button" class="favorite-button" aria-label="Agregar a favoritos">
-                            <img src="favorite.png" class="w-7 h-7 invert hover:invert" alt="">
-                        </button>
+                    <button type="button" class="favorite-button" aria-label="Agregar a favoritos">
+                        <img src="favorite.png" alt="">
+                    </button>
+                    <img src="favorito-white.jpeg" class="featured-product-image opacity-100" alt="Reloj clásico negro">
+                    <div class="featured-card-content">
+                        <span class="featured-card-kicker">Tendencia</span>
+                        <p class="featured-card-title">Reloj clásico negro</p>
+                        <span class="featured-card-category">Relojes</span>
+                        <p class="sr-only">$18,000 ARS</p>
                     </div>
-            
-                    <div class="p-3 sm:p-4 flex flex-col flex-1">
-                        <img src="favorito-white.jpeg" class="featured-product-image opacity-100" alt="">
-                        <span class="text-xs font-semibold text-brand-300 uppercase tracking-[0.15em]">Relojes</span>
-                        <p class="font-medium text-slate-100 mt-1">Reloj clásico negro</p>
-                        <p class="text-black mt-1">$18,000 <span class="text-xs text-slate-500">ARS</span></p>
+                    <div class="featured-card-actions">
                         <button type="button" class="cart-button flex justify-center items-center gap-2 mt-auto pt-2 w-full border border-brand-400/70 text-slate-800 py-2 text-sm font-semibold hover:bg-black hover:text-white transition-colors">
                             <img src="icon-carrito.png" class="w-5 h-5" alt="">
                             Agregar carrito
@@ -1696,54 +2312,54 @@
                 </article>
 
                 <article data-id="camisa-esencial-beige" class="product-card min-w-0 border border-white/10 shadow-sm overflow-hidden flex flex-col">
-                    <div class="flex justify-end">
-                        <button type="button" class="favorite-button" aria-label="Agregar a favoritos">
-                            <img src="favorite.png" class="w-7 h-7 invert" alt="">
-                        </button>
+                    <button type="button" class="favorite-button" aria-label="Agregar a favoritos">
+                        <img src="favorite.png" alt="">
+                    </button>
+                    <img src="collar-white.jpeg" class="featured-product-image opacity-100" alt="Collar de oro">
+                    <div class="featured-card-content">
+                        <span class="featured-card-kicker">Popular</span>
+                        <p class="featured-card-title">Collar de oro</p>
+                        <span class="featured-card-category">Collares</span>
+                        <p class="sr-only">$20,000 ARS</p>
                     </div>
-
-                    <div class="p-3 sm:p-4 flex flex-col flex-1">
-                        <img src="collar-white.jpeg" class="featured-product-image opacity-100" alt="">
-                        <span class="text-xs font-semibold text-brand-300 uppercase tracking-[0.15em]">Collares</span>
-                        <p class="font-medium text-slate-100 mt-1">Collar de oro</p>
-                        <p class="text-black mt-1">$20,000 <span class="text-xs text-slate-500">ARS</span></p>
+                    <div class="featured-card-actions">
                         <button type="button" class="cart-button flex justify-center items-center gap-2 mt-auto pt-2 w-full border border-brand-400/70 text-slate-800 py-2 text-sm font-semibold  hover:bg-black hover:text-white transition-colors">
                             <img src="icon-carrito.png" class="w-5 h-5" alt="">
                             Agregar carrito
                         </button>
                     </div>
                 </article>
-
-                <article data-id="esencia-nocturna" class="product-card min-w-0 border border-white/10 shadow-sm overflow-hidden flex flex-col">
-                    <div class="flex justify-end">
-                        <button type="button" class="favorite-button" aria-label="Agregar a favoritos">
-                            <img src="favorite.png" class="w-7 h-7 invert" alt="">
-                        </button>
+                <article id="featured-extra-perfume" data-id="esencia-nocturna" hidden class="product-card featured-extra-card min-w-0 border border-white/10 shadow-sm overflow-hidden flex flex-col">
+                    <button type="button" class="favorite-button" aria-label="Agregar a favoritos">
+                        <img src="favorite.png" alt="">
+                    </button>
+                    <img src="reloj-2-white.webp" class="featured-product-image opacity-100" alt="Reloj digital azul">
+                    <div class="featured-card-content">
+                        <span class="featured-card-kicker">Popular</span>
+                        <p class="featured-card-title">Reloj digital azul</p>
+                        <span class="featured-card-category">Relojes</span>
+                        <p class="sr-only">$39,920 ARS</p>
                     </div>
-                    <div class="p-3 sm:p-4 flex flex-col flex-1">
-                       <img src="reloj-2-white.webp" class="featured-product-image opacity-100" alt="">
-                        <span class="text-xs font-semibold text-brand-300 uppercase tracking-[0.15em]">Relojes</span>
-                        <p class="font-medium text-slate-100 mt-1">Reutilizable y portátil</p>
-                        <p class="text-black mt-1">$39,920 <span class="text-xs text-slate-500">ARS</span></p>
-                        <button type="button" class="cart-button flex justify-center items-center gap-2 mt-auto pt-2 w-full border border-brand-400/70 text-slate-800 py-2 text-sm font-semibold  hover:bg-black hover:text-white transition-colors">
-                            <img src="icon-carrito.png" class="w-5 h-5 " alt="">
+                    <div class="featured-card-actions">
+                        <button type="button" class="cart-button flex justify-center items-center gap-2 mt-auto pt-2 w-full border border-brand-400/70 text-slate-800 py-2 text-sm font-semibold hover:bg-black hover:text-white transition-colors">
+                            <img src="icon-carrito.png" class="w-5 h-5" alt="">
                             Agregar carrito
                         </button>
                     </div>
                 </article>
-
-                <article data-id="lentes-urbano-black" class="product-card min-w-0 border border-white/10 shadow-sm overflow-hidden flex flex-col">
-                    <div class="flex justify-end">
-                        <button type="button" class="favorite-button" aria-label="Agregar a favoritos">
-                            <img src="favorite.png" class="w-7 h-7 invert" alt="">
-                        </button>
+                <article id="featured-extra-fashion" data-id="lentes-urbano-black" hidden class="product-card featured-extra-card min-w-0 border border-white/10 shadow-sm overflow-hidden flex flex-col">
+                    <button type="button" class="favorite-button" aria-label="Agregar a favoritos">
+                        <img src="favorite.png" alt="">
+                    </button>
+                    <img src="remera-white.jpeg" class="featured-product-image opacity-100" alt="Remera gris y negra">
+                    <div class="featured-card-content">
+                        <span class="featured-card-kicker">Tendencia</span>
+                        <p class="featured-card-title">Remera gris y negra</p>
+                        <span class="featured-card-category">Indumentaria</span>
+                        <p class="sr-only">$25,600 ARS</p>
                     </div>
-                    <div class="p-3 sm:p-4 flex flex-col flex-1">
-                        <img src="remera-white.jpeg" class="featured-product-image opacity-100" alt="">
-                        <span class="text-xs font-semibold text-brand-300 uppercase tracking-[0.15em]">Indumentaria</span>
-                        <p class="font-medium text-slate-100 mt-1">Remera color bitage</p>
-                        <p class="text-black mt-1">$25,600 <span class="text-xs text-slate-500">ARS</span></p>
-                        <button type="button" class="cart-button flex justify-center items-center gap-2 mt-auto pt-2 w-full border border-brand-400/70 text-slate-800 py-2 text-sm font-semibold  hover:bg-black hover:text-white transition-colors">
+                    <div class="featured-card-actions">
+                        <button type="button" class="cart-button flex justify-center items-center gap-2 mt-auto pt-2 w-full border border-brand-400/70 text-slate-800 py-2 text-sm font-semibold hover:bg-black hover:text-white transition-colors">
                             <img src="icon-carrito.png" class="w-5 h-5" alt="">
                             Agregar carrito
                         </button>
@@ -1751,91 +2367,13 @@
                 </article>
             </div>
 
-            <div class="mt-10 flex justify-center">
-                <button id="reviews-toggle" type="button" aria-expanded="false" aria-controls="resenas-panel" class="inline-flex w-full max-w-[220px] items-center justify-center gap-2 rounded-full border border-[#8a6f3e] bg-black px-6 py-3 text-center font-semibold text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a6f3e]">
-                    <span class="reviews-toggle-label">Ver comentarios</span>
-                    <span aria-hidden="true">&rarr;</span>
+            <div class="featured-actions mt-10 flex justify-center">
+                <button id="featured-toggle" type="button" aria-expanded="false" aria-controls="featured-extra-perfume featured-extra-fashion" class="featured-view-all">
+                    <span class="featured-toggle-label">Ver todos los favoritos</span>
+                    <span class="featured-toggle-icon" aria-hidden="true">↓</span>
                 </button>
             </div>
 
-            <section id="resenas-panel" hidden aria-labelledby="reviews-title" class="mt-8 border border-[#8a6f3e]/30 p-5 sm:p-8">
-                <div class="mb-6">
-                    <p class="mb-2 text-xs font-bold uppercase tracking-[.2em] text-[#8a6f3e]">Muestra visual</p>
-                    <h3 id="reviews-title" class="text-2xl font-bold text-[#29261f] sm:text-3xl">Reseñas y comentarios</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-slate-700">Prepará tu reseña y conocé cómo se mostrarán las opiniones cuando estén disponibles.</p>
-                </div>
-
-                <div class="grid gap-8 lg:grid-cols-2">
-                    <form id="reviews-form" class="space-y-4" aria-label="Formulario de reseña">
-                        <div>
-                            <label for="review-name" class="mb-1 block text-sm font-semibold text-[#29261f]">Tu nombre</label>
-                            <input id="review-name" required name="name" type="text" autocomplete="name" placeholder="Ingresá tu nombre" class="w-full border border-[#d6cbb9] bg-white px-3 py-2.5 text-sm text-[#29261f] focus:border-[#8a6f3e] focus:outline-none focus:ring-1 focus:ring-[#8a6f3e]">
-                        </div>
-                        <div>
-                            <label for="review-rating" class="mb-1 block text-sm font-semibold text-[#29261f]">Calificación</label>
-                            <select id="review-rating" name="rating" required class="w-full border border-[#d6cbb9] bg-white px-3 py-2.5 text-sm text-[#29261f] focus:border-[#8a6f3e] focus:outline-none focus:ring-1 focus:ring-[#8a6f3e]">
-                                <option value="">Seleccioná una calificación</option>
-                                <option value="5">5 estrellas</option>
-                                <option value="4">4 estrellas</option>
-                                <option value="3">3 estrellas</option>
-                                <option value="2">2 estrellas</option>
-                                <option value="1">1 estrella</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label for="review-comment" class="mb-1 block text-sm font-semibold text-[#29261f]">Tu comentario</label>
-                            <textarea id="review-comment" required name="comment" rows="4" placeholder="Contanos cómo fue tu experiencia" class="w-full resize-y border border-[#d6cbb9] bg-white px-3 py-2.5 text-sm text-[#29261f] focus:border-[#8a6f3e] focus:outline-none focus:ring-1 focus:ring-[#8a6f3e]"></textarea>
-                        </div>
-                        <button id="enviarResenas" type="submit" class="w-full bg-black rounded-xl px-5 py-3 text-sm font-semibold text-white sm:w-auto hover:bg-black/80">Enviar reseña</button>
-                    </form>
-
-                    <div aria-live="polite" class="">
-                        <h4 class="mb-3 text-lg font-semibold text-[#29261f]">Vistas previas de reseñas</h4>
-                        <p class="mb-4 border-l-4 border-[#8a6f3e] bg-[#f4f0e8] px-4 py-3 text-xs font-medium leading-relaxed text-slate-700">
-                            Nos encanta imaginar momentos felices con nuestros productos. Estas opiniones son ejemplos ilustrativos.
-                        </p>
-                        <div id="reviews-list" class="scroll space-y-3 max-h-[28rem] overflow-y-auto px-1 py-2">
-                            <div class="border border-[#d6cbb9] bg-white p-4">
-                                <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-                                    <h5 class="text-sm font-semibold text-[#29261f]">Experiencia Auren</h5>
-                                    <span class="text-lg font-semibold text-[#725a32]" aria-label="Calificación ilustrativa: 5 de 5 estrellas">★★★★★ <span aria-hidden="true">· 5/5</span></span>
-                                </div>
-                                <p class="text-sm leading-relaxed text-slate-700">Hermoso producto, superó mis expectativas. Lo recomiendo!.</p>
-                                <span class="mt-3 inline-block text-[.65rem] font-bold uppercase tracking-wider text-[#8a6f3e]">Camila Rojas</span>
-                            </div>
-
-                            <div class="border border-[#d6cbb9] bg-white p-4">
-                                <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-                                    <h5 class="text-sm font-semibold text-[#29261f]">Experiencia Auren</h5>
-                                    <span class="text-lg font-semibold text-[#725a32]" aria-label="Calificación ilustrativa: 4 de 5 estrellas">★★★★☆ <span aria-hidden="true">· 4/5</span></span>
-                                </div>
-                                <p class="text-sm leading-relaxed text-slate-700">Me encantó, llegó todo perfecto y a mi hija le fascinó.</p>
-                                <span class="mt-3 inline-block text-[.65rem] font-bold uppercase tracking-wider text-[#8a6f3e]">Emilia Suárez</span>
-                            </div>
-
-                            <div class="border border-[#d6cbb9] bg-white p-4">
-                                <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-                                    <h5 class="text-sm font-semibold text-[#29261f]">Experiencia Auren</h5>
-                                    <span class="text-lg font-semibold text-[#725a32]" aria-label="Calificación ilustrativa: 5 de 5 estrellas">★★★★★ <span aria-hidden="true">· 5/5</span></span>
-                                </div>
-                                <p class="text-sm leading-relaxed text-slate-700">Tienen cosas hermosas y súper variadas. Fui buscando un regalo y me terminé llevando ropa y bijouterie para mí..</p>
-                                <span class="mt-3 inline-block text-[.65rem] font-bold uppercase tracking-wider text-[#8a6f3e]">Martina López</span>
-                            
-
-                        </div>
-                        <template id="review-template">
-                            <article class="border border-[#d6cbb9] bg-white p-4">
-                                <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-                                    <h5 class="text-sm font-semibold text-[#29261f]">Experiencia Auren</h5>
-                                    <span data-rating class="text-lg font-semibold text-[#725a32]"></span>
-                                </div>
-                                <p data-comment class="text-sm leading-relaxed text-slate-700"></p>
-                                <span data-name class="mt-3 inline-block text-[.65rem] font-bold uppercase tracking-wider text-[#8a6f3e]"></span>
-                            </article>
-                        </template>
-                    </div>
-                </div>
-            </section>
         </section>
     </main>
     
@@ -2219,13 +2757,13 @@
 
         const productFromCard = (card) => {
             const image = card.querySelector('.featured-product-image');
-            const price = card.querySelector('p.text-black');
+            const price = card.querySelector('.sr-only');
 
             return {
                 id: card.dataset.id,
                 image: image?.getAttribute('src') || '',
-                category: card.querySelector('span')?.textContent.trim() || 'Accesorios',
-                title: card.querySelector('p.font-medium')?.textContent.trim() || 'Producto',
+                category: card.querySelector('.featured-card-category')?.textContent.trim() || 'Accesorios',
+                title: card.querySelector('.featured-card-title')?.textContent.trim() || 'Producto',
                 price: price?.textContent.replace(/\s+/g, ' ').trim() || '$0 ARS'
             };
         };
@@ -2414,14 +2952,12 @@
             const product = productFromCard(card);
             const favoriteButton = card.querySelector('.favorite-button');
             const cartButton = card.querySelector('.cart-button');
+            const cartButtonContent = cartButton.innerHTML;
 
             favoriteButton.addEventListener('click', () => {
                 addProduct(STORAGE_KEYS.favorites, product);
                 favoriteButton.setAttribute('aria-label', 'Guardado en favoritos');
-                favoriteButton.textContent = 'AGREGADO ✓';
-                window.setTimeout(() => {
-                    favoriteButton.textContent = 'GUARDADO';
-                }, 1400);
+                favoriteButton.classList.add('is-favorite');
                 updateCounters();
             });
 
@@ -2429,7 +2965,7 @@
                 addProduct(STORAGE_KEYS.cart, product);
                 cartButton.textContent = 'AGREGADO ✓';
                 window.setTimeout(() => {
-                    cartButton.textContent = 'GUARDADO';
+                    cartButton.innerHTML = cartButtonContent;
                 }, 1400);
                 updateCounters();
             });
@@ -2575,55 +3111,18 @@
         renderCatalogCarouselDots();
         updateCatalogCarouselControls();
 
-        const reviewsToggle = document.getElementById('reviews-toggle');
-        const reviewsPanel = document.getElementById('resenas-panel');
-        const reviewsToggleLabel = reviewsToggle.querySelector('.reviews-toggle-label');
-        reviewsToggle.addEventListener('click', () => {
-            const isExpanded = reviewsToggle.getAttribute('aria-expanded') === 'true';
-            reviewsToggle.setAttribute('aria-expanded', String(!isExpanded));
-            reviewsToggleLabel.textContent = isExpanded ? 'Ver comentarios' : 'Ocultar';
-            reviewsPanel.hidden = isExpanded;
-
-            if (!isExpanded) {
-                reviewsPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        });
-
-        const reviewsForm = document.getElementById('reviews-form');
-        const reviewsList = document.getElementById('reviews-list');
-        const reviewTemplate = document.getElementById('review-template');
-        const reviewStorageKey = 'tienda-demo-reviews';
-
-        const addReviewCard = (review) => {
-            const card = reviewTemplate.content.cloneNode(true);
-            const rating = Number(review.rating);
-            const stars = card.querySelector('[data-rating]');
-
-            card.querySelector('[data-name]').textContent = review.name;
-            stars.setAttribute('aria-label', `Calificación: ${rating} de 5 estrellas`);
-            stars.textContent = `${'★'.repeat(rating)}${'☆'.repeat(5 - rating)} · ${rating}/5`;
-            card.querySelector('[data-comment]').textContent = review.comment;
-            reviewsList.append(card);
-        };
-
-        const savedReviews = JSON.parse(localStorage.getItem(reviewStorageKey) || '[]');
-        savedReviews.forEach(addReviewCard);
-
-        reviewsForm.addEventListener('submit', (event) => {
-            event.preventDefault();
-
-            const fields = new FormData(reviewsForm);
-            const review = {
-                name: fields.get('name').trim(),
-                rating: fields.get('rating'),
-                comment: fields.get('comment').trim()
-            };
-            const reviews = JSON.parse(localStorage.getItem(reviewStorageKey) || '[]');
-
-            reviews.push(review);
-            localStorage.setItem(reviewStorageKey, JSON.stringify(reviews));
-            addReviewCard(review);
-            reviewsForm.reset();
+        const featuredToggle = document.getElementById('featured-toggle');
+        const featuredToggleLabel = featuredToggle.querySelector('.featured-toggle-label');
+        const featuredToggleIcon = featuredToggle.querySelector('.featured-toggle-icon');
+        const extraFeaturedCards = document.querySelectorAll('.featured-extra-card');
+        featuredToggle.addEventListener('click', () => {
+            const isExpanded = featuredToggle.getAttribute('aria-expanded') === 'true';
+            featuredToggle.setAttribute('aria-expanded', String(!isExpanded));
+            featuredToggleLabel.textContent = isExpanded ? 'Ver todos los favoritos' : 'Ver menos favoritos';
+            featuredToggleIcon.textContent = isExpanded ? '↓' : '↑';
+            extraFeaturedCards.forEach((card) => {
+                card.hidden = isExpanded;
+            });
         });
 
         updateCounters();
