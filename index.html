@@ -196,7 +196,7 @@
             margin-top: .2rem;
             padding: .72rem 1.2rem;
             border: 1px solid rgba(244,239,229,.28);
-            border-radius: 0;
+            border-radius: .9rem;
             color: #fffaf1;
             background: transparent;
             font-size: .7rem;
@@ -545,7 +545,6 @@
             min-height: 35rem;
             overflow: hidden;
             border: 1px solid rgba(244,239,229,.09) !important;
-            border-radius: 0 !important;
             background: #111722 !important;
             box-shadow: none !important;
             transition: border-color .35s ease, transform .35s ease;
@@ -1322,7 +1321,6 @@
                 align-items: center;
                 justify-content: center;
                 border: 0;
-                background: transparent;
                 cursor: pointer;
             }
             .mobile-search-toggle img {
@@ -1653,10 +1651,10 @@
             .site-header,
             .site-header.is-scrolled {
                 border: 0 !important;
-                background: rgba(6,6,6,.9) !important;
+                background: rgba(24,24,24,.94) !important;
                 box-shadow: none !important;
-                backdrop-filter: blur(18px);
-                -webkit-backdrop-filter: blur(18px);
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
             }
             .site-header .header-top {
                 display: grid;
@@ -1665,18 +1663,17 @@
                 gap: 1rem;
                 margin: .25rem auto 0;
                 padding: .6rem 1.25rem;
-                border: 1px solid rgba(244,239,229,.18);
-                border-radius: 16px;
-                background: rgba(13,13,13,.5);
-                box-shadow: 0 12px 36px rgba(0,0,0,.24);
-                backdrop-filter: blur(22px);
-                -webkit-backdrop-filter: blur(22px);
+                border: 0;
+                border-radius: 0;
+                background: transparent;
+                box-shadow: none;
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
             }
             .site-header .header-nav-row {
                 display: block;
                 min-width: 0;
                 border: 0;
-                background: transparent;
             }
             .desktop-main-nav {
                 display: flex !important;
@@ -1736,7 +1733,10 @@
             .site-header.is-scrolled .header-top {
                 padding-top: .45rem;
                 padding-bottom: .45rem;
-                background: rgba(13,13,13,.62);
+                background: transparent;
+                box-shadow: none;
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
             }
             .site-header.is-scrolled .site-brand img {
                 filter: none;
@@ -1810,6 +1810,128 @@
             }
             #desktop-catalog-menu .catalog-mega-menu-link::after {
                 color: #c7ad73;
+            }
+            #desktop-catalog-menu {
+                left: 0;
+                width: 100%;
+                padding: 1.1rem clamp(1.5rem, 3.2vw, 3rem);
+                transform: none;
+                border: 0;
+                border-top: 1px solid rgba(244,239,229,.12);
+                border-radius: 0 0 1rem 1rem;
+                background: rgba(10,10,10,.94) !important;
+                box-shadow: 0 24px 60px rgba(0,0,0,.42);
+            }
+            #desktop-catalog-menu .catalog-mega-menu-inner {
+                grid-template-columns: minmax(12rem, .72fr) minmax(0, 4fr);
+                gap: 1.25rem;
+            }
+            #desktop-catalog-menu .catalog-mega-menu-intro {
+                justify-content: center;
+                padding: .5rem 1rem .5rem 0;
+                border: 0;
+                background: transparent;
+            }
+            #desktop-catalog-menu .catalog-mega-menu-kicker,
+            #desktop-catalog-menu .catalog-mega-menu-description {
+                display: none;
+            }
+            #desktop-catalog-menu .catalog-mega-menu-title {
+                max-width: 13rem;
+                color: #f4efe5;
+                font: 400 clamp(1.55rem, 2.2vw, 2rem)/1.12 Georgia, 'Times New Roman', serif;
+                letter-spacing: -.035em;
+            }
+            #desktop-catalog-menu .catalog-mega-menu-title em {
+                color: #c7ad73;
+                font-weight: 400;
+            }
+            #desktop-catalog-menu .catalog-mega-menu-all {
+                display: inline-flex;
+                width: fit-content;
+                align-items: center;
+                gap: .55rem;
+                margin-top: 1.1rem;
+                padding: .55rem 1rem;
+                border: 1px solid rgba(199,173,115,.8);
+                border-radius: 9999px;
+                color: #ead9aa;
+                font-size: .82rem;
+                text-decoration: none;
+                transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+            }
+            #desktop-catalog-menu .catalog-mega-menu-all:hover,
+            #desktop-catalog-menu .catalog-mega-menu-all:focus-visible {
+                border-color: #d7bc7a;
+                color: #111;
+                background: #d7bc7a;
+            }
+            #desktop-catalog-menu .catalog-mega-menu-all:focus-visible {
+                outline: 2px solid #f4efe5;
+                outline-offset: 3px;
+            }
+            #desktop-catalog-menu .catalog-mega-menu-grid {
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+                gap: .75rem;
+                align-content: stretch;
+                padding: 0;
+            }
+            #desktop-catalog-menu .catalog-mega-menu-link {
+                min-height: 13.25rem;
+                justify-content: flex-end;
+                gap: 0;
+                overflow: hidden;
+                padding: 0 0 .85rem;
+                border: 1px solid rgba(244,239,229,.16);
+                border-radius: 1rem;
+                background: #171615;
+                box-shadow: none;
+                transition: border-color .2s ease, transform .2s ease;
+            }
+            #desktop-catalog-menu .catalog-mega-menu-link::before {
+                position: absolute;
+                inset: 30% 0 0;
+                z-index: 1;
+                background: linear-gradient(transparent, rgba(0,0,0,.82));
+                content: "";
+                pointer-events: none;
+            }
+            #desktop-catalog-menu .catalog-mega-menu-link::after {
+                content: none;
+            }
+            #desktop-catalog-menu .catalog-mega-menu-link:hover,
+            #desktop-catalog-menu .catalog-mega-menu-link:focus-visible {
+                transform: translateY(-2px);
+                border-color: rgba(199,173,115,.75);
+                background: #171615;
+                box-shadow: 0 10px 24px rgba(0,0,0,.3);
+                color: #fff;
+            }
+            #desktop-catalog-menu .catalog-mega-menu-link:focus-visible {
+                outline-color: #d7bc7a;
+            }
+            #desktop-catalog-menu .catalog-mega-menu-image {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform .35s ease;
+            }
+            #desktop-catalog-menu .catalog-mega-menu-link:hover .catalog-mega-menu-image,
+            #desktop-catalog-menu .catalog-mega-menu-link:focus-visible .catalog-mega-menu-image {
+                transform: scale(1.05);
+            }
+            #desktop-catalog-menu .catalog-mega-menu-link span {
+                position: relative;
+                z-index: 2;
+                padding: 0 .35rem;
+                color: #f4efe5;
+                font-size: .86rem;
+                font-weight: 600;
+                line-height: 1.2;
+                text-align: center;
+                text-shadow: 0 1px 5px rgba(0,0,0,.8);
             }
             #desktop-favorites-menu .favorites-mega-menu-item {
                 background: rgba(255,255,255,.08);
@@ -2052,7 +2174,7 @@
                         <img src="menu.png" alt="Menú">
                     </span>
                 </button>
-                <a href="#" class="site-brand flex text-xl tracking-tight text-brand-300">
+                <a href="#" class="site-brand flex text-xl tracking-tight text-brand-300 border-r border-slate-700 pr-4">
                     <img src="auren-navideño.png" class="h-10 w-[92px] object-contain sm:h-16 sm:w-[165px]" alt="Marca Auren">
                 </a>
             </div>
@@ -2099,34 +2221,32 @@
         <nav id="desktop-catalog-menu" class="catalog-mega-menu" aria-label="Catálogos" hidden>
             <div class="catalog-mega-menu-inner">
                 <div class="catalog-mega-menu-intro">
-                    <p class="catalog-mega-menu-kicker">Colecciones Auren</p>
-                    <h2 class="catalog-mega-menu-title">Todas las categorías</h2>
-                    <p class="catalog-mega-menu-description">Explorá nuestras colecciones y encontrá ese detalle que va con vos.</p>
+                    <h2 class="catalog-mega-menu-title">Explorá nuestras <em>colecciones</em></h2>
+                    <a href="#catalogos" class="catalog-mega-menu-all">Ver todas <span aria-hidden="true">→</span></a>
                 </div>
                 <div class="catalog-mega-menu-grid">
-                    <a href="accesorios.html" class="catalog-mega-menu-link">
-                        <img src="collares-convinados.jpeg" class="catalog-mega-menu-icon" alt="joyas">
-                        <span>Bijout & ACC</span>
-                    </a>
                     <a href="compras.html" class="catalog-mega-menu-link">
-                        <img src="reloj-dorado.png" class="catalog-mega-menu-icon" alt="relojes">
+                        <img src="reloj-dorado.png" class="catalog-mega-menu-image" alt="">
                         <span>Relojes</span>
                     </a>
+                    <a href="accesorios.html" class="catalog-mega-menu-link">
+                        <img src="collares-convinados.jpeg" class="catalog-mega-menu-image" alt="">
+                        <span>Bijouterie</span>
+                    </a>
                     <a href="indumentaria.html" class="catalog-mega-menu-link">
-                        <img src="remera-casual.jpeg" class="catalog-mega-menu-icon" alt="Indumentaria">
-                        <span>Ropa</span>
+                        <img src="ropa.jpeg" class="catalog-mega-menu-image" alt="">
+                        <span>Indumentaria</span>
                     </a>
                     <a href="perfumes.html" class="catalog-mega-menu-link">
-                        <img src="perfume.jpeg" class="catalog-mega-menu-icon" alt="Perfumes">
+                        <img src="perfume.jpeg" class="catalog-mega-menu-image" alt="">
                         <span>Perfumes</span>
                     </a>
-                    <a href="infantil.html" class="catalog-mega-menu-link">
-                        <img src="infantiles.png" class="catalog-mega-menu-icon" alt="Infantil">
-                        <span>Infantil</span>
+                    <a href="accesorios-generales.html" class="catalog-mega-menu-link">
+                        <img src="otro.jpeg" class="catalog-mega-menu-image" alt="">
+                        <span>Accesorios</span>
                     </a>
-                   
-                    <a href="#" class="catalog-mega-menu-link">
-                        <img src="otro.jpeg" class="catalog-mega-menu-icon" alt="Infantil">
+                    <a href="otros.html" class="catalog-mega-menu-link">
+                        <img src="botella.jpeg" class="catalog-mega-menu-image" alt="">
                         <span>Otros</span>
                     </a>
                 </div>
