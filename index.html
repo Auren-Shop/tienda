@@ -1650,14 +1650,15 @@
             }
             .site-header .header-top {
                 display: grid;
-                width: min(calc(100% - 3rem), 85rem);
+                width: 100%;
+                max-width: none;
                 grid-template-columns: minmax(8rem, auto) minmax(0, 1fr) minmax(11rem, 17rem) auto;
                 gap: 1rem;
-                margin: .25rem auto 0;
+                margin: 0;
                 padding: .6rem 1.25rem;
                 border: 0;
                 border-radius: 0;
-                background: transparent;
+                background: black;
                 box-shadow: none;
                 backdrop-filter: none;
                 -webkit-backdrop-filter: none;
@@ -1677,7 +1678,7 @@
             .desktop-main-nav a,
             .desktop-main-nav .desktop-categories-trigger {
                 color: #f4efe5 !important;
-                font-size: .78rem;
+                font-size: 14px;
                 font-weight: 500;
                 letter-spacing: .02em;
             }
@@ -2171,7 +2172,7 @@
             </div>
 
             <div class="header-nav-row">
-                <nav aria-label="Navegación principal" class="desktop-main-nav hidden items-center justify-center gap-14 px-4 py-2 text-sm font-normal xl:flex 2xl:gap-5 2xl:text-sm">
+                <nav aria-label="Navegación principal" class="desktop-main-nav hidden items-center justify-center gap-14 px-4 py-2 font-normal xl:flex 2xl:gap-5 2xl:text-sm">
                     <a href="#" aria-current="page" class="nav-hover-line py-[.65rem] text-black">Inicio</a>
                     <button id="desktop-categories-trigger" type="button" class="desktop-categories-trigger nav-hover-line inline-flex items-center gap-1.5 py-[.65rem] text-black" aria-expanded="false" aria-controls="desktop-catalog-menu">
                         Categorías
@@ -2366,23 +2367,6 @@
                         <span class="category-card-cta">Ver perfumes</span>
                     </span>
                 </button>
-
-                <button id="btn-accesorios" class="category-card">
-                    <span class="category-card-content">
-                        <span class="category-card-title">Accesorios</span>
-                        <span class="category-card-description">Ese toque final que hace único cada look.</span>
-                        <span class="category-card-cta">Ver accesorios</span>
-                    </span>
-                </button>
-
-                <button id="btn-otros" class="category-card">
-                    <span class="category-card-content">
-                        <span class="category-card-title">Otros</span>
-                        <span class="category-card-description">Descubrí más productos para tu día a día.</span>
-                        <span class="category-card-cta">Ver más</span>
-                    </span>
-                </button>
-                </div>
 
                 <button type="button" id="catalog-next" aria-label="Ver categorías siguientes" class="catalog-carousel-button" disabled>
                     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
