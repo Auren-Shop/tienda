@@ -878,8 +878,8 @@
             transition: filter .25s ease;
         }
         #menu-btn {
-            --menu-icon-width: 30px;
-            --menu-icon-height: 25px;
+            --menu-icon-width: 25px;
+            --menu-icon-height: 20px;
             --menu-icon-fit: fill;
             position: relative;
             display: inline-flex;
@@ -1946,9 +1946,9 @@
             .site-header .header-top {
                 box-sizing: border-box;
                 width: 100%;
-                margin: .2rem auto 0;
+                margin: auto 0;
                 padding: .45rem .75rem;
-                background: rgba(13,13,13,.82);
+                background: black;
                 box-shadow: 0 10px 28px rgba(0,0,0,.2);
                 backdrop-filter: blur(20px);
                 -webkit-backdrop-filter: blur(20px);
@@ -2160,8 +2160,9 @@
         <div class="header-top mx-auto grid max-w-[85rem] grid-cols-[minmax(5.75rem,1fr)_minmax(0,24rem)_minmax(5.75rem,1fr)] items-center gap-x-2 px-3 py-2 sm:gap-x-6 sm:px-6 sm:py-3 lg:px-4 lg:py-4">
             <div class="header-brand-controls">
                 <button id="menu-btn" aria-label="Abrir menú" aria-controls="mobile-menu" aria-expanded="false">
-                    <span class="menu-lines" aria-hidden="true">
-                        <img src="menu.png" alt="Menú">
+                    <span class="menu-lines scale-x-[-1]" aria-hidden="true">
+                        <div class="border-2 border-whte w-9"></div>
+                        <div class="border-2 border-white w-6 mt-2 ml-auto"></div>
                     </span>
                 </button>
                 <a href="#" class="site-brand flex text-xl tracking-tight text-brand-300 border-r border-slate-700 pr-4">
