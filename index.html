@@ -1250,7 +1250,6 @@
             transition: filter .25s ease;
         }
         .mobile-search-toggle { display: none; }
-        .mobile-delivery-cart { display: none; }
         .delivery-band {
             width: 100%;
             background: #000;
@@ -1296,23 +1295,23 @@
         @media (max-width: 1279px) {
             .site-header .header-top {
                 position: relative;
-                grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+                grid-template-columns: minmax(0, 1fr) auto auto;
             }
             .header-brand-controls {
-                grid-column: 1;
-                display: flex;
-                align-items: center;
+                display: contents;
             }
             .header-brand-controls .site-brand {
-                position: absolute;
-                top: 50%;
-                left: 50%;
-                display: flex;
-                transform: translate(-50%, -50%);
+                grid-column: 1;
+                grid-row: 1;
+                justify-self: start;
+            }
+            .site-header .header-brand-controls #menu-btn {
+                grid-column: 3;
+                grid-row: 1;
+                justify-self: end;
             }
             .site-header .header-top > .header-search { display: none; }
-            .site-header .header-top > div:last-child { grid-column: 3; }
-            .site-header .header-top > div:last-child > a[aria-label="Carrito de compras"] { display: none; }
+            .site-header .header-top > div:last-child { grid-column: 2; }
             .site-header .header-nav-row { display: none; }
             .mobile-search-toggle {
                 display: inline-flex;
@@ -1351,15 +1350,6 @@
             .site-header.mobile-search-open .header-search > img {
                 filter: none;
                 opacity: .65;
-            }
-            .mobile-delivery-cart {
-                position: absolute;
-                top: 50%;
-                right: .75rem;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                transform: translateY(-50%);
             }
         }
         .site-header.is-scrolled {
@@ -1412,10 +1402,6 @@
             background: transparent;
             box-shadow: none;
         }
-        .site-header.is-scrolled > div > div > a[aria-label="Favoritos"],
-        .site-header.is-scrolled > div > div > a[aria-label="Carrito de compras"] {
-            background-color: #f3eee4;
-        }
         .site-header.is-scrolled a[aria-label="Favoritos"] img,
         .site-header.is-scrolled a[aria-label="Carrito de compras"] img {
             filter: none;
@@ -1449,10 +1435,6 @@
             .site-header .header-top a[aria-label="Carrito de compras"] span {
                 border-color: rgba(91,76,51,.25);
                 color: #8a6f3e;
-            }
-            .site-header.is-scrolled .mobile-delivery-cart img {
-                filter: invert(1) !important;
-                opacity: 1;
             }
         }
         .mobile-menu-link {
@@ -1524,7 +1506,7 @@
         }
         #mobile-menu {
             position: fixed;
-            left: 0;
+            right: 0;
             top: 0;
             width: 100vw;
             width: 100dvw;
@@ -1538,13 +1520,23 @@
             box-shadow: none;
             overflow-y: auto;
             opacity: 1;
-            transform: translateX(0);
-            transition: transform .28s ease, box-shadow .28s ease;
+            transform: translateX(110%);
+            visibility: hidden;
+            pointer-events: none;
+            transition: transform .28s ease, box-shadow .28s ease, visibility 0s linear .28s;
         }
         #mobile-menu.hidden {
-            display: none !important;
-            transform: translateX(-100%);
+            display: flex !important;
+            transform: translateX(110%);
+            visibility: hidden;
+            pointer-events: none;
             box-shadow: none;
+        }
+        #mobile-menu:not(.hidden) {
+            transform: translateX(0);
+            visibility: visible;
+            pointer-events: auto;
+            transition-delay: 0s;
         }
         .mobile-menu-header {
             display: flex;
@@ -1953,11 +1945,9 @@
             }
             .site-header .header-top {
                 box-sizing: border-box;
-                width: calc(100% - 1rem);
+                width: 100%;
                 margin: .2rem auto 0;
                 padding: .45rem .75rem;
-                border: 1px solid rgba(244,239,229,.18);
-                border-radius: 1rem;
                 background: rgba(13,13,13,.82);
                 box-shadow: 0 10px 28px rgba(0,0,0,.2);
                 backdrop-filter: blur(20px);
@@ -1969,6 +1959,7 @@
             }
             .site-header .header-brand-controls #menu-btn img,
             .site-header .header-top a[aria-label="Favoritos"] img,
+            .site-header .header-top a[aria-label="Carrito de compras"] img,
             .site-header .header-top .mobile-search-toggle img {
                 filter: brightness(0) invert(1) !important;
             }
@@ -2010,6 +2001,7 @@
             }
             .site-header.mobile-search-open .header-search input {
                 border-color: rgba(244,239,229,.22);
+                background: rgba(255,255,255,.07) !important;
                 color: #f4efe5 !important;
             }
             .site-header.mobile-search-open .header-search input::placeholder {
@@ -2022,7 +2014,8 @@
             #mobile-menu {
                 box-sizing: border-box;
                 top: 1rem;
-                left: 1rem;
+                right: 1rem;
+                left: auto;
                 width: min(88vw, 23rem);
                 height: calc(100dvh - 2rem);
                 max-height: calc(100dvh - 2rem);
@@ -2036,8 +2029,8 @@
                 -webkit-backdrop-filter: blur(28px);
             }
             #mobile-menu.hidden {
-                display: none !important;
-                transform: translateX(-110%);
+                display: flex !important;
+                transform: translateX(110%);
             }
             #mobile-menu.mobile-menu-open {
                 display: flex !important;
@@ -2151,7 +2144,7 @@
     <header class="site-header sticky top-0 z-50 border-b border-[rgba(243,238,228,0.14)] bg-[#02090a] shadow-[0_4px_24px_rgba(33,31,27,0.16)] backdrop-blur-xl">
         
         <div class="delivery-band">
-            <div class="delivery-strip relative flex items-center py-2 text-center text-[10px] text-white">
+            <div class="delivery-strip flex items-center py-2 text-center text-[10px] text-white">
                 <div class="delivery-track">
                     <span class="delivery-item">
                         <img src="entrega.png" class="h-5 w-5 invert" alt="">
@@ -2162,9 +2155,6 @@
                         Envios sin costos - 🎄¡La magia de la Navidad llegó! ✨ Celebrá las fiestas con nosotros 🎁 Encontrá el regalo perfecto.
                     </span>
                 </div>
-                <a href="carrito.html" aria-label="Carrito de compras" class="mobile-delivery-cart">
-                    <img src="carrito-de-compras.png" class="h-5 w-5 invert" alt="">
-                </a>
             </div>
         </div>
         <div class="header-top mx-auto grid max-w-[85rem] grid-cols-[minmax(5.75rem,1fr)_minmax(0,24rem)_minmax(5.75rem,1fr)] items-center gap-x-2 px-3 py-2 sm:gap-x-6 sm:px-6 sm:py-3 lg:px-4 lg:py-4">
@@ -2195,7 +2185,7 @@
                 </nav>
             </div>
 
-            <div id="header-search-dropdown" class="header-search relative mx-auto w-full max-w-[24rem]" role="search">
+            <div id="header-search-dropdown" class="header-search relative mx-auto w-full max-w-[24rem] text-black" role="search">
                 <label class="sr-only" for="product-search">Buscar productos</label>
                 <input id="product-search" type="search" aria-controls="resultados-busqueda" aria-expanded="false" autocomplete="off" placeholder="Buscar productos..." class="w-full rounded-full border border-white py-2 pl-4 pr-11 text-sm text-white placeholder:text-slate-500">
                 <img src="lupa.png" alt="" class="pointer-events-none absolute right-3 top-1/2 h-7 w-7 -translate-y-1/2 object-contain opacity-60">
@@ -2207,14 +2197,13 @@
                     <img src="me-gusta.png" class="h-5 w-5 invert" alt="Favoritos">
                     <span id="cantidad-favoritos" class="hidden min-w-3 border-l border-white pl-2 text-[13px] font-bold tabular-nums text-[#d5c5a8] sm:inline">0</span>
                 </a>
-                <button id="mobile-search-toggle" type="button" class="mobile-search-toggle" aria-label="Abrir búsqueda" aria-controls="header-search-dropdown" aria-expanded="false">
-                    <img src="lupa.png" alt="">
-                </button>
-
                 <a href="carrito.html" aria-label="Carrito de compras" class="flex items-center gap-2 rounded-full p-2 transition-colors hover:border-white hover:bg-brand-500/10 sm:p-2.5">
-                    <img src="carrito-de-compras.png" class="h-6 w-6 invert opacity-80" alt="Carrito">
+                    <img src="carrito-de-compras.png" class="h-5 w-5 invert opacity-80" alt="Carrito">
                     <span id="agregar-carrito" class="hidden min-w-3 border-l border-white pl-2 text-[13px] font-bold tabular-nums text-[#d5c5a8] sm:inline">0</span>
                 </a>
+                <button id="mobile-search-toggle" type="button" class="mobile-search-toggle" aria-label="Abrir búsqueda" aria-controls="header-search-dropdown" aria-expanded="false">
+                    <img class="invert" src="lupa.png" alt="">
+                </button>
             </div>
         </div>
 
@@ -2957,7 +2946,8 @@
                 mobileCategorySubmenu.classList.add('hidden');
                 mobileCategorySubmenu.classList.remove('flex');
             }
-            if (isOpen) mobileMenuClose.focus();
+            if (isOpen) mobileMenuClose.focus({ preventScroll: true });
+            else menuBtn.focus({ preventScroll: true });
         };
 
         menuBtn.addEventListener('click', () => {
