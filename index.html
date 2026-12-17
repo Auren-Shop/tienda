@@ -220,89 +220,26 @@
             outline: 3px solid #8a6f3e;
             outline-offset: 4px;
         }
-        .catalog-carousel-track {
-            display: flex;
-            gap: 0;
-            overflow-x: auto;
-            overscroll-behavior-x: contain;
-            scroll-snap-type: x mandatory;
-            scrollbar-width: none;
-            scroll-behavior: smooth;
-        }
-        .catalog-carousel-track::-webkit-scrollbar { display: none; }
-        .catalog-carousel-shell {
-            display: flex;
-            align-items: center;
-            gap: .75rem;
-            width: 100%;
-        }
-        .catalog-carousel-shell > .catalog-carousel-track {
-            flex: 1;
-            min-width: 0;
-        }
-        @media (min-width: 1400px) {
-            .catalog-carousel-shell { position: relative; }
-            .catalog-carousel-button {
-                position: absolute;
-                top: 50%;
-                z-index: 1;
-                transform: translateY(-50%);
-                background: rgba(255,250,241,.92);
-            }
-            #catalog-prev { left: -3.75rem; }
-            #catalog-next { right: -3.75rem; }
-        }
-        .catalog-carousel-button {
+        .catalog-grid {
             display: grid;
-            flex: 0 0 auto;
-            width: 3rem;
-            height: 3rem;
-            place-items: center;
-            border: 1px solid rgba(244,239,229,.16);
-            border-radius: 0;
-            color: #f4efe5;
-            background: rgba(244,239,229,.04);
-            transition: none;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
         }
-        .catalog-carousel-button:disabled { cursor: not-allowed; opacity: .75; }
-        .catalog-carousel-button svg { width: 2rem; height: 2rem; }
-        .catalog-carousel-button[hidden] { display: none; }
-        .catalog-carousel-button:focus-visible {
-            outline: 2px solid #8a6f3e;
-            outline-offset: 3px;
+        .catalog-grid .category-card {
+            width: 100%;
+            height: auto;
+            min-height: 0;
+            aspect-ratio: 1.1;
+            flex: initial;
+            padding: clamp(1.25rem, 2.2vw, 2rem);
         }
-        .catalog-carousel-dots {
-            display: flex;
-            justify-content: center;
-            gap: .6rem;
-            margin-top: 1.25rem;
-        }
-        .catalog-carousel-dot {
-            display: block;
-            width: .55rem;
-            height: .55rem;
-            padding: 0;
-            border: 0;
-            border-radius: 9999px;
-            background: rgba(244,239,229,.22);
-            cursor: pointer;
-            transition: width .2s ease, background-color .2s ease;
-        }
-        .catalog-carousel-dot.is-active {
-            width: 1.5rem;
-            background: #c7ad73;
+        @media (max-width: 900px) {
+            .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (max-width: 640px) {
-            .catalog-carousel-shell { display: block; }
-            .catalog-carousel-button { display: none; }
-            .category-card {
-                width: 84vw;
-                height: 27rem;
-                min-height: 27rem;
-                flex-basis: 84vw;
-                padding: 1.5rem;
-            }
-            .category-card-title { font-size: 1.8rem; }
+            .catalog-grid { grid-template-columns: 1fr; gap: 1rem; }
+            .catalog-grid .category-card { aspect-ratio: 1.15; }
+            .catalog-grid .category-card-title { font-size: 1.8rem; }
         }
         .category-icon { font-size: 2rem; filter: grayscale(1); transition: transform .3s ease; }
         .category-card:hover .category-icon { transform: translateY(-4px) scale(1.08); }
@@ -333,14 +270,6 @@
             background: #d9d0c0;
             border-radius: 0;
         }
-        .hero-background::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            background: linear-gradient(90deg, rgba(12,12,12,.88) 0%, rgba(12,12,12,.72) 48%, rgba(12,12,12,.28) 100%),
-                linear-gradient(0deg, rgba(12,12,12,.32), transparent 65%);
-        }
         .hero-background img,
         .hero-background video {
             display: block;
@@ -359,14 +288,6 @@
             object-fit: cover;
             object-position: center;
         }
-        .hero-background::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            z-index: 2;
-            background: radial-gradient(ellipse at 78% 45%, rgba(138,111,62,.15), transparent 35%);
-            pointer-events: none;
-        }
         .hero-section > .relative {
             min-height: clamp(32rem, 58vw, 48rem);
             display: flex;
@@ -377,7 +298,12 @@
             z-index: 3;
         }
         .hero-copy { max-width: 48rem; }
-        .hero-section h1 { text-shadow: 0 2px 20px rgba(0,0,0,.4); }
+        .hero-section h1 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-weight: 400;
+            letter-spacing: -.035em;
+            text-shadow: 0 2px 20px rgba(0,0,0,.4);
+        }
         .hero-section p { color: #f3eee4 !important; text-shadow: 0 1px 10px rgba(0,0,0,.65); }
         .hero-section .campaign-kicker { color: #e8dfcf; }
         .hero-section .campaign-kicker::before { background: #8a6f3e; }
@@ -387,10 +313,6 @@
         }
         @media (max-width: 640px) {
             .hero-section, .hero-section > .relative { min-height: 34rem; }
-            .hero-background::before {
-                background: linear-gradient(90deg, rgba(12,12,12,.86), rgba(12,12,12,.68)),
-                    linear-gradient(0deg, rgba(12,12,12,.34), transparent 65%);
-            }
         }
         .hero-visual img {
             object-fit: cover;
@@ -2324,49 +2246,58 @@
                 <p class="text-xl sm:text-lg font-bold">La selección Auren</p>
                 <p class="mt-3 text-base leading-relaxed text-slate-800">Explorá nuestras categorías favoritas y descubrí piezas para cada estilo.</p>
             </div>
-            <div class="catalog-carousel-shell">
-                <button type="button" id="catalog-prev" aria-label="Ver categorías anteriores" class="catalog-carousel-button" disabled>
-                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="m15 18-6-6 6-6"></path>
-                    </svg>
-                </button>
-                
-                <div id="catalog-carousel" class="catalog-carousel-track" role="region" aria-label="Categorías del catálogo" aria-roledescription="carrusel" tabindex="0">
-                <button id="btn-bijouterie" class="category-card">
-                    <img src="collares.jpeg" alt="">
+            <div id="catalog-grid" class="catalog-grid" role="group" aria-label="Categorías del catálogo">
+                <div id="btn-bijouterie" class="category-card">
+                    <img src="collares-convinados.jpeg" alt="">
                     <span class="category-card-content">
                         <span class="category-card-title">Bijout & ACC</span>
-                        <span class="category-card-description">Joyas para expresar tu estilo en cada detalle.</span>
-                        <span class="category-card-cta">Ver joyería</span>
+                        <span class="category-card-description">Bijout.</span>
+                        <div>
+                            <span>$ 30,000 pesos</span>
+                            <span class="line-through text-red-500">$ 35,000</span>
+                        </div>
+                        <span class="category-card-cta cursor-pointer">Ver joyería</span>
                     </span>
-                </button>
+                </div>
 
-                <button id="btn-relojes" class="category-card">
+                <div id="btn-relojes" class="category-card">
                     <img src="reloj.jpeg" alt="">
                     <span class="category-card-content">
                         <span class="category-card-title">Relojes</span>
-                        <span class="category-card-description">Diseños que acompañan cada momento.</span>
-                        <span class="category-card-cta">Ver relojes</span>
+                        <span class="category-card-description">Reloj.</span>
+                        <div>
+                            <span>$ 18,000 pesos</span>
+                            <span class="line-through text-red-500">$ 22,000</span>
+                        </div>
+                        <span class="category-card-cta cursor-pointer">Ver relojes</span>
                     </span>
-                </button>
+                </div>
 
-                <button id="btn-indumentaria" class="category-card">
-                    <img src="ropa.jpeg" alt="">
+                <div id="btn-indumentaria" class="category-card">
+                    <img src="remera-nueva-linea.jpeg" alt="">
                     <span class="category-card-content">
                         <span class="category-card-title">Moda</span>
-                        <span class="category-card-description">Prendas versátiles para crear tu propio estilo.</span>
-                        <span class="category-card-cta">Ver indumentaria</span>
+                        <span class="category-card-description">Prendas.</span>
+                        <div>
+                            <span>$ 35,000</span>
+                            <span class="line-through text-red-500">$ 39,999</span>
+                        </div>
+                        <span class="category-card-cta cursor-pointer">Ver indumentaria</span>
                     </span>
-                </button>
+                </div>
 
-                <button id="btn-infatil" class="category-card">
+                <div id="btn-infatil" class="category-card">
                     <img src="botella.jpeg" alt="">
                     <span class="category-card-content">
                         <span class="category-card-title">Infantil</span>
-                        <span class="category-card-description">Detalles alegres para acompañar sus aventuras.</span>
-                        <span class="category-card-cta">Ver infantil</span>
+                        <span class="category-card-description">Escolares.</span>
+                        <div>
+                            <span>$ 10,000</span>
+                            <span class="line-through text-red-500">$ 14,500</span>
+                        </div>
+                        <span class="category-card-cta cursor-pointer">Ver infantil</span>
                     </span>
-                </button>
+                </div>
 
                 <button id="btn-perfumes" class="category-card">
                     <img src="perfume.jpeg" alt="">
@@ -2376,14 +2307,15 @@
                         <span class="category-card-cta">Ver perfumes</span>
                     </span>
                 </button>
-
-                <button type="button" id="catalog-next" aria-label="Ver categorías siguientes" class="catalog-carousel-button" disabled>
-                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="m9 18 6-6-6-6"></path>
-                    </svg>
+                <button id="btn-otros" class="category-card">
+                    <img src="otro.jpeg" alt="">
+                    <span class="category-card-content">
+                        <span class="category-card-title">Otros</span>
+                        <span class="category-card-description">Encontrá más opciones para completar tu estilo.</span>
+                        <span class="category-card-cta">Ver más</span>
+                    </span>
                 </button>
             </div>
-            <div id="catalog-carousel-dots" class="catalog-carousel-dots" role="group" aria-label="Páginas del carrusel de categorías"></div>
         </section>
 
         <!------Segunda seccion tarjetas productos destacados-->
@@ -3105,115 +3037,6 @@
         });
 
 
-
-        const catalogCarousel = document.getElementById('catalog-carousel');
-        const catalogPrevious = document.getElementById('catalog-prev');
-        const catalogNext = document.getElementById('catalog-next');
-        const catalogCarouselDots = document.getElementById('catalog-carousel-dots');
-        const catalogCards = [...catalogCarousel.querySelectorAll('.category-card')];
-        let catalogDots = [];
-
-        const getCatalogCarouselLayout = () => {
-            const firstCard = catalogCards[0];
-            const gap = Number.parseFloat(getComputedStyle(catalogCarousel).gap) || 0;
-            const cardStep = firstCard.getBoundingClientRect().width + gap;
-            const visibleCards = Math.max(1, Math.floor((catalogCarousel.clientWidth + gap + 1) / cardStep));
-            const lastPageStart = Math.max(0, catalogCards.length - visibleCards);
-            const pageStarts = Array.from(
-                { length: Math.ceil(catalogCards.length / visibleCards) },
-                (_, pageIndex) => Math.min(pageIndex * visibleCards, lastPageStart)
-            );
-
-            return { visibleCards, pageStarts };
-        };
-
-        const getCatalogCardOffset = (card) => (
-            card.getBoundingClientRect().left
-            - catalogCarousel.getBoundingClientRect().left
-            + catalogCarousel.scrollLeft
-        );
-
-        const updateCatalogCarouselDots = () => {
-            const { pageStarts } = getCatalogCarouselLayout();
-            const activeIndex = pageStarts.reduce((closestIndex, startIndex, index) => {
-                const currentDistance = Math.abs(getCatalogCardOffset(catalogCards[startIndex]) - catalogCarousel.scrollLeft);
-                const closestDistance = Math.abs(getCatalogCardOffset(catalogCards[pageStarts[closestIndex]]) - catalogCarousel.scrollLeft);
-                return currentDistance < closestDistance ? index : closestIndex;
-            }, 0);
-
-            catalogDots.forEach((dot, index) => {
-                const isActive = index === activeIndex;
-                dot.classList.toggle('is-active', isActive);
-                if (isActive) {
-                    dot.setAttribute('aria-current', 'page');
-                } else {
-                    dot.removeAttribute('aria-current');
-                }
-            });
-        };
-
-        const updateCatalogCarouselControls = () => {
-            const canScroll = catalogCarousel.scrollWidth > catalogCarousel.clientWidth + 1;
-            catalogPrevious.hidden = !canScroll;
-            catalogNext.hidden = !canScroll;
-            catalogPrevious.disabled = catalogCarousel.scrollLeft <= 1;
-            catalogNext.disabled = catalogCarousel.scrollLeft + catalogCarousel.clientWidth >= catalogCarousel.scrollWidth - 1;
-        };
-
-        const renderCatalogCarouselDots = () => {
-            const { visibleCards, pageStarts } = getCatalogCarouselLayout();
-            catalogCarouselDots.replaceChildren();
-            catalogDots = pageStarts.map((startIndex) => {
-                const dot = document.createElement('button');
-                dot.type = 'button';
-                dot.className = 'catalog-carousel-dot';
-                dot.setAttribute(
-                    'aria-label',
-                    `Ver categorías ${startIndex + 1} a ${Math.min(startIndex + visibleCards, catalogCards.length)}`
-                );
-                dot.addEventListener('click', () => {
-                    catalogCarousel.scrollTo({
-                        left: getCatalogCardOffset(catalogCards[startIndex]),
-                        behavior: 'smooth'
-                    });
-                });
-                catalogCarouselDots.append(dot);
-                return dot;
-            });
-            updateCatalogCarouselDots();
-        };
-
-        const scrollCatalog = (direction) => {
-            const { pageStarts } = getCatalogCarouselLayout();
-            const currentPage = pageStarts.reduce((closestIndex, startIndex, index) => {
-                const currentDistance = Math.abs(getCatalogCardOffset(catalogCards[startIndex]) - catalogCarousel.scrollLeft);
-                const closestDistance = Math.abs(getCatalogCardOffset(catalogCards[pageStarts[closestIndex]]) - catalogCarousel.scrollLeft);
-                return currentDistance < closestDistance ? index : closestIndex;
-            }, 0);
-            const targetPage = Math.max(0, Math.min(pageStarts.length - 1, currentPage + direction));
-
-            catalogCarousel.scrollTo({
-                left: getCatalogCardOffset(catalogCards[pageStarts[targetPage]]),
-                behavior: 'smooth'
-            });
-        };
-
-        catalogPrevious.addEventListener('click', () => scrollCatalog(-1));
-        catalogNext.addEventListener('click', () => scrollCatalog(1));
-        catalogCarousel.addEventListener('scroll', updateCatalogCarouselControls, { passive: true });
-        catalogCarousel.addEventListener('scroll', updateCatalogCarouselDots, { passive: true });
-        window.addEventListener('resize', () => {
-            renderCatalogCarouselDots();
-            updateCatalogCarouselControls();
-        });
-        catalogCards[0].addEventListener('transitionend', (event) => {
-            if (event.propertyName === 'width') {
-                renderCatalogCarouselDots();
-                updateCatalogCarouselControls();
-            }
-        });
-        renderCatalogCarouselDots();
-        updateCatalogCarouselControls();
 
         const featuredToggle = document.getElementById('featured-toggle');
         const featuredToggleLabel = featuredToggle.querySelector('.featured-toggle-label');
