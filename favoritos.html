@@ -305,7 +305,15 @@
     const favoritesKey = 'auren-favoritos';
     const favoritesList = document.getElementById('favorites-list');
     const favoritesSummary = document.getElementById('favorites-summary');
-    let favorites = JSON.parse(localStorage.getItem(favoritesKey) || '[]');
+    let favorites = (() => {
+        try {
+            const storedFavorites = JSON.parse(localStorage.getItem(favoritesKey) || '[]');
+            return Array.isArray(storedFavorites) ? storedFavorites : [];
+        } catch (error) {
+            console.warn('No se pudo leer la lista de favoritos.', error);
+            return [];
+        }
+    })();
 
     favoritesSummary.lastChild.textContent = ` ${favorites.length} ${favorites.length === 1 ? 'producto guardado' : 'productos guardados'}`;
 

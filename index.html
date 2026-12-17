@@ -1171,6 +1171,15 @@
             scrollbar-color: #b7aa94 transparent;
             scrollbar-width: thin;
         }
+        #desktop-favorites-menu .favorites-mega-menu-empty {
+            width: 100%;
+            margin: 0;
+            padding: 2rem;
+            border: 1px dashed rgba(91,76,51,.24);
+            border-radius: .9rem;
+            color: #716b61;
+            text-align: center;
+        }
         #desktop-favorites-menu .favorites-mega-menu-card {
             display: flex;
             width: 10rem;
@@ -2815,7 +2824,15 @@
         const headerSearchResults = document.getElementById('resultados-busqueda');
         const favoritesCount = document.getElementById('cantidad-favoritos');
         const cartCount = document.getElementById('agregar-carrito');
-        const readProducts = (key) => JSON.parse(localStorage.getItem(key) || '[]');
+        const readProducts = (key) => {
+            try {
+                const products = JSON.parse(localStorage.getItem(key) || '[]');
+                return Array.isArray(products) ? products : [];
+            } catch (error) {
+                console.warn(`No se pudo leer ${key} desde localStorage.`, error);
+                return [];
+            }
+        };
         const saveProducts = (key, products) => localStorage.setItem(key, JSON.stringify(products));
 
         const closeHeaderSearchDropdown = () => {
@@ -3009,6 +3026,11 @@
             desktopFavoritesMenu,
             () => setDesktopCatalogMenuOpen(false)
         );
+        const refreshDesktopFavoritesMenu = () => {
+            updateCounters();
+        };
+        desktopFavoritesTrigger.addEventListener('mouseenter', refreshDesktopFavoritesMenu);
+        desktopFavoritesTrigger.addEventListener('click', refreshDesktopFavoritesMenu);
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
                 setMobileMenuOpen(false);
@@ -3066,33 +3088,20 @@
             });
         });
 
-        document.getElementById('btn-relojes').addEventListener('click', () => {
-            window.location.href = 'compras.html';
-        });
-
-        document.getElementById('btn-indumentaria').addEventListener('click', () => {
-            window.location.href = 'indumentaria.html';
-        });
-
-        document.getElementById('btn-bijouterie').addEventListener('click', () => {
-            window.location.href = 'accesorios.html';
-        });
-
-
-        document.getElementById('btn-infatil').addEventListener('click', () => {
-            window.location.href = 'infantil.html';
-        });
-
-        document.getElementById('btn-perfumes').addEventListener('click', () => {
-            window.location.href = 'perfumes.html';
-        });
-
-        document.getElementById('btn-accesorios').addEventListener('click', () => {
-            window.location.href = 'accesorios-generales.html';
-        });
-
-        document.getElementById('btn-otros').addEventListener('click', () => {
-            window.location.href = 'otros.html';
+        const categoryLinks = {
+            'btn-relojes': 'compras.html',
+            'btn-indumentaria': 'indumentaria.html',
+            'btn-bijouterie': 'accesorios.html',
+            'btn-infatil': 'infantil.html',
+            'btn-perfumes': 'perfumes.html',
+            'btn-accesorios': 'accesorios-generales.html',
+            'btn-otros': 'otros.html'
+        };
+        Object.entries(categoryLinks).forEach(([id, url]) => {
+            const button = document.getElementById(id);
+            if (button) button.addEventListener('click', () => {
+                window.location.href = url;
+            });
         });
 
 
@@ -3218,6 +3227,14 @@
             extraFeaturedCards.forEach((card) => {
                 card.hidden = isExpanded;
             });
+        });
+
+        document.querySelectorAll('#destacados .product-card').forEach((card) => {
+            const favoriteButton = card.querySelector('.favorite-button');
+            const productId = card.dataset.id;
+            const isFavorite = readProducts(STORAGE_KEYS.favorites).some((product) => product.id === productId);
+            favoriteButton.classList.toggle('is-favorite', isFavorite);
+            favoriteButton.setAttribute('aria-label', isFavorite ? 'Guardado en favoritos' : 'Agregar a favoritos');
         });
 
         updateCounters();
