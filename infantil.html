@@ -60,10 +60,10 @@
             position: relative;
             display: flex;
             width: 100%;
-            max-width: 310px;
             flex-direction: column;
             overflow: hidden;
             border: 1px solid rgba(31, 29, 25, .12);
+            border-radius: .9rem;
             background: #fff;
             cursor: pointer;
             transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
@@ -188,9 +188,10 @@
 
         .catalog-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 310px));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             justify-content: start;
-            gap: 1.5rem;
+            gap: 1.25rem;
+            padding: 1.25rem;
         }
 
         #modal {
@@ -478,7 +479,7 @@
 
             .catalog-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: .75rem;
+                gap: 1.25rem;
             }
 
             .watch-info {

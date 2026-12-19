@@ -98,8 +98,6 @@
             display: flex;
             flex-direction: column;
             width: 100%;
-            max-width: 260px;
-            margin-inline: auto;
             overflow: hidden;
             border: 1px solid rgba(91,76,51,.15);
             background: #fffaf1;
@@ -417,7 +415,6 @@
         }
         .watch-card {
             border-color: rgba(244,239,229,.12);
-            border-radius: .9rem;
             background: linear-gradient(155deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
             box-shadow: 0 14px 36px rgba(0,0,0,.2);
             backdrop-filter: blur(12px);
@@ -585,7 +582,7 @@
 
             <section id="panel-hombre" role="tabpanel" aria-labelledby="tab-hombre">
                 <h3 class="sr-only">Ropa de hombre</h3>
-                <div class="grid grid-cols-2 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <div class="grid grid-cols-2 gap-5 p-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 
                     <article class="tarjeta watch-card" 
                     data-id="indumentaria-hombre-abrigo" 
@@ -721,7 +718,7 @@
 
             <section id="panel-mujer" role="tabpanel" aria-labelledby="tab-mujer" hidden>
                 <h3 class="sr-only">Ropa de mujer</h3>
-                <div class="grid grid-cols-2 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <div class="grid grid-cols-2 gap-5 p-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 
                     <article class="tarjeta watch-card" 
                     data-id="indumentaria-mujer-vestido" 

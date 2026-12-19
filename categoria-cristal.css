@@ -237,7 +237,6 @@ main [role="tablist"] {
 .watch-card,
 article.tarjeta.watch-card {
     border: 1px solid rgba(244,239,229,.12) !important;
-    border-radius: .9rem;
     background: linear-gradient(155deg, rgba(255,255,255,.055), rgba(255,255,255,.018)) !important;
     box-shadow: 0 14px 36px rgba(0,0,0,.2);
     backdrop-filter: blur(12px);

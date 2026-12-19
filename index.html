@@ -222,24 +222,47 @@
         }
         .catalog-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, .9fr);
+            grid-template-areas:
+                "moda bijouterie"
+                "moda relojes"
+                "infantil .";
+            grid-template-rows: repeat(3, minmax(0, 1fr));
+            min-height: clamp(30rem, 48vw, 40rem);
+            gap: 1rem;
         }
         .catalog-grid .category-card {
             width: 100%;
-            height: auto;
+            height: 100%;
             min-height: 0;
-            aspect-ratio: 1.1;
             flex: initial;
             padding: clamp(1.25rem, 2.2vw, 2rem);
         }
-        @media (max-width: 900px) {
-            .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
+        #btn-indumentaria { grid-area: moda; }
+        #btn-bijouterie { grid-area: bijouterie; }
+        #btn-relojes { grid-area: relojes; }
+        #btn-infatil { grid-area: infantil; }
+        #btn-perfumes { display: none; }
         @media (max-width: 640px) {
-            .catalog-grid { grid-template-columns: 1fr; gap: 1rem; }
-            .catalog-grid .category-card { aspect-ratio: 1.15; }
-            .catalog-grid .category-card-title { font-size: 1.8rem; }
+            .catalog-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-areas: "moda relojes" "moda bijouterie" "infantil perfumes";
+                grid-template-rows: 1fr 1fr .95fr;
+                min-height: clamp(22rem, 75vw, 30rem);
+                gap: .4rem;
+            }
+            .catalog-grid .category-card {
+                height: 100%;
+                aspect-ratio: auto;
+                padding: .75rem;
+                border-radius: .35rem !important;
+            }
+            .catalog-grid .category-card-content { gap: .25rem; }
+            .catalog-grid .category-card-content > div { display: none; }
+            .catalog-grid .category-card-title { font-size: 1.15rem; }
+            .catalog-grid .category-card-description { font-size: .62rem; line-height: 1.25; }
+            .catalog-grid .category-card-cta { margin-top: .1rem; padding: .25rem 0; border: 0; font-size: .5rem; }
+            #btn-perfumes { display: flex; }
         }
         .category-icon { font-size: 2rem; filter: grayscale(1); transition: transform .3s ease; }
         .category-card:hover .category-icon { transform: translateY(-4px) scale(1.08); }
@@ -746,6 +769,7 @@
         }
         #newsletter-email {
             min-height: 3.5rem;
+            padding-left: 14px;
             border: 0;
             border-radius: 0;
             background: transparent;
@@ -760,22 +784,25 @@
             color: #716b61;
         }
         .newsletter-form {
-            border-bottom: 1px solid rgba(33,31,27,.35);
+            border: 1px solid rgba(33,31,27,.35);
             transition: border-color .2s ease;
         }
         .newsletter-form:focus-within,
         .newsletter-form:hover {
-            border-bottom-color: #8a6f3e;
+            border: 1px solid #8a6f3e;
         }
         .newsletter-submit {
             display: inline-flex;
-            min-height: 3.5rem;
+            min-height: 2.5rem;
             flex: 0 0 auto;
             align-items: center;
             gap: .6rem;
-            padding: 0 .25rem 0 1rem;
-            color: #211f1b;
+            margin-right: 10px;
+            padding: 0 14px 0 1rem;
+            color: white;
             transition: color .2s ease;
+            border: 1px solid black;
+            background-color: #000;
         }
         .newsletter-submit:hover,
         .newsletter-submit:focus-visible {
@@ -801,7 +828,7 @@
         }
         #menu-btn {
             --menu-icon-width: 25px;
-            --menu-icon-height: 19px;
+            --menu-icon-height: 18px;
             --menu-icon-fit: fill;
             position: relative;
             display: inline-flex;
@@ -862,7 +889,7 @@
         .site-header {
             position: sticky;
             top: 0;
-            transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
+            background-color: rgb(15, 15, 15);
         }
         .site-header .header-top {
             transition: padding .25s ease;
@@ -1183,45 +1210,73 @@
         .mobile-search-toggle { display: none; }
         .delivery-band {
             width: 100%;
-            background: #000;
+            min-height: 3rem;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(100deg, #111 0%, #24211b 50%, #111 100%);
+            border-bottom: 1px solid rgba(215,188,122,.22);
         }
         .delivery-strip {
-            width: min(82vw, 72rem);
+            width: 100%;
+            max-width: 72rem;
             margin-inline: auto;
-            overflow: hidden;
-        }
-        @media (max-width: 767px) {
-            .delivery-strip {
-                width: 100%;
-            }
+            padding-inline: .75rem;
+            box-sizing: border-box;
         }
         .delivery-track {
-            display: flex;
-            width: max-content;
-            flex-shrink: 0;
-            animation: delivery-marquee 20s linear infinite;
-            will-change: transform;
+            display: grid;
+            width: 100%;
+            grid-template-columns: 2rem minmax(0, 34rem) 2rem;
+            align-items: center;
+            justify-content: center;
+            margin-inline: auto;
         }
-        .delivery-track:hover {
-            animation-play-state: paused;
-        }
-        .delivery-item {
+        .delivery-arrow {
             display: inline-flex;
-            flex-shrink: 0;
+            width: 1.75rem;
+            height: 1.75rem;
+            align-items: center;
+            justify-content: center;
+            justify-self: center;
+            border: 1px solid rgba(215,188,122,.4);
+            border-radius: 999px;
+            color: #ead9aa;
+            background: rgba(255,255,255,.06);
+            font-size: .8rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: color .2s ease, background-color .2s ease, border-color .2s ease, transform .2s ease;
+        }
+        .delivery-arrow:hover {
+            color: #171613;
+            border-color: #d7bc7a;
+            background: #d7bc7a;
+            transform: scale(1.06);
+        }
+        .delivery-arrow:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+        .delivery-item {
+            display: flex;
+            width: 100%;
+            height: 2rem;
+            min-width: 0;
             align-items: center;
             justify-content: center;
             gap: .25rem;
-            padding: 0 1.5rem;
+            overflow: hidden;
+            color: #f7f2e8;
+            text-align: center;
             white-space: nowrap;
+            font-weight: 600;
+            letter-spacing: .035em;
         }
-        @keyframes delivery-marquee {
-            from { transform: translateX(-50%); }
-            to { transform: translateX(0); }
+        .delivery-item img { flex: 0 0 auto; }
+        #delivery-message {
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
-        @media (prefers-reduced-motion: reduce) {
-            .delivery-track {
-                animation: none;
-            }
+        @media (max-width: 480px) {
+            .delivery-track { grid-template-columns: 2rem minmax(0, 1fr) 2rem; }
+            .delivery-item { font-size: .65rem; }
         }
         @media (max-width: 1279px) {
             .site-header .header-top {
@@ -1283,8 +1338,62 @@
                 opacity: .65;
             }
         }
+        @media (max-width: 767px) {
+            .site-header .header-top {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                min-height: 3.5rem;
+            }
+            .site-header .header-brand-controls .site-brand {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                z-index: 1;
+                grid-column: auto;
+                grid-row: auto;
+                justify-self: auto;
+                align-items: center;
+                gap: .3rem;
+                max-width: 9rem;
+                transform: translate(-50%, -50%);
+                white-space: nowrap;
+            }
+            .site-header .site-brand > span:first-child {
+                padding-right: .45rem;
+                font-size: clamp(1rem, 4.5vw, 1.25rem);
+                letter-spacing: .18em;
+            }
+            .site-header .site-brand > span:last-child {
+                margin-left: .1rem;
+                padding-block: 0;
+                font-size: .65rem;
+                letter-spacing: .12em;
+            }
+            .site-header .header-brand-controls #menu-btn {
+                grid-column: 1;
+                grid-row: 1;
+                justify-self: start;
+            }
+            .site-header .header-top > div:last-child {
+                display: flex;
+                grid-column: 2;
+                grid-row: 1;
+                justify-self: end;
+                flex-direction: row-reverse;
+                gap: .25rem;
+            }
+            .site-header .header-top a[aria-label="Favoritos"] {
+                position: absolute;
+                top: 50%;
+                left: 3.1rem;
+                transform: translateY(-50%);
+            }
+            .site-header .header-top #cantidad-favoritos,
+            .site-header .header-top #agregar-carrito {
+                display: none;
+            }
+        }
         .site-header.is-scrolled {
-            background-color: #fff !important;
             border-bottom-color: rgba(91,76,51,.14);
             box-shadow: 0 4px 24px rgba(33,31,27,.1);
         }
@@ -1345,11 +1454,7 @@
         }
         @media (max-width: 1279px) {
             .site-header {
-                background-color: #fff !important;
                 border-bottom-color: rgba(91,76,51,.14);
-            }
-            .site-header .header-top {
-                background-color: #fff;
             }
             .site-header .header-brand-controls .site-brand img {
                 filter: invert(1) !important;
@@ -1574,7 +1679,7 @@
             .site-header,
             .site-header.is-scrolled {
                 border: 0 !important;
-                background: rgba(24,24,24,.94) !important;
+                color: black;
                 box-shadow: none !important;
                 backdrop-filter: none;
                 -webkit-backdrop-filter: none;
@@ -1589,7 +1694,6 @@
                 padding: .6rem 1.25rem;
                 border: 0;
                 border-radius: 0;
-                background: black;
                 box-shadow: none;
                 backdrop-filter: none;
                 -webkit-backdrop-filter: none;
@@ -1870,7 +1974,6 @@
             .site-header,
             .site-header.is-scrolled {
                 border: 0 !important;
-                background: rgba(6,6,6,.9) !important;
                 box-shadow: none !important;
                 backdrop-filter: blur(18px);
                 -webkit-backdrop-filter: blur(18px);
@@ -2065,27 +2168,23 @@
                 -webkit-backdrop-filter: blur(5px);
             }
         }
-
-
     </style>
     <title>Tienda | Elige tu estilo</title>
 </head>
 
 <body class="font-sans bg-slate-950 text-slate-200 antialiased selection:bg-brand-500/30">
     <!---------ENCABEZADO DE LA PAGINA WEB-->
-    <header class="site-header sticky top-0 z-50 border-b border-[rgba(243,238,228,0.14)] bg-[#02090a] shadow-[0_4px_24px_rgba(33,31,27,0.16)] backdrop-blur-xl">
+    <header class="site-header sticky top-0 z-50 border-b border-[rgba(243,238,228,0.14)] shadow-[0_4px_24px_rgba(33,31,27,0.16)] backdrop-blur-xl">
         
         <div class="delivery-band">
             <div class="delivery-strip flex items-center py-2 text-center text-[10px] text-white">
                 <div class="delivery-track">
+                    <button class="delivery-arrow" id="delivery-prev" type="button" aria-label="Mensaje anterior">&lt;</button>
                     <span class="delivery-item">
                         <img src="entrega.png" class="h-5 w-5 invert" alt="">
-                        Envios sin costos - 🎄¡La magia de la Navidad llegó! ✨ Celebrá las fiestas con nosotros 🎁 Encontrá el regalo perfecto.
+                        <span id="delivery-message">Envíos sin costo</span>
                     </span>
-                    <span class="delivery-item" aria-hidden="true">
-                        <img src="entrega.png" class="h-5 w-5 invert" alt="">
-                        Envios sin costos - 🎄¡La magia de la Navidad llegó! ✨ Celebrá las fiestas con nosotros 🎁 Encontrá el regalo perfecto.
-                    </span>
+                    <button class="delivery-arrow" id="delivery-next" type="button" aria-label="Mensaje siguiente">&gt;</button>
                 </div>
             </div>
         </div>
@@ -2093,18 +2192,20 @@
             <div class="header-brand-controls">
                 <button id="menu-btn" aria-label="Abrir menú" aria-controls="mobile-menu" aria-expanded="false">
                     <span class="menu-lines" aria-hidden="true">
-                        <span class="block bg-white h-0.5 w-6 rounded-3xl"></span>
-                        <span class="block bg-white h-0.5 w-4 mt-2 mr-10 rounded-3xl"></span>
+                        <img class="w-5 h-5" src="menus-icon.png" alt="">
                     </span>
                 </button>
-                <a href="#" class="site-brand flex text-xl tracking-tight text-brand-300 border-r border-slate-700 pr-4">
-                    <img src="auren-navideño.png" class="h-10 w-[92px] object-contain sm:h-16 sm:w-[165px]" alt="Marca Auren">
+                <a href="#" class="site-brand flex text-xl tracking-tight text-brand-300">
+                    <span class="text-lg py-2 border-r border-brand-500 pr-2 tracking-[20px]">AUREN</span>
+                    <span class="text-sm ml-2 py-4">SHOP</span>
                 </a>
             </div>
 
             <div class="header-nav-row">
                 <nav aria-label="Navegación principal" class="desktop-main-nav hidden items-center justify-center gap-14 px-4 py-2 font-normal xl:flex 2xl:gap-5 2xl:text-sm">
-                    <a href="#" aria-current="page" class="nav-hover-line py-[.65rem] text-black">Inicio</a>
+                    <a href="#" aria-current="page" class="nav-hover-line py-[.65rem] text-black">
+                        Inicio
+                    </a>
                     <button id="desktop-categories-trigger" type="button" class="desktop-categories-trigger nav-hover-line inline-flex items-center gap-1.5 py-[.65rem] text-black" aria-expanded="false" aria-controls="desktop-catalog-menu">
                         Categorías
                         <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg>
@@ -2113,7 +2214,6 @@
                         Favoritos
                         <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg>
                     </button>
-                    <a href="#destacados" class="nav-hover-line inline-flex items-center gap-1.5 py-[.65rem] text-black">Novedades</a>
                     <a href="#nosotros" class="nav-hover-line py-[.65rem] text-black">Nosotros</a>
                 </nav>
             </div>
@@ -2131,7 +2231,7 @@
                     <span id="cantidad-favoritos" class="hidden min-w-3 border-l border-white pl-2 text-[13px] font-bold tabular-nums text-[#d5c5a8] sm:inline">0</span>
                 </a>
                 <a href="carrito.html" aria-label="Carrito de compras" class="flex items-center gap-2 rounded-full p-2 transition-colors hover:border-white hover:bg-brand-500/10 sm:p-2.5">
-                    <img src="carrito-de-compras.png" class="h-5 w-5 invert opacity-80" alt="Carrito">
+                    <img src="bolsa-compra.png" class="h-5 w-5 invert opacity-80" alt="Carrito">
                     <span id="agregar-carrito" class="hidden min-w-3 border-l border-white pl-2 text-[13px] font-bold tabular-nums text-[#d5c5a8] sm:inline">0</span>
                 </a>
                 <button id="mobile-search-toggle" type="button" class="mobile-search-toggle" aria-label="Abrir búsqueda" aria-controls="header-search-dropdown" aria-expanded="false">
@@ -2298,22 +2398,15 @@
                     </span>
                 </div>
 
-                <button id="btn-perfumes" class="category-card">
+                <div id="btn-perfumes" class="category-card">
                     <img src="perfume.jpeg" alt="">
                     <span class="category-card-content">
                         <span class="category-card-title">Perfumes</span>
-                        <span class="category-card-description">Aromas que dejan huella y acompañan tu esencia.</span>
-                        <span class="category-card-cta">Ver perfumes</span>
+                        <span class="category-card-description">Esencia de vos.</span>
+                        <span class="category-card-cta">Explorar colección</span>
                     </span>
-                </button>
-                <button id="btn-otros" class="category-card">
-                    <img src="otro.jpeg" alt="">
-                    <span class="category-card-content">
-                        <span class="category-card-title">Otros</span>
-                        <span class="category-card-description">Encontrá más opciones para completar tu estilo.</span>
-                        <span class="category-card-cta">Ver más</span>
-                    </span>
-                </button>
+                </div>
+
             </div>
         </section>
 
@@ -2335,7 +2428,6 @@
                         <span class="featured-card-kicker">Tendencia</span>
                         <p class="featured-card-title">Reloj clásico negro</p>
                         <span class="featured-card-category">Relojes</span>
-                        <p class="sr-only">$18,000 ARS</p>
                     </div>
                     <div class="featured-card-actions">
                         <button type="button" class="cart-button flex justify-center items-center gap-2 mt-auto pt-2 w-full border border-brand-400/70 text-slate-800 py-2 text-sm font-semibold hover:bg-black hover:text-white transition-colors">
@@ -2354,7 +2446,6 @@
                         <span class="featured-card-kicker">Popular</span>
                         <p class="featured-card-title">Collar de oro</p>
                         <span class="featured-card-category">Collares</span>
-                        <p class="sr-only">$20,000 ARS</p>
                     </div>
                     <div class="featured-card-actions">
                         <button type="button" class="cart-button flex justify-center items-center gap-2 mt-auto pt-2 w-full border border-brand-400/70 text-slate-800 py-2 text-sm font-semibold  hover:bg-black hover:text-white transition-colors">
@@ -2367,12 +2458,11 @@
                     <button type="button" class="favorite-button" aria-label="Agregar a favoritos">
                         <img src="favorite.png" alt="">
                     </button>
-                    <img src="reloj-2-white.webp" class="featured-product-image opacity-100" alt="Reloj digital azul">
+                    <img src="remera-mujer-faith.jpeg" class="featured-product-image opacity-100" alt="Reloj digital azul">
                     <div class="featured-card-content">
                         <span class="featured-card-kicker">Popular</span>
-                        <p class="featured-card-title">Reloj digital azul</p>
-                        <span class="featured-card-category">Relojes</span>
-                        <p class="sr-only">$39,920 ARS</p>
+                        <p class="featured-card-title">Remera de algodon</p>
+                        <span class="featured-card-category">indumentaria</span>
                     </div>
                     <div class="featured-card-actions">
                         <button type="button" class="cart-button flex justify-center items-center gap-2 mt-auto pt-2 w-full border border-brand-400/70 text-slate-800 py-2 text-sm font-semibold hover:bg-black hover:text-white transition-colors">
@@ -2387,10 +2477,9 @@
                     </button>
                     <img src="remera-white.jpeg" class="featured-product-image opacity-100" alt="Remera gris y negra">
                     <div class="featured-card-content">
-                        <span class="featured-card-kicker">Tendencia</span>
+                        <span class="featured-card-kicker">Popular</span>
                         <p class="featured-card-title">Remera gris y negra</p>
                         <span class="featured-card-category">Indumentaria</span>
-                        <p class="sr-only">$25,600 ARS</p>
                     </div>
                     <div class="featured-card-actions">
                         <button type="button" class="cart-button flex justify-center items-center gap-2 mt-auto pt-2 w-full border border-brand-400/70 text-slate-800 py-2 text-sm font-semibold hover:bg-black hover:text-white transition-colors">
@@ -2755,6 +2844,24 @@
         const headerSearchResults = document.getElementById('resultados-busqueda');
         const favoritesCount = document.getElementById('cantidad-favoritos');
         const cartCount = document.getElementById('agregar-carrito');
+        const deliveryMessage = document.getElementById('delivery-message');
+        const deliveryMessages = [
+            'Envíos sin costo',
+            '🎄 ¡La magia de la Navidad llegó! ✨',
+            'Celebrá las fiestas con nosotros 🎁',
+            'Encontrá el regalo perfecto'
+        ];
+        let deliveryMessageIndex = 0;
+        const showDeliveryMessage = (offset) => {
+            if (!deliveryMessage) return;
+            deliveryMessageIndex = (deliveryMessageIndex + offset + deliveryMessages.length) % deliveryMessages.length;
+            deliveryMessage.textContent = deliveryMessages[deliveryMessageIndex];
+        };
+        document.getElementById('delivery-prev')?.addEventListener('click', () => showDeliveryMessage(-1));
+        document.getElementById('delivery-next')?.addEventListener('click', () => showDeliveryMessage(1));
+        window.setInterval(() => {
+            showDeliveryMessage(1);
+        }, 3500);
         const readProducts = (key) => {
             try {
                 const products = JSON.parse(localStorage.getItem(key) || '[]');
