@@ -99,7 +99,6 @@
             flex-direction: column;
             width: 100%;
             overflow: hidden;
-            border: 1px solid rgba(91,76,51,.15);
             background: #fffaf1;
             box-shadow: 0 8px 24px rgba(55,45,30,.06);
             cursor: pointer;
@@ -125,7 +124,7 @@
             text-align: center;
             text-transform: uppercase;
         }
-        .watch-info { min-height: 5.5rem; padding: 1.1rem 1.2rem 1.25rem; background: #141a1a; }
+        .watch-info {min-height: 5.5rem; padding: 1.1rem 1.2rem 1.25rem; background: white;}
         .watch-product-image {
             position: relative;
             width: 100%;
@@ -134,15 +133,9 @@
             padding: 0;
             object-fit: cover;
         }
-        .watch-info {
-            position: relative;
-            width: 100%;
-            min-height: 0;
-            padding: .8rem 1rem 1rem;
-            background: #f3eee4;
-        }
-        .watch-name { color: #29261f; font-size: .9rem; font-weight: 600; }
-        .watch-price { margin-top: .45rem; color: #725a32; font-size: .85rem; font-weight: 700; }
+        
+        .watch-name {font-size: .9rem; font-weight: 600; }
+        .watch-price { margin-top: .45rem; color: black; font-size: .85rem; font-weight: 700; }
         .watch-card-action {
             display: inline-flex;
             align-items: center;
@@ -304,8 +297,8 @@
             --accent: #c7ad73;
         }
         body {
-            background: #0d0d0d;
-            color: var(--ivory);
+            background: #fff;
+            color: #211f1b;
         }
         header {
             border: 0 !important;
@@ -319,27 +312,29 @@
             margin: 0;
             padding: .65rem 1.25rem;
             transform: translateX(-50%);
-            border: 1px solid rgba(244,239,229,.18);
-            border-radius: 9999px;
-            background: rgba(13,13,13,.56);
-            box-shadow: 0 12px 36px rgba(0,0,0,.24);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
         }
+        #catalog-header-bar { color: #211f1b; }
+        #catalog-header-bar .site-brand { color: #211f1b; }
         .catalog-brand { color: var(--ivory); }
         .catalog-brand-kicker { color: var(--accent); }
         .catalog-brand-title { color: var(--ivory); }
         #catalog-header-bar a[aria-label="Carrito de compras"] {
-            border: 1px solid rgba(244,239,229,.16);
-            color: var(--ivory);
-            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(91,76,51,.2);
+            color: #211f1b;
+            background: transparent;
         }
         #catalog-header-bar a[aria-label="Carrito de compras"]:hover {
             border-color: rgba(199,173,115,.48);
             background: rgba(199,173,115,.12);
         }
         #catalog-header-bar a[aria-label="Carrito de compras"] img {
-            filter: brightness(0) invert(1);
+            filter: brightness(0);
         }
         #catalog-header-bar #agregar-carrito {
             border: 1px solid rgba(244,239,229,.24);
@@ -347,9 +342,9 @@
             background: #111;
         }
         #catalog-header-bar a[aria-label="Volver a la tienda"] {
-            border: 1px solid rgba(244,239,229,.18);
-            color: var(--ivory);
-            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(91,76,51,.2);
+            color: #211f1b;
+            background: transparent;
             box-shadow: none;
         }
         #catalog-header-bar a[aria-label="Volver a la tienda"]:hover {
@@ -373,9 +368,7 @@
             filter: drop-shadow(0 8px 24px rgba(0,0,0,.36));
         }
         main {
-            background:
-                radial-gradient(circle at 50% 0, rgba(255,255,255,.035), transparent 34rem),
-                #0d0d0d;
+            background: #fff;
         }
         main > section > div:first-child {
             border-bottom: 1px solid rgba(244,239,229,.1);
@@ -394,32 +387,26 @@
             max-width: 100%;
             gap: .35rem;
             padding: .35rem;
-            border: 1px solid rgba(244,239,229,.13) !important;
+            border: 0 !important;
             border-radius: 9999px;
-            background: rgba(255,255,255,.035);
+            background: transparent;
         }
         .catalog-tab {
             min-height: 2.8rem;
             padding: .65rem 1.15rem;
-            border-radius: 9999px;
-            color: rgba(244,239,229,.68);
+            border-radius: .35rem;
+            color: #211f1b;
             font-weight: 500;
         }
         .catalog-tab:hover,
         .catalog-tab[aria-selected="true"] {
-            color: #e4c77e;
+            color: #8a6f3e;
             background: rgba(199,173,115,.1);
         }
         .catalog-tab:focus-visible {
             outline-color: var(--accent);
         }
-        .watch-card {
-            border-color: rgba(244,239,229,.12);
-            background: linear-gradient(155deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
-            box-shadow: 0 14px 36px rgba(0,0,0,.2);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
+      
         .watch-card:hover,
         .watch-card:focus-visible {
             border-color: rgba(199,173,115,.55);
@@ -430,11 +417,6 @@
             border-color: rgba(244,239,229,.1);
             background: linear-gradient(145deg, #1d1d1d, #121212 65%, #202020);
         }
-        .watch-info {
-            background: rgba(12,12,12,.84);
-        }
-        .watch-name { color: var(--ivory); }
-        .watch-price { color: #d7bc7a; }
         .watch-price.text-green-500 { color: #c7ad73 !important; }
         .watch-card-action { color: #d7bc7a; }
         #modal {
@@ -528,12 +510,23 @@
                 top: .5rem;
                 width: calc(100% - 1rem);
                 padding: .55rem .8rem;
-                border-radius: 1rem;
+                border-radius: 0;
             }
             .catalog-hero { min-height: 20rem; }
             .catalog-hero-content { padding: 3rem 1rem 2rem; }
             main > section > div[role="tablist"] { width: 100%; }
             .catalog-tab { flex: 1; justify-content: center; padding-inline: .5rem; font-size: .82rem; }
+            #indumentaria-category-toolbar {
+                flex-direction: column-reverse;
+                align-items: stretch;
+                gap: .5rem;
+            }
+            #indumentaria-category-toolbar [role="tablist"] { width: 100%; }
+            #indumentaria-category-controls {
+                align-self: flex-end;
+                margin-left: 0;
+                flex-wrap: nowrap;
+            }
         }
     </style>
     <title>Indumentaria | Auren</title>
@@ -541,23 +534,22 @@
 <body class="antialiased">
     <header class="border-b border-[#5b4c32]/15 bg-[#e9e2d6]">
         <div id="catalog-header-bar" class="fixed top-0 left-0 z-50 w-full mx-auto flex flex-wrap items-center justify-between gap-5 px-4 py-4 sm:px-6 lg:px-8">
-            <a href="index.html" class="catalog-brand" aria-label="Auren, colección de indumentaria">
-                <span class="catalog-brand-kicker">Colección Auren</span>
-                <span class="catalog-brand-title">Indumentaria<span>.</span></span>
+            <a href="#" class="site-brand flex gap-2 text-sm tracking-tight text-brand-300 xl:ml-[70px]" aria-label="Auren Shop, inicio">
+                <span class="border-r border-slate-500 pr-2">AUREN</span>
+                <span class="">SHOP</span>
             </a>
+            <a href="index.html" class="text-xs bg-slate-700 p-2 text-white sm:text-sm">Home</a>
             <div class="ml-auto flex items-center gap-3">
-                <a href="carrito.html" aria-label="Carrito de compras" class="relative rounded-full p-2.5 transition-colors hover:border-[#8a6f3e] hover:bg-white/70">
-                    <img src="icon-carrito.png" class="h-6 w-6" alt="">
-                    <span id="agregar-carrito" class="absolute -right-1 -top-1 min-w-5 rounded-full px-1 text-center text-[10px] font-bold leading-5 text-black" aria-live="polite">0</span>
+                <a href="carrito.html" aria-label="Carrito de compras" class="relative flex h-11 w-11 items-center justify-center !rounded-xl !border-white/15 p-2.5 transition-colors hover:!border-[#c7ad73] hover:!bg-white/10">
+                    <img src="bolsa-compra.png" class="h-5 w-5 invert" alt="">
+                    <span id="agregar-carrito" class="absolute -right-1 -top-1 min-w-5 rounded-full px-1 text-center text-[10px] font-bold leading-5 text-white" aria-live="polite">0</span>
                 </a>
-                <a href="index.html" aria-label="Volver a la tienda" title="Volver a la tienda" class="hidden h-11 w-11 items-center justify-center rounded-full bg-[#fffaf1] p-0 text-[#725a32] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-black hover:bg-black hover:text-white hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a6f3e] sm:inline-flex">
-                    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="h-5 w-6">
-                        <path d="M12.5 4.5 7 10l5.5 5.5M7.5 10H17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+                <a href="index.html" aria-label="Volver a la tienda" title="Volver a la tienda" class="hidden h-11 w-fit cursor-pointer items-center justify-center !rounded-xl !border-white/15 !bg-white/5 !px-4 !text-sm !text-black !shadow-none transition-colors hover:!bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a6f3e] sm:inline-flex">
+                    Volver al inicio.
                 </a>
             </div>
         </div>
-        <section class="catalog-hero">
+        <section class="catalog-hero !hidden">
             <img src="ropa.jpeg" alt="">
             <div class="catalog-hero-content">
                 <img src="marca-auren.png" class="mx-auto mb-2 block h-28 w-full max-w-80 object-contain mix-blend-screen sm:h-36" alt="Marca Auren">
@@ -568,21 +560,29 @@
     </header>
 
     <main>
-        <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-            <div class="mb-8 pb-6">
-                <p class="mb-3 text-xs font-bold uppercase tracking-[.25em] text-[#8a6f3e]">Colección de indumentaria</p>
-                <h2 class="text-4xl font-bold leading-none text-[#211f1b] sm:text-5xl">Encontrá tu próximo look</h2>
-                <p class="mt-3 max-w-xl text-sm leading-relaxed text-[#716b61]">Elegí una colección para explorar sus prendas.</p>
-            </div>
+        <section class="mx-auto max-w-7xl px-2 pb-12 pt-24 sm:px-6 sm:pb-16 sm:pt-28 lg:px-8">
+            <header id="catalog-heading" class="mb-5 flex flex-col justify-between gap-3 border-b border-white/10 pb-4 sm:flex-row sm:items-center">
+                <div>
+                <p class="mb-1 text-[10px] font-normal tracking-normal text-[#716b61] sm:text-[11px]">Inicio <span class="px-1">/</span> Indumentaria</p>
+                <h2 class="text-xl font-medium uppercase tracking-wide text-[#211f1b] sm:text-2xl">Indumentaria</h2>
+                <p class="mt-1 max-w-xl text-xs leading-relaxed text-[#716b61]">Elegí una colección para explorar sus prendas.</p>
+                </div>
+            </header>
 
-            <div class="mb-8 flex flex-wrap items-center gap-8 border-y border-[#5b4c32]/15 py-3" role="tablist" aria-label="Secciones de indumentaria">
-                <button id="tab-hombre" class="catalog-tab text-lg" type="button" role="tab" aria-selected="true" aria-controls="panel-hombre" tabindex="0">Ropa de hombre<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg></button>
-                <button id="tab-mujer" class="catalog-tab text-lg" type="button" role="tab" aria-selected="false" aria-controls="panel-mujer" tabindex="-1">Ropa de mujer<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg></button>
+            <div id="indumentaria-category-toolbar" class="mb-8 flex flex-wrap items-center gap-2 py-3">
+                <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Secciones de indumentaria">
+                <button id="tab-hombre" class="catalog-tab text-sm" type="button" role="tab" aria-selected="true" aria-controls="panel-hombre" tabindex="0">Ropa de hombre<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg></button>
+                <button id="tab-mujer" class="catalog-tab text-sm" type="button" role="tab" aria-selected="false" aria-controls="panel-mujer" tabindex="-1">Ropa de mujer<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg></button>
+                </div>
+                <div id="indumentaria-category-controls" aria-hidden="true" class="ml-auto flex items-center gap-2 text-[10px] font-semibold tracking-wide text-[#211f1b]">
+                    <span class="flex h-9 items-center gap-5 border border-white/20 px-3">DESTACADO <svg viewBox="0 0 16 16" class="h-3 w-3" fill="none"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="flex h-9 items-center gap-4 border border-white/20 px-3">FILTRAR <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none"><path d="M2 4h12M4 8h8m-6 4h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+                </div>
             </div>
 
             <section id="panel-hombre" role="tabpanel" aria-labelledby="tab-hombre">
                 <h3 class="sr-only">Ropa de hombre</h3>
-                <div class="grid grid-cols-2 gap-5 p-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <div class="grid grid-cols-2 gap-2 p-1 sm:gap-5 sm:p-5 lg:grid-cols-3 xl:grid-cols-4">
 
                     <article class="tarjeta watch-card" 
                     data-id="indumentaria-hombre-abrigo" 
@@ -718,7 +718,7 @@
 
             <section id="panel-mujer" role="tabpanel" aria-labelledby="tab-mujer" hidden>
                 <h3 class="sr-only">Ropa de mujer</h3>
-                <div class="grid grid-cols-2 gap-5 p-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <div class="grid grid-cols-2 gap-2 p-1 sm:gap-5 sm:p-5 lg:grid-cols-3 xl:grid-cols-4">
 
                     <article class="tarjeta watch-card" 
                     data-id="indumentaria-mujer-vestido" 

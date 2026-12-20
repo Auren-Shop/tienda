@@ -50,46 +50,11 @@
         }
         h1, h2 { font-family: 'Cormorant Garamond', serif; }
         .search-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(244, 210, 31, .12); }
-        .watch-hero {
-            position: relative;
-            display: flex;
-            min-height: 12rem;
-            align-items: center;
-            justify-content: center;
-            isolation: isolate;
-            background: #11110f;
-        }
-        .watch-hero::before {
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            background: linear-gradient(90deg, rgba(12,12,12,.82), rgba(12,12,12,.58) 55%, rgba(12,12,12,.38)),
-                linear-gradient(0deg, rgba(12,12,12,.34), transparent 65%);
-            content: '';
-        }
-        .watch-hero video {
-            position: absolute;
-            inset: 0;
-            z-index: 0;
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-        }
-        .watch-hero-content {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            max-width: 42rem;
-            padding: 1.25rem 1.5rem;
-            text-align: center;
-        }
         .watch-product-image {
             display: block;
             width: 100%;
             height: auto;
-            aspect-ratio: 9 / 10;
+            aspect-ratio: 1 / 1;
             padding: 10px;
             object-fit: contain;
             object-position: center;
@@ -99,8 +64,7 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            border: 1px solid rgba(255,255,255,.1);
-            background: rgba(21,21,19,.82);
+            background: white;
             transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
             cursor: pointer;
         }
@@ -306,29 +270,42 @@
             --accent: #8a6f3e;
         }
         body {
-            background-color: #FFFFFF;
+            background-color: #fff;
             background-image: none;
             color: #211f1b;
         }
-        main [class~="text-[#fffaf1]"] { color: #211f1b !important; }
-        main [class~="text-[#aaa99f]"] { color: #716b61 !important; }
-        main [class~="text-[#f4d21f]"] { color: #8a6f3e !important; }
-        main [class~="border-white/10"] { border-color: rgba(91,76,51,.15) !important; }
+        #catalog-header-bar {
+            border-bottom: 1px solid rgba(91,76,51,.15) !important;
+            color: #211f1b;
+            background: rgba(255,255,255,.94) !important;
+            box-shadow: 0 8px 24px rgba(55,45,30,.06) !important;
+        }
+        #catalog-header-bar .site-brand,
+        #catalog-header-bar a[aria-label="Volver a la tienda"] {
+            color: #211f1b !important;
+        }
+        #catalog-header-bar a[aria-label="Carrito de compras"] {
+            border-color: rgba(91,76,51,.2) !important;
+            background: transparent !important;
+        }
+        #catalog-header-bar a[aria-label="Carrito de compras"] img { filter: brightness(0); }
+        #catalog-header-bar #agregar-carrito { color: #fffaf1; background: #111; }
+        main [class~="text-[#fffaf1]"] { color: var(--ivory) !important; }
+        main [class~="text-[#aaa99f]"] { color: var(--muted) !important; }
+        main [class~="text-[#f4d21f]"] { color: var(--accent) !important; }
+        main [class~="border-white/10"] { border-color: rgba(244,239,229,.12) !important; }
         .watch-card {
-            position: relative;
             width: 100%;
-            border-color: rgba(240, 232, 232, 0.14) !important;
-            border-radius: .9rem;
-            background: #fff !important;
-            box-shadow: 0 8px 24px rgba(55,45,30,.06);
+            max-width: 15rem;
+            justify-self: center;
         }
         .watch-card:hover {
-            border-color: rgba(138,111,62,.55) !important;
+            border-color: rgba(138,111,62,.55);
             box-shadow: 0 14px 34px rgba(55,45,30,.12);
         }
         .watch-product-image, .watch-image {
             background: linear-gradient(145deg, #e9e2d6, #f8f4ec 62%, #ded3c0);
-            border-color: rgba(255,255,255,.14);
+            border-color: rgba(91,76,51,.14);
             color: #716b61;
         }
         .watch-product-image {
@@ -338,18 +315,28 @@
             height: auto;
             aspect-ratio: 1 / 1;
             padding: 0;
+            object-fit: contain;
+        }
+        img[src="reloj-2-white.webp"].watch-product-image {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: 100%;
+            aspect-ratio: 1 / 1;
+            padding: 0;
             object-fit: cover;
+            object-position: center;
         }
         .watch-info {
             position: relative;
             width: 100%;
             min-height: 0;
             flex: none;
-            color: #000;
-            background: #fff;
+            color: #211f1b;
+            background: rgba(255,255,255,.88);
         }
-        .watch-name { color: #4a4741 !important; }
-        .watch-price { color: #000 !important; }
+        .watch-name { color: var(--ivory) !important; }
+        .watch-price { color: #725a32 !important; }
         .watch-card-action { color: #8a6f3e !important; }
         #modal {
             border-color: rgba(138,111,62,.28);
@@ -376,7 +363,7 @@
         }
         .quantity-control span { border-color: rgba(91,76,51,.16); color: #211f1b; }
         .modal-actions button { border-color: rgba(138,111,62,.55); border-radius: .5rem; }
-        .modal-actions button:first-child { color: #fffaf1; }
+        .modal-actions button:first-child { color: #fffaf1; background: var(--accent); }
         .modal-actions button:first-child:hover { background: #725a32; }
         .modal-actions button:last-child { color: #211f1b; }
         .modal-actions button:last-child:hover { color: #211f1b; background: #e9e2d6; }
@@ -405,62 +392,50 @@
         @media (max-width: 640px) {
             .catalog-brand-title { font-size: 1.7rem; }
         }
-        #catalog-header-bar {
-            background-color: #fff;
-            transition: background-color 220ms ease, backdrop-filter 220ms ease;
-        }
-        #catalog-header-bar.is-scrolled {
-            background-color: rgba(255, 255, 255, .94);
-            backdrop-filter: blur(4px);
-        }
         @media (prefers-reduced-motion: reduce) {
             .watch-card { transition: none; }
             .watch-card:hover { transform: none; }
             #catalog-header-bar { transition: none; }
         }
     </style>
-    <link rel="stylesheet" href="categoria-cristal.css">
     <title>Compras | Tienda</title>
 </head>
-<body class="antialiased">
+<body class="antialiased compras-page">
     <header class="border-b border-[#5b4c32]/15 bg-[#e9e2d6]">
-        <div id="catalog-header-bar" class="fixed top-0 left-0 z-50 w-full mx-auto flex flex-wrap items-center justify-between gap-5 px-4 py-4 sm:px-6 lg:px-8">
-            <a href="index.html" class="catalog-brand" aria-label="Auren, colección de relojes">
-                <span class="catalog-brand-kicker">Colección Auren</span>
-                <span class="catalog-brand-title">Relojes<span>.</span></span>
+        <div id="catalog-header-bar" class="fixed !left-0 !top-0 z-50 !m-0 flex !w-full flex-nowrap items-center justify-between gap-4 !translate-x-0 !rounded-none !border-0 !border-b !border-white/15 bg-black !px-4 !py-3 !shadow-[0_14px_40px_rgba(0,0,0,0.3)] !backdrop-blur-2xl [&.is-scrolled]:!bg-[rgba(13,13,13,0.9)] sm:!px-6">
+            <a href="#" class="site-brand flex gap-2 text-sm tracking-tight text-brand-300 xl:ml-[70px]" aria-label="Auren Shop, inicio">
+                <span class="border-r border-slate-500 pr-2">AUREN</span>
+                <span class="">SHOP</span>
             </a>
+            <nav class="flex items-center gap-3 sm:ml-[50px] sm:gap-4" aria-label="Navegación principal">
+                <a href="index.html" class="text-xs bg-slate-700 p-2 text-white sm:text-sm">Home</a>
+            </nav>
             <div class="ml-auto flex items-center gap-3">
-                <a href="carrito.html" aria-label="Carrito de compras" class="relative rounded-full p-2.5 transition-colors hover:border-[#8a6f3e] hover:bg-white/70">
-                    <img src="icon-carrito.png" class="h-6 w-6" alt="">
-                    <span id="agregar-carrito" class="absolute -right-1 -top-1 min-w-5 rounded-full px-1 text-center text-[10px] font-bold leading-5 text-black" aria-live="polite">0</span>
+                <a href="carrito.html" aria-label="Carrito de compras" class="relative flex h-11 w-11 items-center justify-center !rounded-xl !border-white/15 p-2.5 transition-colors hover:!border-[#c7ad73] hover:!bg-white/10">
+                    <img src="bolsa-compra.png" class="h-5 w-5 invert" alt="">
+                    <span id="agregar-carrito" class="absolute -right-1 -top-1 min-w-5 rounded-full px-1 text-center text-[10px] font-bold leading-5 text-white" aria-live="polite">0</span>
                 </a>
-                <a href="index.html" aria-label="Volver a la tienda" title="Volver a la tienda" class="hidden h-11 w-fit cursor-pointer items-center justify-center border-b border-black shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a6f3e] sm:inline-flex">
+                <a href="index.html" aria-label="Volver a la tienda" title="Volver a la tienda" class="hidden h-11 w-fit cursor-pointer items-center justify-center !rounded-xl !border-white/15 !bg-white/5 !px-4 !text-sm !text-white !shadow-none transition-colors hover:!bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a6f3e] sm:inline-flex">
                     Volver al inicio.
                 </a>
-            </div>
-        </div>
-        <div class="w-full">
-            <div class="watch-hero w-full overflow-hidden">
-                <video autoplay muted loop playsinline aria-hidden="true">
-                    <source src="video-portada.mp4" type="video/mp4">
-                </video>
-                <div class="watch-hero-content">
-                    <img src="marca-auren.png" class="mx-auto mb-2 block h-28 w-full max-w-80 object-contain mix-blend-screen sm:h-36" alt="Marca Auren">
-                    <p class="mb-2 text-xs font-bold uppercase tracking-[.25em] text-[#d5c5a8]">Colección seleccionada</p>
-                    <h1 class="text-4xl font-bold leading-none text-[#fffaf1] sm:text-6xl">Encontrá tu estilo</h1>
-                </div>
             </div>
         </div>
     </header>
 
     <main>
-        <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-            <div class="mb-10 border-b border-white/10 border-t border-white/10 pb-6 pt-6">
-                <p class="mb-3 text-xs font-bold uppercase tracking-[.25em] text-[#f4d21f]">Colección de relojes</p>
-                <p class="mt-3 max-w-xl text-lg leading-relaxed text-[#aaa99f]">Diseños seleccionados para acompañar cada momento.</p>
-            </div>
+        <section class="mx-auto max-w-7xl px-2 pb-12 pt-24 sm:px-6 sm:pb-16 sm:pt-28 lg:px-8">
+            <header id="watch-hero" class="watch-hero mb-5 flex min-h-0 flex-col items-start justify-between gap-3 border-b border-white/10 bg-transparent px-0 py-3 sm:flex-row sm:items-end sm:py-4">
+                <div>
+                    <p class="mb-1 text-[12px] font-normal tracking-normal text-[#aaa99f] sm:text-[13px]">Inicio <span class="px-1 text-[#aaa99f]">/</span> Relojes <span class="px-1 text-[#aaa99f]">/</span> Exclusivos</p>
+                    <p class="text-xl font-medium uppercase tracking-wide sm:text-2xl">Relojes</p>
+                </div>
+                <div aria-hidden="true" class="flex items-center gap-2 text-[10px] font-semibold tracking-wide">
+                    <span class="flex h-9 items-center gap-5 border border-white/20 px-3">DESTACADO <svg viewBox="0 0 16 16" class="h-3 w-3" fill="none"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="flex h-9 items-center gap-4 border border-white/20 px-3">FILTRAR <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none"><path d="M2 4h12M4 8h8m-6 4h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+                </div>
+            </header>
 
-            <div class="grid grid-cols-2 gap-5 p-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mt-[100px]">
+            <div class="grid grid-cols-2 gap-2 p-1 sm:gap-5 sm:p-5 lg:grid-cols-3 xl:grid-cols-4">
 
                 <article class="tarjeta watch-card"
                 data-imagen="reloj-foto-1.png"
@@ -531,7 +506,7 @@
                 data-marca="AUREN"
                 data-detalles="Su pantalla digital azul y su correa metálica negra crean un diseño moderno y llamativo, ideal para darle un toque distintivo a tu estilo.">
 
-                    <img src="reloj-azul.png" alt="Reloj digital azul con correa metálica negra" class="watch-product-image">
+                    <img src="reloj-2-white.webp" alt="Reloj digital azul con correa metálica negra" class="watch-product-image">
                     <div class="watch-info"><p class="watch-name">Reloj digital azul</p><p class="watch-price text-base">$39,920</p></div>
                 </article>
 

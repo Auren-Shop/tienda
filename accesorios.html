@@ -91,9 +91,7 @@
             flex-direction: column;
             width: 100%;
             overflow: hidden;
-            border: 1px solid rgba(91,76,51,.15);
             background: #fffaf1;
-            box-shadow: 0 8px 24px rgba(55,45,30,.06);
             cursor: pointer;
             transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
         }
@@ -337,62 +335,104 @@
             #catalog-header-bar { transition: none; }
         }
     </style>
-    <link rel="stylesheet" href="categoria-cristal.css">
+    <style>
+        main [role="tablist"] {
+            width: fit-content;
+            max-width: 80rem;
+            justify-content: flex-start;
+            gap: .5rem;
+            padding: .75rem .5rem 0;
+            border: 0 !important;
+            border-radius: 0;
+            background: transparent;
+        }
+        #accessory-category-toolbar,
+        #accessory-category-toolbar [role="tablist"] {
+            background: transparent !important;
+            box-shadow: none !important;
+        }
+        #tab-collares,
+        #tab-aros,
+        #tab-anillos {
+            flex: 0 0 auto;
+            justify-content: flex-start;
+            border-radius: .35rem;
+        }
+        #panel-collares,
+        #panel-aros,
+        #panel-anillos {
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+        }
+        @media (max-width: 639px) {
+            #accessory-category-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: .5rem;
+            }
+            #accessory-category-toolbar [role="tablist"] {
+                width: 100%;
+                justify-content: space-between;
+                padding: .25rem 0 0;
+            }
+            #accessory-category-controls {
+                width: 100%;
+                justify-content: space-between;
+                margin-left: 0;
+            }
+        }
+    </style>
     <title>Joyas y Bijouterie | Auren</title>
 </head>
 <body class="antialiased">
     <header class="border-b border-[#5b4c32]/15 bg-[#e9e2d6]">
         <div id="catalog-header-bar" class="fixed top-0 left-0 z-50 w-full mx-auto flex flex-wrap items-center justify-between gap-5 px-4 py-4 sm:px-6 lg:px-8">
-            <a href="index.html" class="catalog-brand" aria-label="Auren, colección de bijouterie">
-                <span class="catalog-brand-kicker">Colección Auren</span>
-                <span class="catalog-brand-title">Bijouterie<span>.</span></span>
+            <a href="#" class="site-brand flex gap-2 text-sm tracking-tight !text-[#211f1b] xl:ml-[70px]" aria-label="Auren Shop, inicio">
+                <span class="border-r border-slate-500 pr-2">AUREN</span>
+                <span class="">SHOP</span>
             </a>
+            <nav class="flex items-center gap-3 sm:ml-[50px] sm:gap-4" aria-label="Navegación principal">
+                <a href="index.html" class="text-xs bg-slate-700 p-2 text-white sm:text-sm">Home</a>
+            </nav>
             <div class="ml-auto flex items-center gap-8">
-                <a href="carrito.html" aria-label="Carrito de compras" class="relative rounded-full p-2.5 transition-colors hover:border-[#8a6f3e] hover:bg-white/70">
-                    <img src="icon-carrito.png" class="h-6 w-6" alt="">
+                <a href="carrito.html" aria-label="Carrito de compras" class="relative rounded-full p-2.5 transition-colors">
+                    <img src="bolsa-compra.png" class="h-6 w-6" alt="">
                     <span id="agregar-carrito" class="absolute -right-1 -top-1 min-w-5 rounded-full px-1 text-center text-[10px] font-bold leading-5 text-black" aria-live="polite">0</span>
                 </a>
-                <a href="index.html" aria-label="Volver a la tienda" title="Volver a la tienda" class="hidden h-11 w-fit cursor-pointer items-center justify-center border-b border-black shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a6f3e] sm:inline-flex">
+                <a href="index.html" aria-label="Volver a la tienda" title="Volver a la tienda" class="hidden h-11 w-fit cursor-pointer items-center justify-center !rounded-xl !border-white/15 !bg-white/5 !px-4 !text-sm !text-[#211f1b] !shadow-none transition-colors hover:!bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a6f3e] sm:inline-flex">
                     Volver al inicio.
                 </a>
             </div>
         </div>
-        <section class="catalog-hero">
-            <video autoplay muted loop playsinline aria-hidden="true">
-                <source src="joy.mp4" type="video/mp4">
-            </video>
-            <div class="catalog-hero-content">
-                <img src="marca-auren.png" class="mx-auto mb-2 block h-28 w-full max-w-80 object-contain mix-blend-screen sm:h-36" alt="Marca Auren">
-                <p class="mb-2 text-xs font-bold uppercase tracking-[.25em] text-[#d5c5a8]">Colección seleccionada</p>
-                <h1 class="text-4xl font-bold leading-none text-[#fffaf1] sm:text-6xl">Elegancia que te acompaña</h1>
-            </div>
-        </section>
+        
     </header>
 
     <main>
-
-        <div class="mx-auto mb-8 mt-10 max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="">
-                <h2 class="flex items-center gap-2 text-2xl font-semibold text-[#211f1b] sm:text-3xl">
-                    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="h-5 w-5 text-[#8a6f3e]">
-                        <path d="M6 3.5h8L18 8l-8 9-8-9 4-4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-                        <path d="M2 8h16M6 3.5 4 8l6 9 6-9-2-4.5M7 8l3 9 3-9" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-                    </svg>
+        <div class="mx-auto mb-5 mt-[150px] flex max-w-7xl flex-col justify-between gap-3 px-4 sm:flex-row sm:items-end sm:px-6 lg:px-8">
+            <div class="min-w-0">
+                <p class="mb-1 text-[10px] text-[#716b61] sm:text-[11px]">Inicio <span class="px-1">/</span> Accesorios <span class="px-1">/</span> Bijouterie</p>
+                <h2 class="flex items-center gap-2 text-xl font-medium text-[#211f1b] sm:text-2xl">
                     Detalles que hablan de vos
                 </h2>
-                <p class="mt-2 max-w-xl text-sm leading-relaxed text-[#716b61]">Collares, aros y anillos para darle tu sello a cada look.</p>
+                <p class="mt-1 max-w-xl text-xs leading-relaxed text-[#716b61]">Collares, aros y anillos para darle tu sello a cada look.</p>
             </div>
         </div>
 
-        <div class="mx-auto mb-8 flex w-full max-w-7xl flex-wrap gap-4 px-4 sm:px-6 lg:px-8 border-b border-[#5b4c32]/40 border-t border-[#5b4c32]/40 pb-6 pt-6" role="tablist" aria-label="Categorías de accesorios">
-            <button id="tab-collares" class="catalog-tab text-lg" type="button" role="tab" aria-selected="true" aria-controls="panel-collares" tabindex="0">Collares<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg></button>
-            <button id="tab-aros" class="catalog-tab text-lg" type="button" role="tab" aria-selected="false" aria-controls="panel-aros" tabindex="-1">Aros<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg></button>
-            <button id="tab-anillos" class="catalog-tab text-lg" type="button" role="tab" aria-selected="false" aria-controls="panel-anillos" tabindex="-1">Anillos<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg></button>
+        <div id="accessory-category-toolbar" class="mx-auto mt-4 mb-4 flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 bg-transparent px-3 py-0 shadow-none sm:px-11 lg:px-[3.25rem]">
+            <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Categorías de accesorios">
+                <button id="tab-collares" class="catalog-tab text-sm" type="button" role="tab" aria-selected="true" aria-controls="panel-collares" tabindex="0">Collares<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg></button>
+                <button id="tab-aros" class="catalog-tab text-sm" type="button" role="tab" aria-selected="false" aria-controls="panel-aros" tabindex="-1">Aros<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg></button>
+                <button id="tab-anillos" class="catalog-tab text-sm" type="button" role="tab" aria-selected="false" aria-controls="panel-anillos" tabindex="-1">Anillos<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg></button>
+            </div>
+            <div id="accessory-category-controls" aria-hidden="true" class="ml-auto flex items-center gap-2 text-[10px] font-semibold tracking-wide text-[#211f1b]">
+                <span class="flex h-9 items-center gap-5 border border-white/20 px-3">DESTACADO <svg viewBox="0 0 16 16" class="h-3 w-3" fill="none"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="flex h-9 items-center gap-4 border border-white/20 px-3">FILTRAR <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none"><path d="M2 4h12M4 8h8m-6 4h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+            </div>
         </div>
 
-        <section id="panel-collares" role="tabpanel" aria-labelledby="tab-collares" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <section id="panel-collares" role="tabpanel" aria-labelledby="tab-collares" class="mx-auto max-w-7xl px-2 py-12 sm:px-6 sm:py-16 lg:px-8">
 
-            <div class="grid grid-cols-2 gap-5 p-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">                
+            <div class="grid grid-cols-2 gap-2 p-1 sm:gap-5 sm:p-5 lg:grid-cols-3 xl:grid-cols-4">                
 
                 <article class="tarjeta watch-card" 
                 data-id="bijouterie-accesorio-especial" 
@@ -644,9 +684,9 @@
             </div>
         </section>
 
-        <section id="panel-aros" role="tabpanel" aria-labelledby="tab-aros" hidden class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <section id="panel-aros" role="tabpanel" aria-labelledby="tab-aros" hidden class="mx-auto max-w-7xl px-2 py-12 sm:px-6 sm:py-16 lg:px-8">
 
-            <div class="grid grid-cols-2 gap-5 p-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div class="grid grid-cols-2 gap-2 p-1 sm:gap-5 sm:p-5 lg:grid-cols-3 xl:grid-cols-4">
 
                 <article class="tarjeta watch-card" 
                 data-id="bijouterie-joya-plateada" 
@@ -886,8 +926,8 @@
 
         </section>
 
-        <section id="panel-anillos" role="tabpanel" aria-labelledby="tab-anillos" hidden class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-            <div class="grid grid-cols-2 gap-5 p-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <section id="panel-anillos" role="tabpanel" aria-labelledby="tab-anillos" hidden class="mx-auto max-w-7xl px-2 py-12 sm:px-6 sm:py-16 lg:px-8">
+            <div class="grid grid-cols-2 gap-2 p-1 sm:gap-5 sm:p-5 lg:grid-cols-3 xl:grid-cols-4">
 
                 <article class="tarjeta watch-card" 
                 data-id="bijouterie-accesorio-especial" 

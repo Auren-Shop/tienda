@@ -62,8 +62,8 @@ body > header:not(.category-page-header) {
     background: rgba(199,173,115,.12);
 }
 
-#catalog-header-bar,
-#catalog-header-bar.is-scrolled {
+body:not(.compras-page) #catalog-header-bar,
+body:not(.compras-page) #catalog-header-bar.is-scrolled {
     top: .75rem;
     left: 50%;
     width: min(calc(100% - 2rem), 85rem);
@@ -91,25 +91,25 @@ body > header:not(.category-page-header) {
     color: var(--category-gold);
 }
 
-#catalog-header-bar a[aria-label="Carrito de compras"] {
+body:not(.compras-page) #catalog-header-bar a[aria-label="Carrito de compras"] {
     border: 1px solid rgba(244,239,229,.16);
     color: var(--category-ivory);
     background: rgba(255,255,255,.06);
 }
 
-#catalog-header-bar a[aria-label="Carrito de compras"] img,
+body:not(.compras-page) #catalog-header-bar a[aria-label="Carrito de compras"] img,
 .category-page-header a[aria-label="Carrito de compras"] img {
     filter: brightness(0) invert(1);
 }
 
-#catalog-header-bar #agregar-carrito,
+body:not(.compras-page) #catalog-header-bar #agregar-carrito,
 .category-page-header #agregar-carrito {
     border: 1px solid rgba(244,239,229,.2);
     color: #111 !important;
     background: var(--category-gold);
 }
 
-#catalog-header-bar a[aria-label="Volver a la tienda"] {
+body:not(.compras-page) #catalog-header-bar a[aria-label="Volver a la tienda"] {
     border: 1px solid rgba(244,239,229,.18);
     border-radius: 9999px;
     color: var(--category-ivory);
@@ -117,42 +117,36 @@ body > header:not(.category-page-header) {
     box-shadow: none;
 }
 
-#catalog-header-bar a[aria-label="Volver a la tienda"]:hover,
-#catalog-header-bar a[aria-label="Carrito de compras"]:hover {
+body:not(.compras-page) #catalog-header-bar a[aria-label="Volver a la tienda"]:hover,
+body:not(.compras-page) #catalog-header-bar a[aria-label="Carrito de compras"]:hover {
     border-color: rgba(199,173,115,.48);
     color: #e4c77e;
     background: rgba(199,173,115,.12);
 }
 
-.catalog-hero,
-.watch-hero {
-    min-height: clamp(23rem, 42vw, 39rem);
+.catalog-hero {
+    height: 300px;
     background: #111;
 }
 
-.catalog-hero::before,
-.watch-hero::before {
+.catalog-hero::before {
     background: linear-gradient(90deg, rgba(8,8,8,.82), rgba(8,8,8,.38)),
         linear-gradient(0deg, rgba(8,8,8,.64), transparent 72%);
 }
 
-.catalog-hero video,
-.watch-hero video {
+.catalog-hero video {
     filter: saturate(.78) contrast(1.04);
 }
 
-.catalog-hero-content img,
-.watch-hero-content img {
+.catalog-hero-content img {
     filter: drop-shadow(0 8px 24px rgba(0,0,0,.36));
 }
 
-.catalog-hero h1,
-.watch-hero h1 {
+.catalog-hero h1 {
     color: var(--category-ivory) !important;
 }
 
-.catalog-hero p,
-.watch-hero p {
+.catalog-hero p {
     color: var(--category-gold) !important;
 }
 
@@ -236,7 +230,6 @@ main [role="tablist"] {
 
 .watch-card,
 article.tarjeta.watch-card {
-    border: 1px solid rgba(244,239,229,.12) !important;
     background: linear-gradient(155deg, rgba(255,255,255,.055), rgba(255,255,255,.018)) !important;
     box-shadow: 0 14px 36px rgba(0,0,0,.2);
     backdrop-filter: blur(12px);
@@ -405,21 +398,19 @@ footer a:hover {
         border-radius: 1rem;
     }
 
-    #catalog-header-bar,
-    #catalog-header-bar.is-scrolled {
+    body:not(.compras-page) #catalog-header-bar,
+    body:not(.compras-page) #catalog-header-bar.is-scrolled {
         top: .5rem;
         width: calc(100% - 1rem);
         padding: .55rem .8rem;
         border-radius: 1rem;
     }
 
-    .catalog-hero,
-    .watch-hero {
+    .catalog-hero {
         min-height: 20rem;
     }
 
-    .catalog-hero-content,
-    .watch-hero-content {
+    .catalog-hero-content {
         padding: 3rem 1rem 2rem;
     }
 

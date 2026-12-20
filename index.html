@@ -353,7 +353,28 @@
         .site-brand {
             color: var(--accent) !important;
             text-transform: uppercase;
-            letter-spacing: .18em;
+            letter-spacing: .12em;
+            align-items: center;
+            gap: .55rem;
+            white-space: nowrap;
+            transition: color .25s ease, opacity .25s ease;
+        }
+        .site-brand > span:first-child {
+            padding: .35rem .65rem .35rem 0;
+            border-right: 1px solid currentColor;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 1.18rem;
+            font-weight: 500;
+            letter-spacing: .28em;
+            line-height: 1;
+        }
+        .site-brand > span:last-child {
+            margin: 0;
+            padding: 0;
+            font-size: .62rem;
+            font-weight: 600;
+            letter-spacing: .3em;
+            line-height: 1;
         }
         .text-brand-300 { color: var(--accent) !important; }
         .bg-brand-500 { background-color: var(--accent) !important; }
@@ -854,14 +875,6 @@
             width: var(--menu-icon-width);
             height: var(--menu-icon-height);
         }
-        #menu-btn .menu-lines img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            border: 0;
-            background: transparent;
-            object-fit: var(--menu-icon-fit);
-        }
         #menu-btn .menu-line {
             position: absolute;
             left: 0;
@@ -1207,14 +1220,13 @@
         .site-brand img {
             transition: filter .25s ease;
         }
-        .mobile-search-toggle { display: none; }
         .delivery-band {
             width: 100%;
             min-height: 3rem;
             display: flex;
             align-items: center;
-            background: linear-gradient(100deg, #111 0%, #24211b 50%, #111 100%);
-            border-bottom: 1px solid rgba(215,188,122,.22);
+            background: linear-gradient(100deg, #111 0%, #080808 50%, #111 100%);
+            border-bottom: 1px solid rgba(215, 122, 122, 0.22);
         }
         .delivery-strip {
             width: 100%;
@@ -1238,10 +1250,7 @@
             align-items: center;
             justify-content: center;
             justify-self: center;
-            border: 1px solid rgba(215,188,122,.4);
-            border-radius: 999px;
             color: #ead9aa;
-            background: rgba(255,255,255,.06);
             font-size: .8rem;
             line-height: 1;
             cursor: pointer;
@@ -1355,6 +1364,7 @@
                 align-items: center;
                 gap: .3rem;
                 max-width: 9rem;
+                margin-left: 0;
                 transform: translate(-50%, -50%);
                 white-space: nowrap;
             }
@@ -1381,6 +1391,7 @@
                 justify-self: end;
                 flex-direction: row-reverse;
                 gap: .25rem;
+                margin-right: 0;
             }
             .site-header .header-top a[aria-label="Favoritos"] {
                 position: absolute;
@@ -1458,9 +1469,6 @@
             }
             .site-header .header-brand-controls .site-brand img {
                 filter: invert(1) !important;
-            }
-            .site-header .header-brand-controls #menu-btn img {
-                filter: brightness(0);
             }
             .site-header .header-top a[aria-label="Favoritos"] img,
             .site-header .header-top a[aria-label="Carrito de compras"] img {
@@ -1992,7 +2000,6 @@
             .site-header .header-brand-controls .site-brand img {
                 filter: none !important;
             }
-            .site-header .header-brand-controls #menu-btn img,
             .site-header .header-top a[aria-label="Favoritos"] img,
             .site-header .header-top a[aria-label="Carrito de compras"] img,
             .site-header .header-top .mobile-search-toggle img {
@@ -2173,18 +2180,23 @@
 </head>
 
 <body class="font-sans bg-slate-950 text-slate-200 antialiased selection:bg-brand-500/30">
+
     <!---------ENCABEZADO DE LA PAGINA WEB-->
     <header class="site-header sticky top-0 z-50 border-b border-[rgba(243,238,228,0.14)] shadow-[0_4px_24px_rgba(33,31,27,0.16)] backdrop-blur-xl">
         
         <div class="delivery-band">
             <div class="delivery-strip flex items-center py-2 text-center text-[10px] text-white">
                 <div class="delivery-track">
-                    <button class="delivery-arrow" id="delivery-prev" type="button" aria-label="Mensaje anterior">&lt;</button>
+                    <button class="delivery-arrow" id="delivery-prev" type="button" aria-label="Mensaje anterior">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </button>
                     <span class="delivery-item">
                         <img src="entrega.png" class="h-5 w-5 invert" alt="">
                         <span id="delivery-message">Envíos sin costo</span>
                     </span>
-                    <button class="delivery-arrow" id="delivery-next" type="button" aria-label="Mensaje siguiente">&gt;</button>
+                    <button class="delivery-arrow" id="delivery-next" type="button" aria-label="Mensaje siguiente">
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
                 </div>
             </div>
         </div>
@@ -2192,12 +2204,14 @@
             <div class="header-brand-controls">
                 <button id="menu-btn" aria-label="Abrir menú" aria-controls="mobile-menu" aria-expanded="false">
                     <span class="menu-lines" aria-hidden="true">
-                        <img class="w-5 h-5" src="menus-icon.png" alt="">
+                        <span class="menu-line"></span>
+                        <span class="menu-line"></span>
+                        <span class="menu-line"></span>
                     </span>
                 </button>
-                <a href="#" class="site-brand flex text-xl tracking-tight text-brand-300">
-                    <span class="text-lg py-2 border-r border-brand-500 pr-2 tracking-[20px]">AUREN</span>
-                    <span class="text-sm ml-2 py-4">SHOP</span>
+                <a href="#" class="site-brand flex text-xl tracking-tight text-brand-300 xl:ml-[70px]" aria-label="Auren Shop, inicio">
+                    <span>AUREN</span>
+                    <span>SHOP</span>
                 </a>
             </div>
 
@@ -2218,25 +2232,26 @@
                 </nav>
             </div>
 
-            <div id="header-search-dropdown" class="header-search relative mx-auto w-full max-w-[24rem] text-black" role="search">
+            <div id="header-search-dropdown" class="header-search relative mx-auto hidden w-full max-w-[24rem] text-black xl:absolute xl:left-0 xl:right-0 xl:top-full xl:z-[65] xl:mx-0 xl:w-full xl:max-w-none xl:rounded-none xl:border-0 xl:border-t xl:border-[rgba(244,239,229,0.12)] xl:bg-[rgba(10,10,10,0.97)] xl:px-4 xl:py-3 xl:shadow-[0_14px_30px_rgba(0,0,0,0.22)] xl:backdrop-blur-lg xl:[.mobile-search-open_&]:block" role="search">
                 <label class="sr-only" for="product-search">Buscar productos</label>
                 <input id="product-search" type="search" aria-controls="resultados-busqueda" aria-expanded="false" autocomplete="off" placeholder="Buscar productos..." class="w-full rounded-full border border-white py-2 pl-4 pr-11 text-sm text-white placeholder:text-slate-500">
-                <img src="lupa.png" alt="" class="pointer-events-none absolute right-3 top-1/2 h-7 w-7 -translate-y-1/2 object-contain opacity-60">
+                <img src="lupa.png" alt="" class="pointer-events-none absolute right-3 top-1/2 h-7 w-7 -translate-y-1/2 object-contain opacity-60 xl:hidden">
                 <ul id="resultados-busqueda" role="listbox" aria-label="Resultados de búsqueda" hidden></ul>
             </div>
 
-            <div class="flex shrink-0 items-center gap-1 justify-self-end sm:gap-3">
-                <a href="favoritos.html" aria-label="Favoritos" class="flex items-center gap-2 rounded-full p-2 transition-colors hover:border-white hover:bg-brand-500/10 sm:p-2.5">
-                    <img src="me-gusta.png" class="h-5 w-5 invert" alt="Favoritos">
+            <div class="flex shrink-0 items-center gap-1 justify-self-end sm:gap-3 xl:mr-[70px]">
+
+                <button id="mobile-search-toggle" type="button" class="mobile-search-toggle h-6 w-6 items-center justify-center border-0 bg-transparent p-0 hover:border-0 hover:bg-transparent xl:inline-flex" aria-label="Abrir búsqueda" aria-controls="header-search-dropdown" aria-expanded="false">
+                    <img class="invert" src="lupa.png" alt="">
+                </button>
+                <a href="favoritos.html" aria-label="Favoritos" class="hidden items-center gap-2 rounded-full p-2 transition-colors hover:border-white hover:bg-brand-500/10 sm:p-2.5 xl:flex">
+                    <img src="me-gusta.png" class="h-4 w-4 invert" alt="Favoritos">
                     <span id="cantidad-favoritos" class="hidden min-w-3 border-l border-white pl-2 text-[13px] font-bold tabular-nums text-[#d5c5a8] sm:inline">0</span>
                 </a>
                 <a href="carrito.html" aria-label="Carrito de compras" class="flex items-center gap-2 rounded-full p-2 transition-colors hover:border-white hover:bg-brand-500/10 sm:p-2.5">
-                    <img src="bolsa-compra.png" class="h-5 w-5 invert opacity-80" alt="Carrito">
+                    <img src="bolsa-compra.png" class="h-4 w-5 invert opacity-80" alt="Carrito">
                     <span id="agregar-carrito" class="hidden min-w-3 border-l border-white pl-2 text-[13px] font-bold tabular-nums text-[#d5c5a8] sm:inline">0</span>
                 </a>
-                <button id="mobile-search-toggle" type="button" class="mobile-search-toggle" aria-label="Abrir búsqueda" aria-controls="header-search-dropdown" aria-expanded="false">
-                    <img class="invert" src="lupa.png" alt="">
-                </button>
             </div>
         </div>
 
@@ -3175,9 +3190,12 @@
         });
 
 
-        
+    </script>
 
+    <script src="https://unpkg.com/lucide@latest"></script>
 
+    <script>
+    lucide.createIcons();
     </script>
 </body>
 </html>
