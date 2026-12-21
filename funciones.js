@@ -2,6 +2,10 @@
 
 const tarjetas = document.querySelectorAll('.tarjeta')
 const modal = document.getElementById('modal')
+const productPage = document.getElementById('product-page')
+const catalogMain = document.querySelector('main')
+const catalogFooter = document.querySelector('footer')
+const catalogHeader = document.querySelector('header')
 const pista = document.getElementById('modal-carousel-track')
 const puntos = document.getElementById('carousel-dots')
 const anterior = document.querySelector('.carousel-control.anterior')
@@ -105,13 +109,29 @@ const abrirDetalles = (tarjeta) => {
     marca.textContent = tarjeta.dataset.marca
     detalles.textContent = tarjeta.dataset.detalles
     actualizarEstadoAgregar()
-    modal.showModal()
+    if (productPage) {
+        productPage.hidden = false
+        catalogMain.hidden = true
+        catalogFooter.hidden = true
+        catalogHeader.hidden = true
+        window.scrollTo(0, 0)
+    } else {
+        modal.showModal()
+    }
 }
+
+document.getElementById('product-page-back')?.addEventListener('click', () => {
+    productPage.hidden = true
+    catalogMain.hidden = false
+    catalogFooter.hidden = false
+    catalogHeader.hidden = false
+})
 
 tarjetas.forEach(tarjeta => {
     tarjeta.tabIndex = 0
     tarjeta.setAttribute('role', 'button')
-    tarjeta.setAttribute('aria-haspopup', 'dialog')
+    if (productPage) tarjeta.removeAttribute('aria-haspopup')
+    else tarjeta.setAttribute('aria-haspopup', 'dialog')
     tarjeta.setAttribute('aria-label', `Ver detalles de ${tarjeta.dataset.titulo}`)
     tarjeta.addEventListener('click', () => abrirDetalles(tarjeta))
     tarjeta.addEventListener('keydown', event => {

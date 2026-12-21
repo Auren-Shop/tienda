@@ -106,23 +106,23 @@
         }
         .watch-card:hover .watch-card-action::after { transform: translateX(4px); }
 
-        #modal::backdrop {
-            background: rgba(0, 0, 0, 0.78);
-            backdrop-filter: blur(8px);
-        }
-        #modal {
-            width: min(92vw, 860px);
-            height: min(88vh, 720px);
-            max-height: calc(100vh - 1.5rem);
-            margin: auto;
-            padding: 0;
-            overflow: hidden;
-            border: 1px solid rgba(244, 210, 31, .32);
-            border-radius: 0;
-            color: var(--ivory);
-            background: #151513;
-            box-shadow: 0 24px 90px rgba(0, 0, 0, .65), 0 0 45px rgba(244, 210, 31, .08);
-        }
+        #product-page[hidden] { display: none; }
+        #product-page { min-height: 100vh; background: #fff; color: #111; }
+        .product-page-back { display: inline-flex; align-items: center; gap: .5rem; padding: .85rem 1rem; border: 0; background: transparent; color: #222; font-size: .8rem; cursor: pointer; }
+        .product-page-back::before { content: '←'; font-size: 1.2rem; }
+        #product-page .modal-layout { display: grid; width: min(100%, 78rem); min-height: calc(100vh - 3rem); height: auto; margin: 0 auto; grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr); }
+        #product-page .modal-visual { min-height: 34rem; padding: 0; background: #eee; }
+        #product-page .modal-carousel { min-height: 0; border: 0; background: #eee; }
+        #product-page .modal-carousel img { object-fit: cover; }
+        #product-page .modal-copy { overflow: visible; padding: clamp(1.5rem, 4vw, 4rem); background: #fff; }
+        #product-page .modal-copy h2 { color: #111; font-family: Montserrat, sans-serif; font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 500; line-height: 1.2; }
+        #product-page .modal-label { color: #777; letter-spacing: .05em; }
+        #product-page .modal-price { color: #111; }
+        #product-page .modal-meta { border-color: #ddd; }
+        #product-page .modal-meta span, #product-page .modal-description { color: #555; }
+        #product-page .modal-actions { margin-top: 1.5rem; }
+        #product-page .modal-actions button:first-child { border-color: #1c1c1c; border-radius: 0; color: #fff; background: #1c1c1c; }
+        #product-page .quantity-control { max-width: 20rem; }
         .modal-layout { display: grid; grid-template-columns: minmax(340px, 1.05fr) minmax(280px, .95fr); }
         .modal-visual {
             display: flex;
@@ -148,8 +148,9 @@
             display: block;
             flex: 0 0 100%;
             width: 100%;
-            height: 390px;
-            padding: 1rem;
+            height: 100%;
+            min-height: 230px;
+            padding: 0;
             object-fit: contain;
         }
         .carousel-control {
@@ -201,7 +202,6 @@
             width: 100%;
             margin-top: .75rem;
             padding: .4rem;
-            border: 1px solid rgba(255,255,255,.12);
             background: rgba(11,11,10,.42);
         }
         .quantity-control h2 {
@@ -250,16 +250,14 @@
         .modal-actions button { flex: 1; padding: .65rem .8rem; border: 1px solid rgba(244,210,31,.55); font-size: .65rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; transition: background .2s ease, color .2s ease; }
         .modal-actions button:first-child { color: var(--ink); background: var(--accent); }
         .modal-actions button:first-child:hover { background: #fff06b; }
-        .modal-actions button:last-child { color: var(--ivory); }
-        .modal-actions button:last-child:hover { color: var(--ink); background: var(--ivory); }
         @media (max-width: 640px) {
-            #modal { height: auto; }
-            .modal-layout { grid-template-columns: 1fr; }
-            .modal-visual { padding: .75rem; }
-            .modal-carousel { min-height: 230px; }
-            .modal-visual img { max-height: 230px; }
-            .modal-copy { padding: 1rem; }
-            .modal-copy h2 { font-size: 2rem; }
+            #product-page .product-page-back { padding-left: 1rem; }
+            #product-page .modal-layout { display: flex; min-height: 0; flex-direction: column; }
+            #product-page .modal-visual { min-height: 0; height: 16rem; padding: 0; }
+            #product-page .modal-carousel { height: 100%; min-height: 0; }
+            #product-page .modal-carousel img { min-height: 0; height: 100%; }
+            #product-page .modal-copy { padding: 1.25rem 1rem 2rem; }
+            #product-page .quantity-control { width: auto; margin: .75rem; }
             .watch-card-action { display: none; }
         }
         :root {
@@ -338,17 +336,6 @@
         .watch-name { color: var(--ivory) !important; }
         .watch-price { color: #725a32 !important; }
         .watch-card-action { color: #8a6f3e !important; }
-        #modal {
-            border-color: rgba(138,111,62,.28);
-            color: #211f1b;
-            background: #fffaf1;
-            box-shadow: 0 24px 90px rgba(48,39,25,.24);
-        }
-        #modal::backdrop { background: rgba(33,31,27,.58); }
-        .modal-visual, .modal-carousel {
-            background: linear-gradient(145deg, #e9e2d6, #f8f4ec 62%, #ded3c0);
-        }
-        .modal-carousel { border-color: rgba(91,76,51,.14); }
         .modal-copy h2 { color: #211f1b; }
         .modal-description { color: #625d53; }
         .modal-meta { border-color: rgba(91,76,51,.14); }
@@ -365,8 +352,6 @@
         .modal-actions button { border-color: rgba(138,111,62,.55); border-radius: .5rem; }
         .modal-actions button:first-child { color: #fffaf1; background: var(--accent); }
         .modal-actions button:first-child:hover { background: #725a32; }
-        .modal-actions button:last-child { color: #211f1b; }
-        .modal-actions button:last-child:hover { color: #211f1b; background: #e9e2d6; }
         .catalog-brand {
             display: flex;
             flex-direction: column;
@@ -555,42 +540,12 @@
                 </article>
 
 
-                <dialog id="modal" aria-labelledby="titulo" aria-describedby="detalles">
-                    <div class="modal-layout">
-                        <div class="modal-visual">
-                            <div class="modal-carousel" aria-label="Galería del producto">
-                                <div class="modal-carousel-track" id="modal-carousel-track"></div>
-                                <button type="button" class="carousel-control anterior" aria-label="Imagen anterior">❮</button>
-                                <button type="button" class="carousel-control siguiente" aria-label="Imagen siguiente">❯</button>
-                                <div class="carousel-dots" id="carousel-dots" aria-label="Seleccionar imagen"></div>
-                            </div>
-                            <div class="quantity-control">
-                                <h2>Cantidad</h2>
-                                <button type="button" class="query-min" aria-label="Disminuir cantidad">-</button>
-                                <span class="query-numer">1</span>
-                                <button type="button" class="query-max" aria-label="Aumentar cantidad">+</button>
-                            </div>
-                        </div>
-                        <div class="modal-copy">
-                            <p class="modal-label">Detalle del producto</p>
-                            <h2 id="titulo"></h2>
-                            <p class="modal-price" id="precios"></p>
-                            <div class="modal-meta">
-                                <p><span>Marca</span><strong id="marca"></strong></p>
-                                <p><span>Disponibilidad</span><strong>En stock</strong></p>
-                            </div>
-                            <p class="modal-description" id="detalles"></p>
-                            <form method="dialog" class="modal-actions">
-                                <button type="button">Agregar al carrito</button>
-                                <button type="submit">Cerrar</button>
-                            </form>
-                        </div>
-                    </div>
-                </dialog>
+                <!-- Product details are rendered in the full-page section below the catalog. -->
             </div>
         </section>
     </main>
 
+    
     <footer class="mt-10 border-t border-white/10 bg-[#02090a] text-slate-700">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
             <div>
@@ -627,10 +582,45 @@
         </div>
     </footer>
 
+    <section id="product-page" aria-labelledby="titulo" aria-describedby="detalles" hidden>
+        <button type="button" class="product-page-back" id="product-page-back">Volver a compras</button>
+                    <div class="modal-layout">
+                        <div class="modal-visual">
+                            <div class="modal-carousel" aria-label="Galería del producto">
+                                <div class="modal-carousel-track" id="modal-carousel-track"></div>
+                                <button type="button" class="carousel-control anterior" aria-label="Imagen anterior">❮</button>
+                                <button type="button" class="carousel-control siguiente" aria-label="Imagen siguiente">❯</button>
+                                <div class="carousel-dots" id="carousel-dots" aria-label="Seleccionar imagen"></div>
+                            </div>
+                           
+                        </div>
+                        <div class="modal-copy">
+                            <p class="modal-label">Detalle del producto</p>
+                            <h2 id="titulo"></h2>
+                            <p class="modal-price" id="precios"></p>
+                            <div class="modal-meta">
+                                <p><span>Marca</span><strong id="marca"></strong></p>
+                                <p><span>Disponibilidad</span><strong>En stock</strong></p>
+                            </div>
+                            <div class="quantity-control">
+                                <h4>Cantidad</h4>
+                                <button type="button" class="query-min" aria-label="Disminuir cantidad">-</button>
+                                <span class="query-numer">1</span>
+                                <button type="button" class="query-max" aria-label="Aumentar cantidad">+</button>
+                            </div>
+                            <p class="modal-description" id="detalles"></p>
+                            <div class="modal-actions">
+                                <button type="button">Agregar al carrito</button>
+                            </div>
+                        </div>
+                    </div>
+    </section>
+
+
     <script>
-        const catalogHeader = document.getElementById('catalog-header-bar');
+        const comprasHeader = document.getElementById('catalog-header-bar');
         const updateCatalogHeader = () => {
-            catalogHeader.classList.toggle('is-scrolled', window.scrollY > 8);
+            comprasHeader.classList.toggle('is-scrolled', window.scrollY > 8);
         };
         window.addEventListener('scroll', updateCatalogHeader, { passive: true });
         updateCatalogHeader();

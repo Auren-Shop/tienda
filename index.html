@@ -51,8 +51,8 @@
     </script>
     <style>
         :root {
-            --ink: #f3eee4;
-            --ink-soft: #e9e2d6;
+            --ink: #fff;
+            --ink-soft: #f7f4ee;
             --ivory: #211f1b;
             --muted: #716b61;
             --accent: #8a6f3e;
@@ -65,6 +65,20 @@
         }
         html { scroll-behavior: smooth; }
         html, body { overflow-x: clip; }
+        #nosotros {
+            border-color: rgba(91,76,51,.15) !important;
+            background: #f7f4ee !important;
+            color: #211f1b;
+        }
+        #nosotros .text-white { color: #211f1b !important; }
+        #nosotros .text-\[\#f3eee4\] { color: #211f1b !important; }
+        #nosotros .text-\[\#d1d5db\] { color: #5d584f !important; }
+        #nosotros .divide-white\/10 > :not([hidden]) ~ :not([hidden]),
+        #nosotros .border-white\/10 { border-color: rgba(91,76,51,.16) !important; }
+        #nosotros .accordion-icon { color: #fff !important; background: #211f1b !important; }
+        footer .text-white { color: #f4efe5 !important; }
+        footer .text-slate-300 { color: #cbd5e1 !important; }
+        footer .text-slate-600 { color: #94a3b8 !important; }
         #catalogos { scroll-margin-top: 8rem; }
         #catalogos {
             width: 100vw;
@@ -72,10 +86,8 @@
             margin-right: calc(50% - 50vw);
             box-sizing: border-box;
             padding: 5.5rem clamp(1.25rem, 5vw, 5rem);
-            background:
-                radial-gradient(circle at 76% 18%, rgba(255, 255, 255, .025), transparent 24rem),
-                linear-gradient(135deg, #1b1b1b 0%, #111111 58%, #090909 100%);
-            color: #f4efe5;
+            background: #fff;
+            color: #211f1b;
         }
         #catalogos > .mb-8 {
             max-width: none !important;
@@ -83,10 +95,10 @@
             text-align: center;
         }
         #catalogos > .mb-8 p:first-child {
-            color: #c7ad73 !important;
+            color: #8a6f3e !important;
         }
         #catalogos > .mb-8 p:nth-child(2) {
-            color: #f4efe5;
+            color: #211f1b;
             font-family: Georgia, 'Times New Roman', serif;
             font-size: clamp(2rem, 4vw, 3.25rem);
             font-weight: 400;
@@ -95,7 +107,7 @@
         #catalogos > .mb-8 p:last-child {
             max-width: 34rem;
             margin-inline: auto;
-            color: rgba(244, 239, 229, .62) !important;
+            color: #716b61 !important;
         }
         h1, h2, h3, h4 {
             font-family: 'Montserrat', sans-serif;
@@ -466,9 +478,7 @@
             margin-right: calc(50% - 50vw);
             box-sizing: border-box;
             padding: 5.5rem clamp(1.25rem, 5vw, 5rem);
-            background:
-                radial-gradient(circle at 50% 12%, rgba(255, 255, 255, .035), transparent 28rem),
-                #0d0d0d;
+            background: #f7f4ee;
         }
         #destacados.featured-section::before,
         #destacados.featured-section::after {
@@ -485,10 +495,10 @@
             text-align: center;
         }
         #destacados.featured-section > .featured-heading p:first-child {
-            color: #c7ad73;
+            color: #8a6f3e;
         }
         #destacados.featured-section > .featured-heading h2 {
-            color: #f4efe5;
+            color: #211f1b;
             font-family: Georgia, 'Times New Roman', serif;
             font-size: clamp(2.25rem, 5vw, 4.5rem);
             font-weight: 400;
@@ -498,7 +508,7 @@
         #destacados.featured-section > .featured-heading p:last-child {
             max-width: 34rem;
             margin-inline: auto;
-            color: rgba(244,239,229,.58);
+            color: #716b61;
         }
         #destacados .featured-grid {
             display: grid;
@@ -902,8 +912,28 @@
         .site-header {
             position: sticky;
             top: 0;
-            background-color: rgb(15, 15, 15);
+            background-color: #fff;
+            border-color: rgba(91,76,51,.15) !important;
         }
+        .site-header .desktop-main-nav a,
+        .site-header .desktop-main-nav button,
+        .site-header .mobile-menu-link,
+        .site-header .delivery-item { font-weight: 500; }
+        .site-header .desktop-main-nav a,
+        .site-header .desktop-main-nav button { color: #211f1b !important; }
+        .site-header .mobile-menu-link { color: #211f1b !important; }
+        .site-header .delivery-band {
+            background: #070707;
+            border-bottom-color: rgba(91,76,51,.14);
+        }
+        .site-header .delivery-strip { color: #39352e !important; }
+        .site-header .delivery-strip img,
+        .site-header img.invert { filter: none; }
+        .site-header #cantidad-favoritos,
+        .site-header #agregar-carrito { border-color: rgba(91,76,51,.3); color: #8a6f3e !important; }
+        .site-header .header-search input { border-color: rgba(91,76,51,.25); color: #211f1b; }
+        .site-header .header-search input::placeholder { color: #716b61; }
+        .site-header .header-search > img { filter: none; }
         .site-header .header-top {
             transition: padding .25s ease;
         }
@@ -1004,7 +1034,7 @@
         #desktop-catalog-menu,
         #desktop-favorites-menu {
             padding: 1.25rem 0;
-            background: white;
+            background: #f7f4ee;
             backdrop-filter: blur(16px);
         }
         #desktop-catalog-menu .catalog-mega-menu-inner,
@@ -1013,7 +1043,7 @@
             grid-template-columns: minmax(13rem, .72fr) minmax(0, 2.28fr);
             gap: 1.5rem;
             overflow: hidden;
-            background: #fff;
+            background: #f7f4ee;
             width: 100%;
             max-width: none;
             box-shadow: none;
@@ -1024,7 +1054,7 @@
             flex-direction: column;
             justify-content: flex-start;
             padding: 2rem;
-            background: linear-gradient(145deg, #000000, #151414);
+            background: #f3eee4;
         }
         #desktop-catalog-menu .catalog-mega-menu-kicker,
         #desktop-favorites-menu .catalog-mega-menu-kicker {
@@ -1040,7 +1070,7 @@
             max-width: 12rem;
             margin: 0;
             border: 0;
-            color: #f7f5f2;
+            color: #211f1b;
             font: 600 clamp(1.7rem, 2.4vw, 2.2rem)/1.08 'Montserrat', sans-serif;
             letter-spacing: -.05em;
         }
@@ -1048,7 +1078,7 @@
         #desktop-favorites-menu .catalog-mega-menu-description {
             max-width: 15rem;
             margin: 1rem 0 0;
-            color: #8d8c8b;
+            color: #716b61;
             font-size: .82rem;
             line-height: 1.65;
         }
@@ -1225,7 +1255,7 @@
             min-height: 3rem;
             display: flex;
             align-items: center;
-            background: linear-gradient(100deg, #111 0%, #080808 50%, #111 100%);
+            background: #f3eee4;
             border-bottom: 1px solid rgba(215, 122, 122, 0.22);
         }
         .delivery-strip {
@@ -1405,8 +1435,11 @@
             }
         }
         .site-header.is-scrolled {
+            background-color: rgba(255,255,255,.88);
             border-bottom-color: rgba(91,76,51,.14);
             box-shadow: 0 4px 24px rgba(33,31,27,.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
         }
         .site-header.is-scrolled .header-top {
             padding-top: calc(.75rem - 10px);
@@ -1726,10 +1759,11 @@
                 letter-spacing: .02em;
             }
             .desktop-main-nav .nav-hover-line::after {
-                background: #c7ad73;
+                background: #b8a987;
             }
             .desktop-main-nav a[aria-current="page"] {
-                color: #d7bc7a !important;
+                color: #5d584f !important;
+                font-weight: 500;
             }
             .site-header .header-search {
                 max-width: none;
@@ -1779,22 +1813,22 @@
             }
             .site-header.is-scrolled .desktop-main-nav a,
             .site-header.is-scrolled .desktop-main-nav .desktop-categories-trigger {
-                color: #f4efe5 !important;
+                color: #211f1b !important;
             }
             .site-header.is-scrolled nav.desktop-main-nav a {
-                color: rgba(244,239,229,.76) !important;
+                color: #39352e !important;
             }
             .site-header.is-scrolled nav.desktop-main-nav a[aria-current="page"] {
-                color: #d7bc7a !important;
+                color: #8a6f3e !important;
             }
             .site-header.is-scrolled nav.desktop-main-nav a::after {
-                background: #c7ad73 !important;
+                background: #8a6f3e !important;
             }
             .site-header.is-scrolled .header-search input {
-                color: #f4efe5 !important;
+                color: #211f1b !important;
             }
             .site-header.is-scrolled .header-search input::placeholder {
-                color: rgba(244,239,229,.55);
+                color: #716b61;
             }
             .site-header.is-scrolled .header-top > div:last-child > a {
                 background-color: transparent !important;
@@ -1978,11 +2012,28 @@
                 background: rgba(199,173,115,.12);
             }
         }
+        #desktop-catalog-menu,
+        #desktop-favorites-menu {
+            background: #f7f4ee !important;
+            border-color: rgba(91,76,51,.16) !important;
+            box-shadow: 0 18px 36px rgba(33,31,27,.12) !important;
+        }
+        #desktop-catalog-menu .catalog-mega-menu-inner,
+        #desktop-favorites-menu .catalog-mega-menu-inner {
+            background: #f7f4ee !important;
+        }
+        #desktop-catalog-menu .catalog-mega-menu-link {
+            background-color: #fffaf1 !important;
+        }
+        #desktop-favorites-menu .favorites-mega-menu-item {
+            background: #f3eee4 !important;
+        }
         @media (max-width: 1279px) {
             .site-header,
             .site-header.is-scrolled {
                 border: 0 !important;
-                box-shadow: none !important;
+                background-color: rgba(255,255,255,.9) !important;
+                box-shadow: 0 4px 24px rgba(33,31,27,.1) !important;
                 backdrop-filter: blur(18px);
                 -webkit-backdrop-filter: blur(18px);
             }
@@ -1991,10 +2042,10 @@
                 width: 100%;
                 margin: auto 0;
                 padding: .45rem .75rem;
-                background: black;
-                box-shadow: 0 10px 28px rgba(0,0,0,.2);
-                backdrop-filter: blur(20px);
-                -webkit-backdrop-filter: blur(20px);
+                background: rgba(255,255,255,.82);
+                box-shadow: 0 6px 20px rgba(33,31,27,.08);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
             }
             .site-header .header-top .site-brand img,
             .site-header .header-brand-controls .site-brand img {
@@ -2003,7 +2054,7 @@
             .site-header .header-top a[aria-label="Favoritos"] img,
             .site-header .header-top a[aria-label="Carrito de compras"] img,
             .site-header .header-top .mobile-search-toggle img {
-                filter: brightness(0) invert(1) !important;
+                filter: brightness(0) !important;
             }
             .site-header .header-top a[aria-label="Favoritos"] {
                 border: 1px solid transparent;
@@ -2013,8 +2064,8 @@
                 background: rgba(199,173,115,.1);
             }
             .site-header .header-top a[aria-label="Favoritos"] span {
-                border-color: rgba(244,239,229,.32);
-                color: #d7bc7a;
+                border-color: rgba(33,31,27,.25);
+                color: #211f1b;
             }
             .site-header .header-top .mobile-search-toggle {
                 border: 1px solid transparent;
@@ -2055,24 +2106,24 @@
             }
             #mobile-menu {
                 box-sizing: border-box;
-                top: 1rem;
-                right: 1rem;
-                left: auto;
+                top: 0;
+                right: auto;
+                left: 0;
                 width: min(88vw, 23rem);
-                height: calc(100dvh - 2rem);
-                max-height: calc(100dvh - 2rem);
+                height: 100dvh;
+                max-height: 100dvh;
                 padding: 1.1rem 1.1rem 1.5rem;
-                border: 1px solid rgba(244,239,229,.18) !important;
-                border-radius: 1.35rem;
-                color: #f4efe5 !important;
-                background: linear-gradient(145deg, rgba(23,23,23,.985), rgba(8,8,8,.97)) !important;
-                box-shadow: 0 28px 80px rgba(0,0,0,.52);
-                backdrop-filter: blur(28px);
-                -webkit-backdrop-filter: blur(28px);
+                border: 1px solid rgba(91,76,51,.2) !important;
+                border-radius: 0;
+                color: #211f1b !important;
+                background: #fffaf1 !important;
+                box-shadow: 0 24px 64px rgba(33,31,27,.2);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
             }
             #mobile-menu.hidden {
                 display: flex !important;
-                transform: translateX(110%);
+                transform: translateX(-110%);
             }
             #mobile-menu.mobile-menu-open {
                 display: flex !important;
@@ -2081,10 +2132,10 @@
                 min-height: 3.75rem;
                 margin-bottom: 1rem;
                 padding: 0 .25rem .85rem;
-                border-bottom-color: rgba(244,239,229,.16);
+                border-bottom-color: rgba(91,76,51,.18);
             }
             .mobile-menu-title {
-                color: #f4efe5;
+                color: #211f1b;
                 font-family: Georgia, 'Times New Roman', serif;
                 font-size: 1.6rem;
                 font-weight: 400;
@@ -2095,34 +2146,34 @@
                 width: 2.5rem;
                 height: 2.5rem;
                 place-items: center;
-                border: 1px solid rgba(244,239,229,.18);
+                border: 1px solid rgba(91,76,51,.2);
                 border-radius: 50%;
-                color: #f4efe5;
+                color: #211f1b;
                 font-size: 1.8rem;
                 line-height: 1;
             }
             .mobile-menu-close:hover,
             .mobile-menu-close:focus-visible {
-                border-color: #c7ad73;
-                color: #d7bc7a;
+                border-color: #8a6f3e;
+                color: #8a6f3e;
             }
             #mobile-menu .mobile-search {
                 margin-bottom: 1rem;
-                border: 1px solid rgba(244,239,229,.18) !important;
+                border: 1px solid rgba(91,76,51,.2) !important;
                 border-radius: 9999px;
-                background: rgba(255,255,255,.07);
+                background: #fff;
             }
             #mobile-menu .mobile-search input {
                 border: 0 !important;
-                background: rgba(255,255,255,.07) !important;
-                color: #f4efe5 !important;
+                background: #fff !important;
+                color: #211f1b !important;
             }
             #mobile-menu .mobile-search input::placeholder {
-                color: rgba(244,239,229,.5);
+                color: #716b61;
             }
             #mobile-menu .mobile-search > img {
-                filter: brightness(0) invert(1);
-                opacity: .8;
+                filter: brightness(0);
+                opacity: .65;
             }
             .mobile-menu-link {
                 display: flex;
@@ -2130,50 +2181,63 @@
                 align-items: center;
                 gap: .8rem;
                 padding: .85rem .75rem;
-                border-bottom-color: rgba(244,239,229,.1);
+                border-bottom-color: rgba(91,76,51,.14);
                 border-radius: .7rem;
-                color: #f4efe5;
-                font-size: .88rem;
-                letter-spacing: .08em;
+                color: #211f1b !important;
+                font-size: .84rem;
+                font-weight: 600;
+                letter-spacing: .12em;
                 text-transform: uppercase;
             }
             .mobile-menu-link::before {
                 width: .38rem;
                 height: .38rem;
                 flex: 0 0 auto;
-                border: 1px solid #c7ad73;
+                border: 1px solid #8a6f3e;
                 content: '';
                 transform: rotate(45deg);
             }
             .mobile-menu-link:hover,
             .mobile-menu-link:focus-visible {
-                color: #e4c77e;
-                background: rgba(199,173,115,.08);
+                color: #8a6f3e !important;
+                background: rgba(138,111,62,.08);
             }
             #mobile-categories-trigger {
                 justify-content: space-between;
             }
             #mobile-categories-trigger::after {
                 margin-left: auto;
-                color: #d7bc7a;
+                color: #8a6f3e;
             }
             #mobile-category-submenu {
                 margin: .25rem 0 .5rem .85rem;
                 padding-left: .6rem;
-                border-left-color: rgba(199,173,115,.38);
+                border-left-color: rgba(138,111,62,.42);
             }
             #mobile-category-submenu .mobile-menu-link {
                 min-height: 2.8rem;
-                border-bottom-color: rgba(244,239,229,.08);
-                color: rgba(244,239,229,.76);
+                border-bottom-color: rgba(91,76,51,.1);
+                color: #5d584f !important;
                 font-size: .75rem;
                 letter-spacing: .08em;
             }
             #mobile-menu-backdrop {
-                background: rgba(0,0,0,.68);
-                backdrop-filter: blur(5px);
-                -webkit-backdrop-filter: blur(5px);
+                background: rgba(33,31,27,.38);
+                backdrop-filter: blur(4px);
+                -webkit-backdrop-filter: blur(4px);
             }
+        }
+        /* Iconos de acciones del encabezado: negros sobre la barra clara. */
+        .site-header .header-top > div:last-child > a[aria-label="Favoritos"] img,
+        .site-header .header-top > div:last-child > a[aria-label="Carrito de compras"] img,
+        .site-header .header-top > div:last-child > .mobile-search-toggle img {
+            filter: brightness(0) !important;
+            opacity: 1 !important;
+        }
+        .site-header .header-top > div:last-child > a[aria-label="Favoritos"] span,
+        .site-header .header-top > div:last-child > a[aria-label="Carrito de compras"] span {
+            border-color: rgba(33,31,27,.25) !important;
+            color: #211f1b !important;
         }
     </style>
     <title>Tienda | Elige tu estilo</title>
@@ -2182,10 +2246,10 @@
 <body class="font-sans bg-slate-950 text-slate-200 antialiased selection:bg-brand-500/30">
 
     <!---------ENCABEZADO DE LA PAGINA WEB-->
-    <header class="site-header sticky top-0 z-50 border-b border-[rgba(243,238,228,0.14)] shadow-[0_4px_24px_rgba(33,31,27,0.16)] backdrop-blur-xl">
+        <header class="site-header sticky top-0 z-50 border-b border-[rgba(91,76,51,0.15)] bg-white shadow-[0_4px_24px_rgba(33,31,27,0.08)] backdrop-blur-xl">
         
         <div class="delivery-band">
-            <div class="delivery-strip flex items-center py-2 text-center text-[10px] text-white">
+            <div class="delivery-strip flex items-center py-2 text-center text-[10px] text-black">
                 <div class="delivery-track">
                     <button class="delivery-arrow" id="delivery-prev" type="button" aria-label="Mensaje anterior">
                         <i data-lucide="chevron-left" class="w-4 h-4"></i>
@@ -2232,9 +2296,9 @@
                 </nav>
             </div>
 
-            <div id="header-search-dropdown" class="header-search relative mx-auto hidden w-full max-w-[24rem] text-black xl:absolute xl:left-0 xl:right-0 xl:top-full xl:z-[65] xl:mx-0 xl:w-full xl:max-w-none xl:rounded-none xl:border-0 xl:border-t xl:border-[rgba(244,239,229,0.12)] xl:bg-[rgba(10,10,10,0.97)] xl:px-4 xl:py-3 xl:shadow-[0_14px_30px_rgba(0,0,0,0.22)] xl:backdrop-blur-lg xl:[.mobile-search-open_&]:block" role="search">
+            <div id="header-search-dropdown" class="header-search relative mx-auto hidden w-full max-w-[24rem] text-black xl:absolute xl:left-0 xl:right-0 xl:top-full xl:z-[65] xl:mx-0 xl:w-full xl:max-w-none xl:rounded-none xl:border-0 xl:border-t xl:border-[rgba(91,76,51,0.15)] xl:bg-white xl:px-4 xl:py-3 xl:shadow-[0_14px_30px_rgba(33,31,27,0.12)] xl:backdrop-blur-lg xl:[.mobile-search-open_&]:block" role="search">
                 <label class="sr-only" for="product-search">Buscar productos</label>
-                <input id="product-search" type="search" aria-controls="resultados-busqueda" aria-expanded="false" autocomplete="off" placeholder="Buscar productos..." class="w-full rounded-full border border-white py-2 pl-4 pr-11 text-sm text-white placeholder:text-slate-500">
+                <input id="product-search" type="search" aria-controls="resultados-busqueda" aria-expanded="false" autocomplete="off" placeholder="Buscar productos..." class="w-full rounded-full border border-white py-2 pl-4 pr-11 text-sm text-black placeholder:text-slate-500">
                 <img src="lupa.png" alt="" class="pointer-events-none absolute right-3 top-1/2 h-7 w-7 -translate-y-1/2 object-contain opacity-60 xl:hidden">
                 <ul id="resultados-busqueda" role="listbox" aria-label="Resultados de búsqueda" hidden></ul>
             </div>
@@ -2245,11 +2309,11 @@
                     <img class="invert" src="lupa.png" alt="">
                 </button>
                 <a href="favoritos.html" aria-label="Favoritos" class="hidden items-center gap-2 rounded-full p-2 transition-colors hover:border-white hover:bg-brand-500/10 sm:p-2.5 xl:flex">
-                    <img src="me-gusta.png" class="h-4 w-4 invert" alt="Favoritos">
+                    <img src="me-gusta.png" class="h-4 w-4" alt="Favoritos">
                     <span id="cantidad-favoritos" class="hidden min-w-3 border-l border-white pl-2 text-[13px] font-bold tabular-nums text-[#d5c5a8] sm:inline">0</span>
                 </a>
                 <a href="carrito.html" aria-label="Carrito de compras" class="flex items-center gap-2 rounded-full p-2 transition-colors hover:border-white hover:bg-brand-500/10 sm:p-2.5">
-                    <img src="bolsa-compra.png" class="h-4 w-5 invert opacity-80" alt="Carrito">
+                    <img src="bolsa-compra.png" class="h-4 w-5 opacity-80" alt="Carrito">
                     <span id="agregar-carrito" class="hidden min-w-3 border-l border-white pl-2 text-[13px] font-bold tabular-nums text-[#d5c5a8] sm:inline">0</span>
                 </a>
             </div>
@@ -2552,7 +2616,7 @@
     </section>
 
     <!---------Seccion de presentacion del negocio-->
-    <section id="nosotros" class="border-y border-white/10 bg-[#02090a] py-16 sm:py-20">
+    <section id="nosotros" class="border-y border-white/10 bg-[#f7f4ee] py-16 sm:py-20">
         <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16 lg:px-8">
             <div class="flex justify-center">
                 <div class="relative w-full max-w-[620px] overflow-hidden shadow-sm">
@@ -2633,7 +2697,7 @@
     </section>
 
     <!---------Datos del pie de la pagina-->
-    <footer class="mt-10 border-t border-white/10 bg-[#02090a] text-slate-700">
+    <footer class="mt-10 border-t border-white/10 bg-[#02090a] text-slate-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             <div>
                 <span class="text-xl font-extrabold text-white">AUREN<span class="text-brand-300">.</span></span>
@@ -2664,7 +2728,7 @@
                 </div>
             </div>
         </div>
-        <div class="border-t border-black/40 py-4 text-center text-sm text-slate-600">
+        <div class="border-t border-white/10 py-4 text-center text-sm text-slate-300">
             © 2026 Tienda. Todos los derechos reservados.
         </div>
     </footer>

@@ -196,29 +196,23 @@
             padding: 1.25rem;
         }
 
-        #modal {
-            position: fixed;
-            inset: 0;
-            display: none;
-            width: min(92vw, 860px);
-            height: min(88vh, 720px);
-            max-height: calc(100vh - 1.5rem);
-            margin: auto;
-            padding: 0;
-            overflow: hidden;
-            border: 1px solid #e2e8f0;
-            color: #000;
-            background: #fff;
-            box-shadow: 0 24px 80px rgba(0, 0, 0, .25);
-        }
-
-        #modal[open] {
-            display: block;
-        }
-
-        #modal::backdrop {
-            background: rgba(181, 177, 177, 0.65);
-        }
+        #product-page[hidden] { display: none; }
+        #product-page { min-height: 100vh; background: #fff; color: #111; }
+        .product-page-back { display: inline-flex; align-items: center; gap: .5rem; padding: .85rem 1rem; border: 0; background: transparent; color: #222; font-size: .8rem; cursor: pointer; }
+        .product-page-back::before { content: '←'; font-size: 1.2rem; }
+        #product-page .modal-layout { display: grid; width: min(100%, 78rem); min-height: calc(100vh - 3rem); height: auto; margin: 0 auto; grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr); }
+        #product-page .modal-visual { min-height: 34rem; padding: 0; background: #eee; }
+        #product-page .modal-carousel { min-height: 0; border: 0; background: #eee; }
+        #product-page .modal-carousel img { padding: 0; object-fit: cover; }
+        #product-page .modal-copy { overflow: visible; padding: clamp(1.5rem, 4vw, 4rem); background: #fff; }
+        #product-page .modal-copy h2 { color: #111; font-family: Montserrat, sans-serif; font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 500; line-height: 1.2; }
+        #product-page .modal-label { color: #777; letter-spacing: .05em; }
+        #product-page .modal-price { color: #111; }
+        #product-page .modal-meta { border-color: #ddd; }
+        #product-page .modal-meta span, #product-page .modal-description { color: #555; }
+        #product-page .modal-actions { margin-top: 1.5rem; }
+        #product-page .modal-actions button:first-child { border-color: #1c1c1c; border-radius: 0; color: #fff; background: #1c1c1c; }
+        #product-page .quantity-control { max-width: 20rem; }
 
         .modal-layout {
             display: grid;
@@ -442,27 +436,13 @@
         }
 
         @media (max-width: 640px) {
-            #modal {
-                height: auto;
-                max-height: 92vh;
-                overflow-y: auto;
-            }
-
-            .modal-layout {
-                height: auto;
-                grid-template-columns: 1fr;
-            }
-
-            .modal-visual {
-                height: 18rem;
-                border-right: 0;
-                border-bottom: 1px solid #e4e1e1;
-            }
-
-            .modal-copy {
-                min-height: 20rem;
-                padding: 1.25rem;
-            }
+            #product-page .product-page-back { padding-left: 1rem; }
+            #product-page .modal-layout { display: flex; min-height: 0; flex-direction: column; }
+            #product-page .modal-visual { min-height: 0; height: 16rem; padding: 0; border: 0; }
+            #product-page .modal-carousel { height: 100%; min-height: 0; }
+            #product-page .modal-carousel img { min-height: 0; height: 100%; }
+            #product-page .modal-copy { min-height: 0; padding: 1.25rem 1rem 2rem; }
+            #product-page .quantity-control { width: auto; margin: .75rem; }
         }
 
         @media (max-width: 760px) {
@@ -596,7 +576,8 @@
             </article>
         </div>
     </main>
-    <dialog id="modal" aria-labelledby="titulo" aria-describedby="detalles">
+    <section id="product-page" aria-labelledby="titulo" aria-describedby="detalles" hidden>
+        <button type="button" class="product-page-back" id="product-page-back">Volver a infantil</button>
         <div class="modal-layout">
             <div class="modal-visual">
                 <div class="modal-carousel" aria-label="Galería del producto">
@@ -621,13 +602,12 @@
                     <p><span>Categoría</span><strong>Infantil</strong></p>
                 </div>
                 <p class="modal-description" id="detalles"></p>
-                <form method="dialog" class="modal-actions">
+                <div class="modal-actions">
                     <button type="button">Agregar al carrito</button>
-                    <button type="submit">Cerrar</button>
-                </form>
+                </div>
             </div>
         </div>
-    </dialog>
+    </section>
     <script src="funciones.js" defer></script>
 </body>
 </html>
