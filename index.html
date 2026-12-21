@@ -50,6 +50,15 @@
         };
     </script>
     <style>
+
+        @font-face {
+            font-family: "Edition";
+            src: url('./fonts/EDITION_.TTF') format("truetype");
+            font-weight: normal;
+            font-style: normal;
+        }
+
+
         :root {
             --ink: #fff;
             --ink-soft: #f7f4ee;
@@ -91,8 +100,8 @@
         }
         #catalogos > .mb-8 {
             max-width: none !important;
-            margin: 0 auto 2.75rem;
-            text-align: center;
+            margin: 0 0 2.75rem;
+            text-align: left;
         }
         #catalogos > .mb-8 p:first-child {
             color: #8a6f3e !important;
@@ -106,7 +115,7 @@
         }
         #catalogos > .mb-8 p:last-child {
             max-width: 34rem;
-            margin-inline: auto;
+            margin-inline: 0;
             color: #716b61 !important;
         }
         h1, h2, h3, h4 {
@@ -150,8 +159,8 @@
             flex: 0 0 clamp(16rem, 22vw, 18rem);
             padding: 2rem;
             overflow: hidden;
-            border: 1px solid rgba(210, 195, 158, .08) !important;
-            border-radius: 0 !important;
+            border: 0 !important;
+            border-radius: .9rem !important;
             background:
                 radial-gradient(circle at 50% 28%, rgba(255, 255, 255, .045), transparent 52%),
                 #171717 !important;
@@ -267,7 +276,7 @@
                 height: 100%;
                 aspect-ratio: auto;
                 padding: .75rem;
-                border-radius: .35rem !important;
+                border-radius: .9rem !important;
             }
             .catalog-grid .category-card-content { gap: .25rem; }
             .catalog-grid .category-card-content > div { display: none; }
@@ -305,6 +314,14 @@
             background: #d9d0c0;
             border-radius: 0;
         }
+        .hero-background::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(12,11,9,.82) 0%, rgba(12,11,9,.68) 38%, rgba(12,11,9,.24) 72%, rgba(12,11,9,.08) 100%),
+                linear-gradient(0deg, rgba(12,11,9,.28), transparent 45%);
+            pointer-events: none;
+        }
         .hero-background img,
         .hero-background video {
             display: block;
@@ -332,22 +349,37 @@
             position: relative;
             z-index: 3;
         }
-        .hero-copy { max-width: 48rem; }
+        .hero-copy { max-width: 44rem; }
         .hero-section h1 {
             font-family: Georgia, 'Times New Roman', serif;
             font-weight: 400;
             letter-spacing: -.035em;
-            text-shadow: 0 2px 20px rgba(0,0,0,.4);
+            text-shadow: 0 2px 24px rgba(0,0,0,.55);
         }
-        .hero-section p { color: #f3eee4 !important; text-shadow: 0 1px 10px rgba(0,0,0,.65); }
-        .hero-section .campaign-kicker { color: #e8dfcf; }
+        .hero-section p { color: #fffaf1 !important; text-shadow: 0 1px 12px rgba(0,0,0,.8); }
+        .hero-section .campaign-kicker { color: #f3dca9; }
         .hero-section .campaign-kicker::before { background: #8a6f3e; }
-        @media (max-width: 1023px) {
+        @media (max-width: 640px) {
+            .hero-background::after {
+                background: linear-gradient(90deg, rgba(12,11,9,.76), rgba(12,11,9,.4)),
+                    linear-gradient(0deg, rgba(12,11,9,.42), transparent 65%);
+            }
+            .hero-background img { object-fit: contain; object-position: center; }
+            .hero-copy { max-width: 34rem; }
+            .hero-section, .hero-section > .relative { height: 56.25vw; min-height: 0; }
+            .hero-section > .relative { padding-top: 1rem; padding-bottom: 1rem; }
+            .hero-section .campaign-kicker { margin-bottom: .35rem; font-size: .55rem; letter-spacing: .12em; }
+            .hero-section .campaign-kicker,
+            .hero-section .hero-copy > p:not(.campaign-kicker) { display: none; }
+            .hero-section .hero-copy { text-align: center; }
+            .hero-section h1 { margin-left: auto; margin-right: auto; }
+            .hero-section .hero-copy > a { justify-content: center; }
+            .hero-section h1 { max-width: 17rem; margin-bottom: .65rem; font-size: 1.55rem; line-height: 1; }
+            .hero-section .hero-copy > a { margin-top: .55rem; padding: .45rem .75rem; font-size: .58rem; }
+        }
+        @media (min-width: 641px) and (max-width: 1023px) {
             .hero-section { min-height: clamp(30rem, 65vw, 42rem); }
             .hero-section > .relative { min-height: clamp(30rem, 65vw, 42rem); }
-        }
-        @media (max-width: 640px) {
-            .hero-section, .hero-section > .relative { min-height: 34rem; }
         }
         .hero-visual img {
             object-fit: cover;
@@ -492,7 +524,8 @@
         }
         #destacados.featured-section > .featured-heading {
             margin-bottom: 2.75rem;
-            text-align: center;
+            margin-left: 0;
+            text-align: left;
         }
         #destacados.featured-section > .featured-heading p:first-child {
             color: #8a6f3e;
@@ -500,14 +533,14 @@
         #destacados.featured-section > .featured-heading h2 {
             color: #211f1b;
             font-family: Georgia, 'Times New Roman', serif;
-            font-size: clamp(2.25rem, 5vw, 4.5rem);
+            font-size: clamp(1.8rem, 3.4vw, 3rem);
             font-weight: 400;
             letter-spacing: -.035em;
             text-transform: uppercase;
         }
         #destacados.featured-section > .featured-heading p:last-child {
             max-width: 34rem;
-            margin-inline: auto;
+            margin-inline: 0;
             color: #716b61;
         }
         #destacados .featured-grid {
@@ -520,7 +553,7 @@
             display: grid !important;
             min-height: 35rem;
             overflow: hidden;
-            border: 1px solid rgba(244,239,229,.09) !important;
+            border: 0 !important;
             background: #111722 !important;
             box-shadow: none !important;
             transition: border-color .35s ease, transform .35s ease;
@@ -583,6 +616,8 @@
             right: 0;
             bottom: 0;
             left: 0;
+            align-items: center;
+            text-align: center;
             display: flex;
             min-height: 9.5rem;
             flex-direction: column;
@@ -942,6 +977,7 @@
             background: transparent;
             font: inherit;
             cursor: pointer;
+            font-family: "Edition";
         }
         .nav-hover-line {
             position: relative;
@@ -1762,8 +1798,8 @@
                 background: #b8a987;
             }
             .desktop-main-nav a[aria-current="page"] {
-                color: #5d584f !important;
-                font-weight: 500;
+                color: #000;
+                font-family: "Edition";
             }
             .site-header .header-search {
                 max-width: none;
@@ -2246,7 +2282,7 @@
 <body class="font-sans bg-slate-950 text-slate-200 antialiased selection:bg-brand-500/30">
 
     <!---------ENCABEZADO DE LA PAGINA WEB-->
-        <header class="site-header sticky top-0 z-50 border-b border-[rgba(91,76,51,0.15)] bg-white shadow-[0_4px_24px_rgba(33,31,27,0.08)] backdrop-blur-xl">
+    <header class="site-header sticky top-0 z-50 border-b border-[rgba(91,76,51,0.15)] bg-white shadow-[0_4px_24px_rgba(33,31,27,0.08)] backdrop-blur-xl">
         
         <div class="delivery-band">
             <div class="delivery-strip flex items-center py-2 text-center text-[10px] text-black">
@@ -2268,31 +2304,28 @@
             <div class="header-brand-controls">
                 <button id="menu-btn" aria-label="Abrir menú" aria-controls="mobile-menu" aria-expanded="false">
                     <span class="menu-lines" aria-hidden="true">
-                        <span class="menu-line"></span>
-                        <span class="menu-line"></span>
-                        <span class="menu-line"></span>
+                        <img src="menu.png" class="h-5 w-5" alt="">
                     </span>
                 </button>
-                <a href="#" class="site-brand flex text-xl tracking-tight text-brand-300 xl:ml-[70px]" aria-label="Auren Shop, inicio">
+                <a href="#" class="site-brand flex text-xl tracking-tight text-brand-300 xl:ml-[40px]" aria-label="Auren Shop, inicio">
                     <span>AUREN</span>
                     <span>SHOP</span>
                 </a>
             </div>
 
             <div class="header-nav-row">
-                <nav aria-label="Navegación principal" class="desktop-main-nav hidden items-center justify-center gap-14 px-4 py-2 font-normal xl:flex 2xl:gap-5 2xl:text-sm">
+                <nav aria-label="Navegación principal" class="desktop-main-nav hidden items-center justify-start gap-14 px-4 py-2 font-normal xl:flex 2xl:gap-5 2xl:text-sm">
                     <a href="#" aria-current="page" class="nav-hover-line py-[.65rem] text-black">
-                        Inicio
+                        INICIO
                     </a>
                     <button id="desktop-categories-trigger" type="button" class="desktop-categories-trigger nav-hover-line inline-flex items-center gap-1.5 py-[.65rem] text-black" aria-expanded="false" aria-controls="desktop-catalog-menu">
-                        Categorías
+                        PRODUCTO
                         <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg>
                     </button>
                     <button id="desktop-favorites-trigger" type="button" class="desktop-categories-trigger nav-hover-line inline-flex items-center gap-1.5 py-[.65rem] text-black" aria-expanded="false" aria-controls="desktop-favorites-menu">
-                        Favoritos
+                        FAVORITO
                         <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg>
                     </button>
-                    <a href="#nosotros" class="nav-hover-line py-[.65rem] text-black">Nosotros</a>
                 </nav>
             </div>
 
@@ -2313,7 +2346,7 @@
                     <span id="cantidad-favoritos" class="hidden min-w-3 border-l border-white pl-2 text-[13px] font-bold tabular-nums text-[#d5c5a8] sm:inline">0</span>
                 </a>
                 <a href="carrito.html" aria-label="Carrito de compras" class="flex items-center gap-2 rounded-full p-2 transition-colors hover:border-white hover:bg-brand-500/10 sm:p-2.5">
-                    <img src="bolsa-compra.png" class="h-4 w-5 opacity-80" alt="Carrito">
+                    <img src="bolsa-compra.png" class="h-6 w-6 opacity-80" alt="Carrito">
                     <span id="agregar-carrito" class="hidden min-w-3 border-l border-white pl-2 text-[13px] font-bold tabular-nums text-[#d5c5a8] sm:inline">0</span>
                 </a>
             </div>
@@ -2400,14 +2433,14 @@
 
         <div class="hero-grid pointer-events-none absolute inset-0 opacity-30"></div>
         <div class="hero-background">
-            <video src="movie-production-4.mp4" autoplay muted loop playsinline class="h-full w-full object-cover" aria-hidden="true"></video>
+            <img src="imagen-portada-2.jpeg" alt="">
         </div>
 
-        <div class="relative z-10 mx-auto flex min-h-[34rem] w-full max-w-7xl items-center px-5 py-16 sm:px-8 lg:min-h-[48rem] lg:px-12">
-            <div class="hero-copy w-full text-left text-white">
+        <div class="relative z-10 mx-auto flex min-h-[34rem] w-full max-w-7xl items-start px-5 py-16 sm:px-8 lg:min-h-[48rem] lg:px-12">
+            <div class="hero-copy w-full text-start text-white">
                 <p class="campaign-kicker mb-5">Auren · Accesorios & Estilo</p>
-                <h1 class="max-w-2xl font-display text-5xl font-extrabold leading-[.98] tracking-tight text-white sm:text-6xl lg:text-8xl">No se trata solo de lo que usás<span class="text-[#8a6f3e]">.</span></h1>
-                <p class="mt-5 max-w-xl text-base font-medium leading-relaxed tracking-wide text-slate-500 sm:text-lg lg:text-xl">Elevá tu estilo con piezas elegidas para acompañarte todos los días.</p>
+                <h1 class="max-w-2xl font-display text-5xl font-extrabold leading-[.98] tracking-tight text-white sm:text-6xl lg:text-8xl">Tu estilo, a tu manera<span class="text-[#8a6f3e]">.</span></h1>
+                <p class="mt-5 max-w-xl text-base font-medium leading-relaxed tracking-wide sm:text-lg lg:text-xl">Elevá tu estilo con piezas elegidas para acompañarte todos los días.</p>
                 <a href="#catalogos" class="mt-8 inline-flex items-center gap-3 rounded-2xl border border-[black] bg-black px-7 py-3.5 text-sm font-bold uppercase tracking-[.12em] text-[#fffaf1] shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-[white] hover:text-black focus:outline-none focus:ring-2 focus:ring-[#a78e68] focus:ring-offset-2 focus:ring-offset-[#f3eee4]">
                     Explorar colección
                 </a>
@@ -2421,8 +2454,9 @@
         <!----Primera seccion de catalogos-->
         <section data-aos="fade-up" data-aos-duration="1000" id="catalogos" class="py-14 sm:py-20">
             <div class="mb-8 max-w-2xl sm:mb-10">
-                <p class="mb-3 text-xs font-bold uppercase tracking-[.25em] text-[#8a6f3e]">Colección Auren</p>
-                <p class="mt-3 text-lg tracking-widest leading-relaxed text-slate-800">DE CATEGORIA.</p>
+                <p class="mb-3 text-xs font-bold uppercase tracking-[.25em] text-[#8a6f3e]">Curaduría Auren</p>
+                <p class="mt-3 text-lg tracking-widest leading-relaxed text-slate-800">Elegí tu estilo</p>
+                <p class="mt-3 text-base leading-relaxed text-slate-800">Ediciones limitadas y esenciales del día.</p>
             </div>
             <div id="catalog-grid" class="catalog-grid" role="group" aria-label="Categorías del catálogo">
                 <div id="btn-bijouterie" class="category-card">
