@@ -1400,7 +1400,6 @@
                 padding: .75rem;
                 border: 1px solid rgba(91,76,51,.18);
                 border-radius: .75rem;
-                background: #fff;
                 box-shadow: 0 12px 30px rgba(33,31,27,.16);
             }
             .site-header.mobile-search-open .header-search input {
@@ -1806,15 +1805,14 @@
                 margin: 0;
                 overflow: visible;
                 border: 1px solid rgba(244,239,229,.16);
-                border-radius: 9999px;
-                background: rgba(255,255,255,.07);
+                background: #fff;
             }
             .site-header .header-search input {
                 border: 0 !important;
-                color: #f4efe5 !important;
+                color: #211f1b !important;
             }
             .site-header .header-search input::placeholder {
-                color: rgba(244,239,229,.55);
+                color: #716b61;
             }
             .site-header .header-top > div:last-child {
                 gap: .35rem;
@@ -2088,8 +2086,7 @@
                 filter: none !important;
             }
             .site-header .header-top a[aria-label="Favoritos"] img,
-            .site-header .header-top a[aria-label="Carrito de compras"] img,
-            .site-header .header-top .mobile-search-toggle img {
+            .site-header .header-top a[aria-label="Carrito de compras"] img {
                 filter: brightness(0) !important;
             }
             .site-header .header-top a[aria-label="Favoritos"] {
@@ -2124,13 +2121,11 @@
                 padding: .5rem;
                 border-color: rgba(244,239,229,.18);
                 border-radius: 1rem;
-                background: rgba(13,13,13,.94);
                 box-shadow: 0 16px 36px rgba(0,0,0,.38);
-                backdrop-filter: blur(22px);
             }
             .site-header.mobile-search-open .header-search input {
                 border-color: rgba(244,239,229,.22);
-                background: rgba(255,255,255,.07) !important;
+                background: #fff !important;
                 color: #f4efe5 !important;
             }
             .site-header.mobile-search-open .header-search input::placeholder {
@@ -2265,8 +2260,7 @@
         }
         /* Iconos de acciones del encabezado: negros sobre la barra clara. */
         .site-header .header-top > div:last-child > a[aria-label="Favoritos"] img,
-        .site-header .header-top > div:last-child > a[aria-label="Carrito de compras"] img,
-        .site-header .header-top > div:last-child > .mobile-search-toggle img {
+        .site-header .header-top > div:last-child > a[aria-label="Carrito de compras"] img {
             filter: brightness(0) !important;
             opacity: 1 !important;
         }
@@ -2329,10 +2323,10 @@
                 </nav>
             </div>
 
-            <div id="header-search-dropdown" class="header-search relative mx-auto hidden w-full max-w-[24rem] text-black xl:absolute xl:left-0 xl:right-0 xl:top-full xl:z-[65] xl:mx-0 xl:w-full xl:max-w-none xl:rounded-none xl:border-0 xl:border-t xl:border-[rgba(91,76,51,0.15)] xl:bg-white xl:px-4 xl:py-3 xl:shadow-[0_14px_30px_rgba(33,31,27,0.12)] xl:backdrop-blur-lg xl:[.mobile-search-open_&]:block" role="search">
+            <div id="header-search-dropdown" class="header-search relative mx-auto hidden w-full max-w-[24rem] text-black xl:absolute xl:left-0 xl:right-0 xl:top-full xl:z-[65] xl:mx-0 xl:w-full xl:max-w-none xl:rounded-none xl:border-0 xl:border-t xl:border-[rgba(91,76,51,0.15)] xl:bg-white xl:px-4 xl:py-3 xl:shadow-[0_14px_30px_rgba(33,31,27,0.12)] xl:[.mobile-search-open_&]:block" role="search">
                 <label class="sr-only" for="product-search">Buscar productos</label>
                 <input id="product-search" type="search" aria-controls="resultados-busqueda" aria-expanded="false" autocomplete="off" placeholder="Buscar productos..." class="w-full rounded-full border border-white py-2 pl-4 pr-11 text-sm text-black placeholder:text-slate-500">
-                <img src="lupa.png" alt="" class="pointer-events-none absolute right-3 top-1/2 h-7 w-7 -translate-y-1/2 object-contain opacity-60 xl:hidden">
+                <img src="lupa.png" alt="" class="pointer-events-none absolute right-3 top-1/2 h-7 w-7 -translate-y-1/2 xl:hidden">
                 <ul id="resultados-busqueda" role="listbox" aria-label="Resultados de búsqueda" hidden></ul>
             </div>
 
