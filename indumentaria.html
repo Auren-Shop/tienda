@@ -659,7 +659,7 @@
             </section>
 
             <section id="panel-mujer" role="tabpanel" aria-labelledby="tab-mujer" hidden>
-                <h3 class="sr-only">Ropa de mujer</h3>
+                <h3 id="remera-mujer" class="sr-only">Ropa de mujer</h3>
                 <div class="grid grid-cols-2 gap-2 p-1 sm:gap-5 sm:p-5 lg:grid-cols-3 xl:grid-cols-4">
 
                     <article class="tarjeta watch-card" 
@@ -1034,6 +1034,15 @@
                     selectTab(tabs[nextIndex]);
                 });
             });
+
+            if (window.location.hash === '#remera-mujer') {
+                const womenTab = document.getElementById('tab-mujer');
+                const womenPanel = document.getElementById('panel-mujer');
+                if (womenTab && womenPanel) {
+                    selectTab(womenTab);
+                    requestAnimationFrame(() => womenPanel.scrollIntoView({ block: 'start' }));
+                }
+            }
 
             document.querySelectorAll('.tarjeta').forEach((card) => {
                 const category = card.dataset.categoria;
