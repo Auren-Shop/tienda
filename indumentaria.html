@@ -52,6 +52,7 @@
         #catalog-header-bar {
             background-color: #fff;
             transition: background-color 220ms ease, backdrop-filter 220ms ease;
+            border-bottom: 1px solid gainsboro;
         }
         #catalog-header-bar.is-scrolled {
             background-color: rgba(255, 255, 255, .94);
@@ -157,18 +158,20 @@
             display: inline-flex;
             align-items: center;
             gap: .4rem;
-            border: 0;
+            border-bottom: 1px solid rgb(193, 185, 185);
             background: transparent;
             color: #20201f;
             padding: .65rem .25rem;
             font-size: .875rem;
             font-weight: 400;
+            white-space: nowrap;
             transition: color .2s ease;
         }
         .catalog-tab:hover,
         .catalog-tab[aria-selected="true"] { color: #8a6f3e; }
         .catalog-tab svg { width: .75rem; height: .75rem; }
         .catalog-tab:focus-visible { outline: 2px solid #8a6f3e; outline-offset: 4px; }
+        .catalog-sidebar .catalog-tab { font-weight: 400; }
         #product-page[hidden] { display: none; }
         #product-page {
             min-height: 100vh;
@@ -295,7 +298,6 @@
             .catalog-brand-title { font-size: 1.7rem; }
         }
         @media (max-width: 640px) {
-            .watch-card-action { display: none; }
             #product-page .product-page-back { padding-left: 1rem; }
             #product-page .modal-layout { display: flex; min-height: 0; flex-direction: column; }
             #product-page .modal-visual { min-height: 0; height: 16rem; padding: 0; }
@@ -322,15 +324,14 @@
         }
         #catalog-header-bar,
         #catalog-header-bar.is-scrolled {
-            top: .75rem;
+            top: 0;
             left: 50%;
-            width: min(calc(100% - 2rem), 85rem);
+            width: 100%;
             margin: 0;
             padding: .65rem 1.25rem;
             transform: translateX(-50%);
-            border: 0;
             border-radius: 0;
-            background: transparent;
+            background: white;
             box-shadow: none;
             backdrop-filter: none;
             -webkit-backdrop-filter: none;
@@ -410,7 +411,6 @@
         .catalog-tab {
             min-height: 2.8rem;
             padding: .65rem 1.15rem;
-            border-radius: .35rem;
             color: #211f1b;
             font-weight: 500;
         }
@@ -502,7 +502,7 @@
     </header>
 
     <main>
-        <section class="mx-auto max-w-7xl px-2 pb-12 pt-24 sm:px-6 sm:pb-16 sm:pt-28 lg:px-8">
+        <section class="mx-auto w-full px-2 pb-12 pt-24 sm:px-6 sm:pb-16 sm:pt-28 lg:px-8">
             <header id="catalog-heading" class="mb-5 flex flex-col justify-between gap-3 border-b border-white/10 pb-4 sm:flex-row sm:items-center">
                 <div>
                 <p class="mb-1 text-[10px] font-normal tracking-normal text-[#716b61] sm:text-[11px]">Inicio <span class="px-1">/</span> Indumentaria</p>
@@ -511,17 +511,22 @@
                 </div>
             </header>
 
-            <div id="indumentaria-category-toolbar" class="mb-8 flex flex-wrap items-center gap-2 py-3">
-                <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Secciones de indumentaria">
-                <button id="tab-hombre" class="catalog-tab text-sm" type="button" role="tab" aria-selected="true" aria-controls="panel-hombre" tabindex="0">Ropa de hombre<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg></button>
-                <button id="tab-mujer" class="catalog-tab text-sm" type="button" role="tab" aria-selected="false" aria-controls="panel-mujer" tabindex="-1">Ropa de mujer<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 4.5 4.5L12.5 6"></path></svg></button>
-                </div>
-                <div id="indumentaria-category-controls" aria-hidden="true" class="ml-auto flex items-center gap-2 text-[10px] font-semibold tracking-wide text-[#211f1b]">
-                    <span class="flex h-9 items-center gap-5 border border-white/20 px-3">DESTACADO <svg viewBox="0 0 16 16" class="h-3 w-3" fill="none"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                    <span class="flex h-9 items-center gap-4 border border-white/20 px-3">FILTRAR <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none"><path d="M2 4h12M4 8h8m-6 4h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
-                </div>
-            </div>
-
+            <div class="grid gap-7 lg:grid-cols-[13rem_minmax(0,1fr)] lg:items-start">
+                <aside class="catalog-sidebar h-full py-5 lg:sticky lg:top-24 border-r border-slate-300 lg:px-5" aria-label="Categorías de indumentaria">
+                    <p class="mb-3 text-[10px] font-normal uppercase tracking-[.2em] text-[#9a8355]">Explorá</p>
+                    <nav aria-label="Secciones de indumentaria">
+                        <div class="flex flex-col gap-1" role="tablist" aria-label="Secciones de indumentaria">
+                            <button id="tab-hombre" class="catalog-tab w-full justify-start text-left text-sm font-normal" type="button" role="tab" aria-selected="true" aria-controls="panel-hombre" tabindex="0">Hombre</button>
+                            <button id="tab-mujer" class="catalog-tab w-full justify-start text-left text-sm font-normal" type="button" role="tab" aria-selected="false" aria-controls="panel-mujer" tabindex="-1">Mujer</button>
+                            <button id="tab-casual" class="catalog-tab w-full justify-start text-left text-sm font-normal" type="button" role="tab" aria-selected="false" aria-controls="panel-casual" tabindex="-1">Lifestyle</button>
+                        </div>
+                    </nav>
+                </aside>
+                <div class="min-w-0">
+                    <div class="mb-3 flex justify-end gap-2 text-[10px] font-normal tracking-wide text-[#211f1b]">
+                        <button type="button" class="flex h-9 items-center gap-3 border border-[#e8e4dc] px-3 transition-colors hover:border-[#c7ad73]" aria-label="Ordenar productos destacados">DESTACADO <svg aria-hidden="true" viewBox="0 0 16 16" class="h-3 w-3" fill="none"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                        <button type="button" class="flex h-9 items-center gap-3 border border-[#e8e4dc] px-3 transition-colors hover:border-[#c7ad73]" aria-label="Filtrar productos">FILTRAR <svg aria-hidden="true" viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none"><path d="M2 4h12M4 8h8m-6 4h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button>
+                    </div>
             <section id="panel-hombre" role="tabpanel" aria-labelledby="tab-hombre">
                 <h3 class="sr-only">Ropa de hombre</h3>
                 <div class="grid grid-cols-2 gap-2 p-1 sm:gap-5 sm:p-5 lg:grid-cols-3 xl:grid-cols-4">
@@ -828,6 +833,56 @@
                     </article>
                 </div>
             </section>
+            <section id="panel-casual" role="tabpanel" aria-labelledby="tab-casual" hidden>
+                <div class="grid grid-cols-2 gap-2 p-1 sm:gap-5 sm:p-5 lg:grid-cols-3 xl:grid-cols-4">
+
+                    <article class="tarjeta watch-card" 
+                    data-id="indumentaria-mujer-vestido" 
+                    data-categoria="Indumentaria mujer" 
+                    data-imagen="" 
+                    data-imagenes="playera-verde-2.jpeg" 
+                    data-titulo="" 
+                    data-precios="$ 18,000" 
+                    data-marca="Auren" 
+                    data-talles="S,M,L,XL" 
+                    data-detalles="El toque que le falta a tu malla este verano, liviana, fresca y super canchera con estampado tropical con colores sobre fondo negro que combina con todo.">
+                        <img src="playera-verde.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Kimono playera</p><p class="watch-price border-gray-300 text-base">$ 18,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" 
+                    data-id="indumentaria-mujer-vestido" 
+                    data-categoria="Indumentaria mujer" 
+                    data-imagen="" 
+                    data-imagenes="playera-marron-2.jpeg" 
+                    data-titulo="" 
+                    data-precios="$ 18,000" 
+                    data-marca="Auren" 
+                    data-talles="S,M,L,XL" 
+                    data-detalles="El toque que le falta a tu malla este verano, liviana, fresca y super canchera con estampado tropical con colores sobre fondo negro que combina con todo.">
+                        <img src="playera-marron.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Kimono playera</p><p class="watch-price border-gray-300 text-base">$ 18,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" 
+                    data-id="indumentaria-mujer-vestido" 
+                    data-categoria="Indumentaria mujer" 
+                    data-imagen="" 
+                    data-imagenes="playera-roja-2.jpeg" 
+                    data-titulo="" 
+                    data-precios="$ 18,000" 
+                    data-marca="Auren" 
+                    data-talles="S,M,L,XL" 
+                    data-detalles="El toque que le falta a tu malla este verano, liviana, fresca y super canchera con estampado tropical con colores sobre fondo negro que combina con todo.">
+                        <img src="playera-roja.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Kimono playera</p><p class="watch-price border-gray-300 text-base">$ 18,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                </div>
+            </section>
+                </div>
+            </div>
+
         </section>
     </main>
 
