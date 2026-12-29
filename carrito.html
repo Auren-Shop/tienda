@@ -32,7 +32,7 @@
         .checkout-field input::placeholder { color: #b8b8b8; }
         #checkout-modal .text-white { color: #211f1b !important; }
         .checkout-field { display: flex; flex-direction: column; gap: .45rem; }
-        .checkout-field input { width: 100%; min-height: 2.75rem; border: 0; border-bottom: 1px solid rgba(255,255,255,.35); border-radius: 0; background: transparent; padding: .5rem .25rem; color: #fff; outline: none; transition: border-color .2s ease, color .2s ease; }
+        .checkout-field input { width: 100%; min-height: 2.75rem; border: 1px solid rgba(255,255,255,.35); border-radius: 0; background: transparent; padding: .5rem .25rem; color: #fff; outline: none; transition: border-color .2s ease, color .2s ease; }
         .checkout-field input::placeholder { color: #b8b8b8; }
         .checkout-field input:hover,
         .checkout-field input:focus { border-bottom-color: #8a6f3e; }
@@ -148,7 +148,7 @@
                 </div>
             </div>
 
-            <form id="checkout-form" class="flex flex-col gap-6 px-6 py-6 sm:px-8 bg-black">
+            <form id="checkout-form" class="flex flex-col gap-6 px-6 py-6 sm:px-8 bg-[#080808]">
             <section aria-labelledby="checkout-items-title">
                 <h3 id="checkout-items-title" class="mb-3 text-xs font-bold uppercase tracking-[.15em] text-white">Productos a comprar</h3>
                 <div id="checkout-items" class="grid max-h-60 gap-3 overflow-y-auto"></div>
@@ -191,7 +191,7 @@
                 <span class="text-sm text-[#aaa99f]">Total a pagar</span>
                 <strong id="checkout-total" class="text-lg text-[#f4d21f]">$0 ARS</strong>
             </div>
-            <button type="submit" class="self-start rounded-full bg-[#f4d21f] px-8 py-4 font-bold text-[#0b0b0a] transition hover:bg-[#ffe447]">Confirmar pedido</button>
+            <button type="submit" class="self-start bg-[#f4d21f] px-8 py-4 font-bold text-[#0b0b0a] transition hover:bg-[#ffe447]">Confirmar pedido</button>
             <p id="checkout-success" hidden class="border border-[#f4d21f]/40 p-4 text-center text-sm text-[#725a32]" role="status">Se preparó tu pedido en WhatsApp. Para enviarlo, confirma el mensaje desde WhatsApp.</p>
             <a id="checkout-whatsapp-link" hidden target="_blank" rel="noopener noreferrer" class="rounded-full border border-[#8a6f3e]/50 px-6 py-3 text-center font-bold text-[#725a32] transition hover:bg-[#eee5d5]">Abrir pedido en WhatsApp</a>
             </form>
