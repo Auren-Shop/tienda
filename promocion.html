@@ -1,1 +1,1248 @@
-<a href="indumentaria.html?producto=remera-mujer-elegante" aria-label="Ver Remera elegante">Ver producto: Remera elegante</a>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JHFYMGFPFD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-JHFYMGFPFD');
+</script>
+
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explorá la colección de indumentaria para hombre y mujer de Auren.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        display: ['Cormorant Garamond', 'serif'],
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        :root {
+            --ivory: #211f1b;
+            --muted: #716b61;
+            --accent: #8a6f3e;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: #fff;
+            color: var(--ivory);
+            font-family: Montserrat, sans-serif;
+        }
+        #catalog-header-bar {
+            background-color: #fff;
+            transition: background-color 220ms ease, backdrop-filter 220ms ease;
+            border-bottom: 1px solid gainsboro;
+        }
+        #catalog-header-bar.is-scrolled {
+            background-color: rgba(255, 255, 255, .94);
+            backdrop-filter: blur(4px);
+        }
+        h1, h2 { font-family: 'Cormorant Garamond', serif; }
+        .catalog-hero {
+            position: relative;
+            display: flex;
+            min-height: 18rem;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #211f1b;
+            isolation: isolate;
+        }
+        .catalog-hero::before {
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(12,12,12,.82), rgba(12,12,12,.48)),
+                linear-gradient(0deg, rgba(12,12,12,.34), transparent 65%);
+            content: '';
+        }
+        .catalog-hero > img {
+            position: absolute;
+            z-index: 0;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center 54%;
+        }
+        .catalog-hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 48rem;
+            padding: 3rem 1.5rem;
+            text-align: center;
+        }
+        .watch-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            overflow: hidden;
+            background: #fffaf1;
+            box-shadow: 0 8px 24px rgba(55,45,30,.06);
+            cursor: pointer;
+            transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+        }
+        .watch-card:hover, .watch-card:focus-visible {
+            border-color: rgba(138,111,62,.55);
+            box-shadow: 0 14px 34px rgba(55,45,30,.12);
+            transform: translateY(-4px);
+            outline: none;
+        }
+        .watch-image {
+            display: grid;
+            width: 100%;
+            height: 200px;
+            place-items: center;
+            border-bottom: 1px solid rgba(91,76,51,.14);
+            background: linear-gradient(145deg, #e9e2d6, #f8f4ec 62%, #ded3c0);
+            color: #716b61;
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-align: center;
+            text-transform: uppercase;
+        }
+        .watch-info {min-height: 5.5rem; padding: 1.1rem 1.2rem 1.25rem; background: white;}
+        .watch-product-image {
+            position: relative;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            padding: 0;
+            object-fit: cover;
+        }
+        
+        .watch-name {font-size: .9rem; font-weight: 600; }
+        .watch-price { margin-top: .45rem; color: black; font-size: .85rem; font-weight: 700; }
+        .watch-card-action {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            margin-top: .9rem;
+            color: var(--accent);
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+        .watch-card-action::after {
+            content: '→';
+            font-size: 1rem;
+            transition: transform .2s ease;
+        }
+        .watch-card:hover .watch-card-action::after { transform: translateX(4px); }
+        .catalog-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            border-bottom: 1px solid rgb(193, 185, 185);
+            background: transparent;
+            color: #20201f;
+            padding: .65rem .25rem;
+            font-size: .875rem;
+            font-weight: 400;
+            white-space: nowrap;
+            transition: color .2s ease;
+        }
+        .catalog-tab:hover,
+        .catalog-tab[aria-selected="true"] { color: #8a6f3e; }
+        .catalog-tab svg { width: .75rem; height: .75rem; }
+        .catalog-tab:focus-visible { outline: 2px solid #8a6f3e; outline-offset: 4px; }
+        .catalog-sidebar .catalog-tab { font-weight: 400; }
+        #product-page[hidden] { display: none; }
+        #product-page {
+            min-height: 100vh;
+            background: #fff;
+            color: #111;
+        }
+        .product-page-back {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .85rem 1rem;
+            border: 0;
+            background: transparent;
+            color: #222;
+            font-size: .8rem;
+            cursor: pointer;
+        }
+        .product-page-back::before { content: '←'; font-size: 1.2rem; }
+        #product-page .modal-layout {
+            display: grid;
+            width: min(100%, 78rem);
+            min-height: calc(100vh - 3rem);
+            height: auto;
+            margin: 0 auto;
+            grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr);
+        }
+        #product-page .modal-visual { min-height: 34rem; padding: 0; background: #eee; }
+        #product-page .modal-carousel { min-height: 0; border: 0; background: #eee; }
+        #product-page .modal-carousel img { padding: 0; object-fit: cover; }
+        #product-page .modal-copy { overflow: visible; padding: clamp(1.5rem, 4vw, 4rem); background: #fff; }
+        #product-page .modal-copy h2 { color: #111; font-family: Montserrat, sans-serif; font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 500; line-height: 1.2; }
+        #product-page .modal-label { color: #777; letter-spacing: .05em; }
+        #product-page .modal-price { color: #111; }
+        #product-page .modal-meta { border-color: #ddd; }
+        #product-page .modal-meta span,
+        #product-page .modal-description { color: #555; }
+        #product-page .modal-actions { margin-top: 1.5rem; }
+        #product-page .modal-actions button:first-child { border-color: #1c1c1c; border-radius: 0; color: #fff; background: #1c1c1c; }
+        #product-page .quantity-control { max-width: 20rem; }
+        #product-page [data-recommendation-category][hidden] { display: none; }
+        #product-page .size-option { min-width: 2.75rem; height: 2.75rem; padding: 0 .7rem; border: 1px solid #777; border-radius: .35rem; color: #222; background: #fff; font-size: .75rem; font-weight: 700; }
+        #product-page .size-option:hover { border-color: #222; color: #fff; background: #333; }
+        #product-page .size-option.selected { border-color: #8a6f3e; color: #fff; background: #8a6f3e; }
+        .modal-layout { display: grid; width: 100%; height: 100%; min-height: 0; grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr); }
+        .modal-visual { display: flex; min-width: 0; flex-direction: column; align-items: center; }
+        .modal-carousel { position: relative; width: 100%; flex: 1; overflow: hidden; }
+        .modal-carousel-track { display: flex; height: 100%; transition: transform .35s ease; }
+        .modal-carousel-track:empty::after {
+            display: grid;
+            flex: 0 0 100%;
+            min-height: 230px;
+            place-items: center;
+            color: #716b61;
+            content: 'Imagen pendiente de cargar';
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+        .modal-carousel img { display: block; flex: 0 0 100%; width: 100%; height: 100%; min-height: 230px; }
+        .carousel-control { position: absolute; z-index: 1; top: 50%; display: grid; width: 2.25rem; height: 2.25rem; place-items: center; border: 1px solid rgba(91,76,51,.28); border-radius: 50%; color: #211f1b; background: rgba(255,250,241,.9); transform: translateY(-50%); }
+        .carousel-control:hover { border-color: var(--accent); background: #e9e2d6; }
+        .carousel-control.anterior { left: .75rem; }
+        .carousel-control.siguiente { right: .75rem; }
+        .carousel-dots { position: absolute; bottom: .7rem; left: 50%; display: flex; gap: .4rem; transform: translateX(-50%); }
+        .carousel-dot { width: .4rem; height: .4rem; padding: 0; border: 0; border-radius: 50%; background: rgba(33,31,27,.35); }
+        .carousel-dot.active { background: var(--accent); }
+        .quantity-control { display: grid; width: 100%; grid-template-columns: auto 2.75rem 2.75rem 2.75rem; align-items: center; gap: .55rem; margin-top: .75rem; padding: .4rem; border: 1px solid rgba(91,76,51,.16); background: #fff; }
+        .quantity-control button, .quantity-control span { display: grid; width: 2.25rem; height: 2.25rem; place-items: center; }
+        .quantity-control button { border: 1px solid rgba(138,111,62,.5); color: var(--accent); background: #fff; font-size: 1.25rem; }
+        .quantity-control button:hover { color: #fffaf1; background: var(--accent); }
+        .quantity-control span { border-block: 1px solid rgba(91,76,51,.16); color: #64748b; font-weight: 700; }
+        .modal-copy { display: flex; min-width: 0; min-height: 0; flex-direction: column; overflow-y: auto; padding: 1.5rem; }
+        .modal-label { font-size: .7rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+        .modal-copy h2 { margin-top: .5rem; font-size: 2.4rem; line-height: .95; }
+        .modal-price { margin-top: .8rem; font-size: 1.1rem; font-weight: 700; }
+        .modal-meta { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: 1rem; padding: .75rem 0; border-block: 1px solid rgba(91,76,51,.14); }
+        .modal-meta span { display: block; margin-bottom: .25rem; font-size: .65rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+        .modal-description { margin-top: 1rem; font-size: .82rem; line-height: 1.55; }
+        .size-selector { margin-top: 1rem; }
+        .size-selector[hidden] { display: none; }
+        .size-selector h3 {
+            display: inline-flex;
+            align-items: center;
+            min-height: 2.5rem;
+            margin: 0 0 .65rem;
+            padding: .55rem .75rem;
+            border: 1px solid rgba(138,111,62,.75);
+            border-radius: .45rem;
+            color: #725a32;
+            background: rgba(138,111,62,.08);
+            box-shadow: 0 0 0 1px rgba(138,111,62,.12), 0 0 16px rgba(138,111,62,.3);
+            font: 700 .7rem Montserrat, sans-serif;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+        .size-options { display: flex; flex-wrap: wrap; gap: .45rem; }
+        .modal-actions { display: flex; gap: .5rem; margin-top: auto; padding-top: 1rem; }
+        .modal-actions button { flex: 1; padding: .65rem .8rem; border: 1px solid rgba(138,111,62,.55); border-radius: .5rem; font-size: .65rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+        .modal-actions button:first-child:disabled { cursor: not-allowed; opacity: .6; }
+        .promotion-purchase-dialog { width: min(92vw, 30rem); max-width: none; padding: 0; border: 1px solid #d8c9aa; color: #211f1b; background: #fffdf8; box-shadow: 0 24px 70px rgba(0,0,0,.28); }
+        .promotion-purchase-dialog::backdrop { background: rgba(20,18,15,.62); }
+        .promotion-purchase-content { padding: 1.5rem; }
+        .promotion-purchase-content h2 { margin: 0; font-size: 1.25rem; font-weight: 700; }
+        .promotion-purchase-content p { margin-top: .75rem; color: #5e584e; font-size: .9rem; line-height: 1.5; }
+        .promotion-purchase-actions { display: flex; justify-content: flex-end; gap: .75rem; margin-top: 1.5rem; }
+        .promotion-purchase-actions button, .promotion-purchase-actions a { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; padding: .7rem 1rem; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        .promotion-purchase-actions button { border: 1px solid #b9ad98; background: transparent; }
+        .promotion-purchase-actions a { color: #fff; background: #1c1c1c; text-decoration: none; }
+        .size-guide { margin-top: 1rem; border: 1px solid #e4e1db; background: #fff; }
+        .size-guide summary { display: flex; min-height: 2.75rem; align-items: center; justify-content: space-between; gap: .75rem; padding: .7rem .85rem; color: #252525; cursor: pointer; list-style: none; }
+        .size-guide summary::-webkit-details-marker { display: none; }
+        .size-guide summary::after { content: '+'; color: #8a6f3e; font-size: 1.2rem; }
+        .size-guide[open] summary::after { content: '−'; }
+        .size-guide-title { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+        .size-guide-units { display: inline-flex; gap: .2rem; padding: .2rem; border-radius: 999px; background: #f1f0ed; }
+        .size-guide-units button { min-width: 2rem; padding: .3rem .5rem; border: 0; border-radius: 999px; color: #555; background: transparent; font-size: .65rem; font-weight: 700; }
+        .size-guide-units button[aria-pressed="true"] { color: #fff; background: #242424; }
+        .size-guide-table-wrap { overflow-x: auto; padding: 0 .65rem .7rem; }
+        .size-guide-table { width: 100%; min-width: 27rem; border-collapse: collapse; text-align: center; font-size: .68rem; }
+        .size-guide-table th, .size-guide-table td { padding: .55rem .4rem; border: 1px solid #e7e7e7; white-space: nowrap; }
+        .size-guide-table thead th { color: #444; background: #f5f5f5; font-weight: 700; }
+        .size-guide-table tbody th { background: #f7f7f7; font-weight: 700; }
+        .size-guide-table tr:nth-child(3) td, .size-guide-table tr:nth-child(3) th { color: #a87536; font-weight: 700; }
+        .catalog-brand {
+            display: flex;
+            flex-direction: column;
+            gap: .1rem;
+            color: #211f1b;
+            text-decoration: none;
+        }
+        .catalog-brand-kicker {
+            color: #8a6f3e;
+            font-size: .58rem;
+            font-weight: 700;
+            letter-spacing: .24em;
+            line-height: 1;
+        }
+        .catalog-brand-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: .015em;
+            line-height: .95;
+        }
+        .catalog-brand-title span { color: #8a6f3e; }
+        @media (max-width: 640px) {
+            .catalog-brand-title { font-size: 1.7rem; }
+        }
+        @media (max-width: 640px) {
+            #product-page .product-page-back { padding-left: 1rem; }
+            #product-page .modal-layout { display: flex; min-height: 0; flex-direction: column; }
+            #product-page .modal-visual { min-height: 0; height: 16rem; padding: 0; }
+            #product-page .modal-carousel { height: 100%; min-height: 0; }
+            #product-page .modal-carousel img { min-height: 0; height: 100%; }
+            #product-page .modal-copy { padding: 1.25rem 1rem 2rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .watch-card, .modal-carousel-track { transition: none; }
+            .watch-card:hover, .watch-card:focus-visible { transform: none; }
+            #catalog-header-bar { transition: none; }
+        }
+        :root {
+            --ivory: #f4efe5;
+            --accent: #c7ad73;
+        }
+        body {
+            background: #fff;
+            color: #211f1b;
+        }
+        header {
+            border: 0 !important;
+            background: transparent !important;
+        }
+        #catalog-header-bar,
+        #catalog-header-bar.is-scrolled {
+            top: 0;
+            left: 50%;
+            width: 100%;
+            margin: 0;
+            padding: .65rem 1.25rem;
+            transform: translateX(-50%);
+            border-radius: 0;
+            background: white;
+            box-shadow: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+        #catalog-header-bar { color: #211f1b; }
+        #catalog-header-bar .site-brand { color: #211f1b; }
+        .catalog-brand { color: var(--ivory); }
+        .catalog-brand-kicker { color: var(--accent); }
+        .catalog-brand-title { color: var(--ivory); }
+        #catalog-header-bar a[aria-label="Carrito de compras"] {
+            border: 1px solid rgba(91,76,51,.2);
+            color: #211f1b;
+            background: transparent;
+        }
+        #catalog-header-bar a[aria-label="Carrito de compras"]:hover {
+            border-color: rgba(199,173,115,.48);
+            background: rgba(199,173,115,.12);
+        }
+        #catalog-header-bar a[aria-label="Carrito de compras"] img {
+            filter: brightness(0);
+        }
+        #catalog-header-bar #agregar-carrito {
+            border: 1px solid rgba(244,239,229,.24);
+            color: #e4c77e;
+            background: #111;
+        }
+        #catalog-header-bar a[aria-label="Volver a la tienda"] {
+            border: 1px solid rgba(91,76,51,.2);
+            color: #211f1b;
+            background: transparent;
+            box-shadow: none;
+        }
+        #catalog-header-bar a[aria-label="Volver a la tienda"]:hover {
+            border-color: rgba(199,173,115,.48);
+            color: #e4c77e;
+            background: rgba(199,173,115,.12);
+        }
+        .catalog-hero {
+            min-height: clamp(23rem, 42vw, 39rem);
+            background: #111;
+        }
+        .catalog-hero::before {
+            background: linear-gradient(90deg, rgba(8,8,8,.82), rgba(8,8,8,.38)),
+                linear-gradient(0deg, rgba(8,8,8,.64), transparent 72%);
+        }
+        .catalog-hero > img {
+            object-fit: cover;
+            filter: saturate(.78) contrast(1.04);
+        }
+        .catalog-hero-content > img {
+            filter: drop-shadow(0 8px 24px rgba(0,0,0,.36));
+        }
+        main {
+            background: #fff;
+        }
+        main > section > div:first-child {
+            border-bottom: 1px solid rgba(244,239,229,.1);
+        }
+        main > section > div:first-child > p:first-child {
+            color: var(--accent) !important;
+        }
+        main > section > div:first-child h2 {
+            color: var(--ivory) !important;
+        }
+        main > section > div:first-child > p:last-child {
+            color: rgba(244,239,229,.62) !important;
+        }
+        main > section > div[role="tablist"] {
+            width: fit-content;
+            max-width: 100%;
+            gap: .35rem;
+            padding: .35rem;
+            border: 0 !important;
+            border-radius: 9999px;
+            background: transparent;
+        }
+        .catalog-tab {
+            min-height: 2.8rem;
+            padding: .65rem 1.15rem;
+            color: #211f1b;
+            font-weight: 500;
+        }
+        .catalog-tab:hover,
+        .catalog-tab[aria-selected="true"] {
+            color: #8a6f3e;
+            background: rgba(199,173,115,.1);
+        }
+        .catalog-tab:focus-visible {
+            outline-color: var(--accent);
+        }
+      
+        .watch-card:hover,
+        .watch-card:focus-visible {
+            border-color: rgba(199,173,115,.55);
+            box-shadow: 0 18px 40px rgba(0,0,0,.34);
+        }
+        .watch-image,
+        .watch-product-image {
+            border-color: rgba(244,239,229,.1);
+            background: linear-gradient(145deg, #1d1d1d, #121212 65%, #202020);
+        }
+        .watch-price.text-green-500 { color: #c7ad73 !important; }
+        .watch-card-action { color: #d7bc7a; }
+        .size-selector h3 {
+            border-color: rgba(199,173,115,.48);
+            color: #e4c77e;
+            background: rgba(199,173,115,.08);
+            box-shadow: none;
+        }
+        footer {
+            border-color: rgba(244,239,229,.12) !important;
+            background: #080808 !important;
+        }
+        footer > div:last-child { border-color: rgba(244,239,229,.1) !important; }
+        @media (max-width: 640px) {
+            #catalog-header-bar,
+            #catalog-header-bar.is-scrolled {
+                top: .5rem;
+                width: calc(100% - 1rem);
+                padding: .55rem .8rem;
+                border-radius: 0;
+            }
+            .catalog-hero { min-height: 20rem; }
+            .catalog-hero-content { padding: 3rem 1rem 2rem; }
+            main > section > div[role="tablist"] { width: 100%; }
+            .catalog-tab { flex: 1; justify-content: center; padding-inline: .5rem; font-size: .82rem; }
+            #indumentaria-category-toolbar {
+                flex-direction: column-reverse;
+                align-items: stretch;
+                gap: .5rem;
+            }
+            #indumentaria-category-toolbar [role="tablist"] { width: 100%; }
+            #indumentaria-category-controls {
+                align-self: flex-end;
+                margin-left: 0;
+                flex-wrap: nowrap;
+            }
+        }
+    </style>
+    <title>Remera elegante | Auren</title>
+</head>
+<body class="antialiased">
+    <header class="border-b border-[#5b4c32]/15 bg-[#e9e2d6]">
+        <div id="catalog-header-bar" class="fixed top-0 left-0 z-50 w-full mx-auto flex flex-wrap items-center justify-between gap-5 px-4 py-4 sm:px-6 lg:px-8">
+            <a href="#" class="site-brand flex gap-2 text-sm tracking-tight text-brand-300 xl:ml-[70px]" aria-label="Auren Shop, inicio">
+                <span class="border-r border-slate-500 pr-2">AUREN</span>
+                <span class="">SHOP</span>
+            </a>
+            <a href="index.html" class="text-xs bg-slate-700 p-2 text-white sm:text-sm">Home</a>
+            <div class="ml-auto flex items-center gap-3">
+                <a href="carrito.html" aria-label="Carrito de compras" class="relative flex h-11 w-11 items-center justify-center !rounded-xl !border-white/15 p-2.5 transition-colors hover:!border-[#c7ad73] hover:!bg-white/10">
+                    <img src="bolsa-compra.png" class="h-5 w-5 invert" alt="">
+                    <span id="agregar-carrito" class="absolute -right-1 -top-1 min-w-5 rounded-full px-1 text-center text-[10px] font-bold leading-5 text-white" aria-live="polite">0</span>
+                </a>
+                <a href="index.html" aria-label="Volver a la tienda" title="Volver a la tienda" class="hidden h-11 w-fit cursor-pointer items-center justify-center !rounded-xl !border-white/15 !bg-white/5 !px-4 !text-sm !text-black !shadow-none transition-colors hover:!bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a6f3e] sm:inline-flex">
+                    Volver al inicio.
+                </a>
+            </div>
+        </div>
+        <section class="catalog-hero !hidden">
+            <img src="ropa.jpeg" alt="">
+            <div class="catalog-hero-content">
+                <img src="marca-auren.png" class="mx-auto mb-2 block h-28 w-full max-w-80 object-contain mix-blend-screen sm:h-36" alt="Marca Auren">
+                <p class="mb-2 text-xs font-bold uppercase tracking-[.25em] text-[#d5c5a8]">Colección seleccionada</p>
+                <h1 class="text-4xl font-bold leading-none text-[#fffaf1] sm:text-6xl">Estilo para cada día</h1>
+            </div>
+        </section>
+    </header>
+
+    <main>
+        <section class="mx-auto w-full px-2 pb-12 pt-24 sm:px-6 sm:pb-16 sm:pt-28 lg:px-8">
+            <header id="catalog-heading" class="mb-5 flex flex-col justify-between gap-3 border-b border-white/10 pb-4 sm:flex-row sm:items-center">
+                <div>
+                <p class="mb-1 text-[10px] font-normal tracking-normal text-[#716b61] sm:text-[11px]">Inicio <span class="px-1">/</span> Indumentaria</p>
+                <h2 class="text-xl font-medium uppercase tracking-wide text-[#211f1b] sm:text-2xl">Indumentaria</h2>
+                <p class="mt-1 max-w-xl text-xs leading-relaxed text-[#716b61]">Elegí una colección para explorar sus prendas.</p>
+                </div>
+            </header>
+
+            <div class="grid gap-7 lg:grid-cols-[13rem_minmax(0,1fr)] lg:items-start">
+                <aside class="catalog-sidebar h-full py-5 lg:sticky lg:top-24 border-r border-slate-300 lg:px-5" aria-label="Categorías de indumentaria">
+                    <p class="mb-3 text-[10px] font-normal uppercase tracking-[.2em] text-[#9a8355]">Explorá</p>
+                    <nav aria-label="Secciones de indumentaria">
+                        <div class="flex flex-col gap-1" role="tablist" aria-label="Secciones de indumentaria">
+                            <button id="tab-hombre" class="catalog-tab w-full justify-start text-left text-sm font-normal" type="button" role="tab" aria-selected="true" aria-controls="panel-hombre" tabindex="0">Hombre</button>
+                            <button id="tab-mujer" class="catalog-tab w-full justify-start text-left text-sm font-normal" type="button" role="tab" aria-selected="false" aria-controls="panel-mujer" tabindex="-1">Mujer</button>
+                            <button id="tab-casual" class="catalog-tab w-full justify-start text-left text-sm font-normal" type="button" role="tab" aria-selected="false" aria-controls="panel-casual" tabindex="-1">Lifestyle</button>
+                        </div>
+                    </nav>
+                </aside>
+                <div class="min-w-0">
+                    <div class="mb-3 flex justify-end gap-2 text-[10px] font-normal tracking-wide text-[#211f1b]">
+                        <button type="button" class="flex h-9 items-center gap-3 border border-[#e8e4dc] px-3 transition-colors hover:border-[#c7ad73]" aria-label="Ordenar productos destacados">DESTACADO <svg aria-hidden="true" viewBox="0 0 16 16" class="h-3 w-3" fill="none"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                        <button type="button" class="flex h-9 items-center gap-3 border border-[#e8e4dc] px-3 transition-colors hover:border-[#c7ad73]" aria-label="Filtrar productos">FILTRAR <svg aria-hidden="true" viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none"><path d="M2 4h12M4 8h8m-6 4h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button>
+                    </div>
+            <section id="panel-hombre" role="tabpanel" aria-labelledby="tab-hombre">
+                <h3 class="sr-only">Ropa de hombre</h3>
+                <div class="grid grid-cols-2 gap-2 p-1 sm:gap-5 sm:p-5 lg:grid-cols-3 xl:grid-cols-4">
+
+                    <article class="tarjeta watch-card" 
+                    data-id="indumentaria-hombre-abrigo" 
+                    data-categoria="Indumentaria hombre" 
+                    data-imagen="" 
+                    data-imagenes="" 
+                    data-titulo="Remera de algodon" 
+                    data-precios="$ 35,000" 
+                    data-marca="Auren" 
+                    data-talles="S,M,L,XL" 
+                    data-detalles="Remera blanca de corte amplio con detalle de línea y tipografía minimalista, un básico con onda para armar conjuntos limpios y actuales.">
+                        <img src="remera-nueva-linea.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remara whatever blanco</p><p class="watch-price text-base font-bold">$ 35,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" 
+                    data-id="indumentaria-hombre-abrigo" 
+                    data-categoria="Indumentaria hombre" 
+                    data-imagen="" 
+                    data-imagenes="" 
+                    data-titulo="Remera de algodon" 
+                    data-precios="$ 28,000" 
+                    data-marca="Auren" 
+                    data-talles="S,M,L,XL" 
+                    data-detalles="Remera de calce clásico en tono verde suave con estampa tipográfica al frente, fresca, versátil y fácil de combinar.">
+                        <img src="remera-nueva-milano.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remara Milano</p><p class="watch-price text-base font-bold">$ 28,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" 
+                    data-id="indumentaria-hombre-abrigo" 
+                    data-categoria="Indumentaria hombre" 
+                    data-imagen="" 
+                    data-imagenes="remera-nueva-gris-2.jpeg, remera-nueva-gris-3.jpeg" 
+                    data-titulo="Remera de algodon" 
+                    data-precios="$ 36,000" 
+                    data-marca="Auren" 
+                    data-talles="S,M,L,XL" 
+                    data-detalles="Remera amplia con acabado desgastado tipo acid wash y gráfica frontal, ideal para un look streetwear moderno y con carácter.">
+                        <img src="remera-nueva-gris.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remara gris oscura</p><p class="watch-price text-base font-bold">$ 36,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" 
+                    data-id="indumentaria-hombre-abrigo" 
+                    data-categoria="Indumentaria hombre" 
+                    data-imagen="" 
+                    data-imagenes="remera-nueva-bitage-2.jpeg" 
+                    data-titulo="Remera de algodon" 
+                    data-precios="$ 36,000" 
+                    data-marca="Auren" 
+                    data-talles="S,M,L,XL" 
+                    data-detalles="Remera oversize de estética urbana en gris suave con estampa minimalista en el pecho, cómoda y con mucha presencia para el día a día.">
+                        <img src="remera-nueva-bitage.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remara verde menta</p><p class="watch-price text-base font-bold">$ 36,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" 
+                    data-id="indumentaria-hombre-abrigo" 
+                    data-categoria="Indumentaria hombre" 
+                    data-imagen="" 
+                    data-imagenes="" 
+                    data-titulo="Remera de hombre" 
+                    data-precios="$ 30.700" 
+                    data-marca="Auren" 
+                    data-talles="S,M,L,XL" 
+                    data-detalles="Remera con cuello redondo color negra grisor con estampado de letras.">
+                        <img src="remera-hombre-hugg.png" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info">
+                            <p class="watch-name">Remera HUGG</p>
+                            <p class="watch-price border-gray-300 text-base">$ 30,700</p>
+                            <p class="watch-card-action">Ver producto</p>
+                        </div>
+                    </article>
+
+                    <article class="tarjeta watch-card" data-id="indumentaria-hombre-remera" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="" data-titulo="REMERAS" data-precios="$ 31.165" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Remera de manga corta con cuello redondo y estampado minimalista.">
+                        <img src="remera-hombre-marron.png" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Oversize Marrón</p><p class="watch-price border-gray-300 text-base">$ 31,165</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" data-id="indumentaria-hombre-abrigo" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="" data-titulo="REMERAS" data-precios="$ 38.450" data-marca="Auren" data-talles="S,M,L,XL" 
+                    data-detalles="Remera Polo a raya, formal, ceremonial, elegante para salidas de noches y eventos especiales, con tela de textura suave y colores vibrantes.">
+                        <img src="remera-hombre-con-cuello.png" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name text-sm">Remera polo, formal</p><p class="watch-price border-gray-300 text-base">$ 38,450</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" data-id="indumentaria-hombre-remera" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="" data-titulo="REMERAS" data-precios="$ 25.600" data-marca="Auren" data-talles="S,M,L,XL" 
+                    data-detalles="Remera de bloques de color vintage, cuello redondeado, super a la moda, calidad de tela suave con colores vibrantes.">
+                        <img src="remera-hombre-gris-black.png" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Raglan Gris</p><p class="watch-price border-gray-300 text-base">$ 25,600</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" data-id="indumentaria-hombre-remera" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="" data-titulo="REMERAS" data-precios="$ 29.510" data-marca="Auren" data-talles="S,M,L,XL" 
+                    data-detalles="Remeras casual de moda para hombre, cuello redondo de manga cortas, lavable a maquina, comoda en todo las estaciones e ideal para el uso diario, con tela de textura suave.">
+                        <img src="remeras-hombres-rayas.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera polo, casual</p><p class="watch-price border-gray-300 text-base">$ 29,510</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" data-id="indumentaria-hombre-remera" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="remeras-hombres-tres.jpeg" data-titulo="Set/3 Remeras" data-precios="$ 20.000" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Set de 3 remeras de manga corta con etiqueta casual. Tambien puedes conseguirla individualmente.">
+                        <img src="remera-casual.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera lisa oscura</p><p class="watch-price border-gray-300 text-base">$ 20,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" data-id="indumentaria-hombre-pantalon" 
+                    data-categoria="Indumentaria hombre" 
+                    data-imagen="" 
+                    data-imagenes="remera-hombre-paris-2.jpeg" 
+                    data-titulo="Remeras de algodon" 
+                    data-precios="$ 32,000" 
+                    data-marca="Auren" 
+                    data-talles="S,M,L,XL" 
+                    data-detalles="Sumá un toque moderno y minimalista a tu estilo diario. Esta remera blanca de corte oversize destaca por su estampa frontal geométrica con la inscripción PARIS.">
+                        <img src="remera-hombre-paris.png" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera Paris</p><p class="watch-price text-base font-bold">$ 32,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" data-id="indumentaria-hombre-camisa" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="" data-titulo="Camisa clásica" data-precios="Precio a definir" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Completá la descripción, los talles disponibles, el material y el precio de esta prenda.">
+                        <img src="remera-black.png" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera Black</p><p class="watch-price text-green-500 font-bold">Proximamente disponible</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" data-id="indumentaria-hombre-remera" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="" data-titulo="Remera básica" data-precios="Precio a definir" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Completá la descripción, los talles disponibles, el material y el precio de esta prenda.">
+                        <img src="remera-hombre-boos.png" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera Boos</p><p class="watch-price text-green-500 font-bold">Proximamente disponible</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" data-id="indumentaria-hombre-abrigo" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="" data-titulo="Abrigo de temporada" data-precios="Precio a definir" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Completá la descripción, los talles disponibles, el material y el precio de esta prenda.">
+                        <img src="remera-hombre-black-grisor.png" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Black grisor</p><p class="watch-price text-green-500 font-bold">Proximamente disponible</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="panel-mujer" role="tabpanel" aria-labelledby="tab-mujer" hidden>
+                <h3 id="remera-mujer" class="sr-only">Ropa de mujer</h3>
+                <div class="grid grid-cols-2 gap-2 p-1 sm:gap-5 sm:p-5 lg:grid-cols-3 xl:grid-cols-4">
+
+                    <article class="tarjeta watch-card" 
+                    data-id="indumentaria-mujer-vestido" 
+                    data-categoria="Indumentaria mujer" 
+                    data-imagen="" 
+                    data-imagenes="remera-mujer-elegante-2.jpeg, remera-mujer-elegante-3.jpeg, remera-mujer-elegante-4.jpeg" 
+                    data-titulo="Remera elegante" 
+                    data-precios="$ 35,000" 
+                    data-marca="Auren" 
+                    data-talles="S,M,L,XL" 
+                    data-detalles="Prenda de corte holgado con cuello polo, escote en V y franja contrastante en la manga, de estilo casual-elegante."
+                    data-promotion-product="remera-mujer-elegante">
+                        <img src="remera-mujer-elegante.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera collagica</p><p class="watch-price border-gray-300 text-base">$ 35,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" 
+                    data-id="indumentaria-mujer-vestido" 
+                    data-categoria="Indumentaria mujer" 
+                    data-imagen="" 
+                    data-imagenes="remera-mujer-faith-3.jpeg, remera-mujer-faith-2.jpeg" 
+                    data-titulo="Remera algodon" 
+                    data-precios="$ 28,000" 
+                    data-marca="Auren" 
+                    data-talles="S,M,L,XL" 
+                    data-detalles="Remera de estilo oversize con gran gráfica en la espalda, ideal para un look casual con mensaje.">
+                        <img src="remera-mujer-faith.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera faith overy</p><p class="watch-price border-gray-300 text-base">$ 28,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" 
+                    data-id="indumentaria-mujer-vestido" 
+                    data-categoria="Indumentaria mujer" 
+                    data-imagen="" 
+                    data-imagenes="remera-mujer-verde-2.jpeg, remera-mujer-verde-3.jpeg" 
+                    data-titulo="Remera algodon" 
+                    data-precios="$ 28,000" 
+                    data-marca="Auren" 
+                    data-talles="S,M,L,XL" 
+                    data-detalles="Remera de calce relajado en verde suave con estampa tipográfica en la espalda, cómoda y llamativa.">
+                        <img src="remera-mujer-verde.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera verde</p><p class="watch-price border-gray-300 text-base">$ 28,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" 
+                    data-id="indumentaria-mujer-vestido" 
+                    data-categoria="Indumentaria mujer" 
+                    data-imagen="" 
+                    data-imagenes="remera-mujer-crema-2.jpeg" 
+                    data-titulo="Remera algodon" 
+                    data-precios="$ 30,000" 
+                    data-marca="Auren" 
+                    data-talles="S,M,L,XL" 
+                    data-detalles="Remera amplia en tono crema con diseño fotográfico y tipografía al frente, de aire moderno y desenfadado.">
+                        <img src="remera-mujer-crema.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera overzise</p><p class="watch-price border-gray-300 text-base">$ 30,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" 
+                    data-id="indumentaria-mujer-vestido" 
+                    data-categoria="Indumentaria mujer" 
+                    data-imagen="" 
+                    data-imagenes="remera-mujer-rayas-2.jpeg, remera-mujer-rayas-3.jpeg" 
+                    data-titulo="Remera algodon" 
+                    data-precios="$ 30,000" 
+                    data-marca="Auren" 
+                    data-talles="S,M,L,XL" 
+                    data-detalles="Remera holgada de estilo casual con rayas horizontales y pequeño detalle bordado, práctica para el día a día.">
+                        <img src="remera-mujer-rayas.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera a rayas</p><p class="watch-price border-gray-300 text-base">$ 30,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" 
+                    data-id="indumentaria-mujer-vestido" 
+                    data-categoria="Indumentaria mujer" 
+                    data-imagen="" 
+                    data-imagenes="remera-mujer-california-2.jpeg, remera-mujer-california-3.jpeg" 
+                    data-titulo="Remera algodon" 
+                    data-precios="$ 30,000" 
+                    data-marca="Auren" 
+                    data-talles="S,M,L,XL" 
+                    data-detalles="Remera de estética vintage en tono rosa suave con gráfica frontal, cómoda y urbana.">
+                        <img src="remera-mujer-california.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera california</p><p class="watch-price border-gray-300 text-base">$ 30,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" data-id="indumentaria-mujer-vestido" 
+                    data-categoria="Indumentaria mujer" 
+                    data-imagen="" 
+                    data-imagenes="remera-mujer-ping-white-2.jpeg, remera-mujer-ping-white-3.jpeg" 
+                    data-titulo="Remera Color Block Geométrica" 
+                    data-precios="$22,623" 
+                    data-marca="Auren" 
+                    data-talles="S,M,L,XL" 
+                    data-detalles="Elevá tu look diario con esta remera de diseño moderno y versátil. Confeccionada en un tejido suave y liviano de excelente caída.">
+                        <img src="remera-mujer-ping-white.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera de ajuste regular</p><p class="watch-price border-gray-300 text-base">$ 22,623</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" 
+                    data-id="indumentaria-mujer-vestido" 
+                    data-categoria="Indumentaria mujer" 
+                    data-imagen="" 
+                    data-imagenes="" 
+                    data-titulo="Musculosas cortas (crop top)" 
+                    data-precios="$17,000" 
+                    data-marca="Auren" 
+                    data-talles="S,M,L,XL" 
+                    data-detalles="Musculosas de corte crop y cuello redondo, frescas y versátiles. Disponibles en tonos lisos neutros y versión a rayas, ideales para looks casuales de todos los días.">
+                        <img src="remera-negra.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera musculosa, oscura</p><p class="watch-price border-gray-300 text-base">$ 17,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" 
+                    data-id="indumentaria-mujer-vestido" 
+                    data-categoria="Indumentaria mujer" 
+                    data-imagen="" 
+                    data-imagenes="remera-raya-2.jpeg" 
+                    data-titulo="Remeras con manga doblada (tonos neutros)" 
+                    data-precios="$20,000" 
+                    data-marca="Auren" 
+                    data-talles="S,M,L,XL" 
+                    data-detalles="Remeras de calce relajado y cuello redondo con detalle de manga corta doblada. Su paleta en gris oscuro, gris melange y negro las vuelve básicas, cómodas y fáciles de combinar.">
+                        <img src="remera-raya.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera a rayas</p><p class="watch-price border-gray-300 text-base">$ 20,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" data-id="indumentaria-mujer-vestido" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="remera-bordo-2.jpeg" data-titulo="Remeras con manga doblada (bordo, rayas y negro)" data-precios="$20,000" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Remeras de silueta suelta y cuello redondo con manga corta doblada. Combinan un tono bordo intenso con estampado a rayas y negro clásico para sumar un toque distintivo al guardarropa diario.">
+                        <img src="remera-bordo.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera Bordo</p><p class="watch-price border-gray-300 text-base">$ 20,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" data-id="indumentaria-mujer-vestido" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="remera-oscura-2.jpeg" data-titulo="Remeras con manga doblada (bordo, rayas y negro)" data-precios="$20,000" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Remeras de silueta suelta y cuello redondo con manga corta doblada. Combinan un tono bordo intenso con estampado a rayas y negro clásico para sumar un toque distintivo al guardarropa diario.">
+                        <img src="remera-oscura.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera oscura</p><p class="watch-price border-gray-300 text-base">$ 20,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" data-id="indumentaria-mujer-vestido" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="remera-gris-oscura-2.jpeg" data-titulo="Remeras con manga doblada (bordo, rayas y negro)" data-precios="$20,000" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Remeras de silueta suelta y cuello redondo con manga corta doblada. Combinan un tono bordo intenso con estampado a rayas y negro clásico para sumar un toque distintivo al guardarropa diario.">
+                        <img src="remera-gris-oscura.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera gris oscura</p><p class="watch-price border-gray-300 text-base">$ 20,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" data-id="indumentaria-mujer-vestido" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="remera-gris-clara-2.jpeg" data-titulo="Remeras con manga doblada (bordo, rayas y negro)" data-precios="$20,000" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Remeras de silueta suelta y cuello redondo con manga corta doblada. Combinan un tono bordo intenso con estampado a rayas y negro clásico para sumar un toque distintivo al guardarropa diario.">
+                        <img src="remera-gris-clara.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera gris clara</p><p class="watch-price border-gray-300 text-base">$ 20,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" data-id="indumentaria-mujer-blusa" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="" data-titulo="Blusa clásica" data-precios="Precio a definir" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Completá la descripción, los talles disponibles, el material y el precio de esta prenda.">
+                        <img src="remera-mujer-lunar.png" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera Lunar</p><p class="watch-price text-green-500">Proximamente disponible</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+                    
+                    <article class="tarjeta watch-card" data-id="indumentaria-mujer-remera" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="" data-titulo="Remera básica" data-precios="Precio a definir" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Completá la descripción, los talles disponibles, el material y el precio de esta prenda.">
+                        <img src="remera-mujer-religion.png" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera Cristiano</p><p class="watch-price text-green-500">Proximamente disponible</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" data-id="indumentaria-mujer-pantalon" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="" data-titulo="Pantalón urbano" data-precios="Precio a definir" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Completá la descripción, los talles disponibles, el material y el precio de esta prenda.">
+                        <img src="remera-mujer-casual.png" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera Casual</p><p class="watch-price text-green-500">Proximamente disponible</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" data-id="indumentaria-mujer-vestido" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="" data-titulo="Vestido de temporada" data-precios="Precio a definir" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Completá la descripción, los talles disponibles, el material y el precio de esta prenda.">
+                        <img src="remera-mujer-vacaciones.png" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera Vacacional</p><p class="watch-price text-green-500">Proximamente disponible</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+                </div>
+            </section>
+            <section id="panel-casual" role="tabpanel" aria-labelledby="tab-casual" hidden>
+                <div class="grid grid-cols-2 gap-2 p-1 sm:gap-5 sm:p-5 lg:grid-cols-3 xl:grid-cols-4">
+
+                    <article class="tarjeta watch-card" 
+                    data-id="indumentaria-mujer-vestido" 
+                    data-categoria="Indumentaria mujer" 
+                    data-imagen="" 
+                    data-imagenes="playera-verde-2.jpeg" 
+                    data-titulo="" 
+                    data-precios="$ 18,000" 
+                    data-marca="Auren" 
+                    data-talles="S,M,L,XL" 
+                    data-detalles="El toque que le falta a tu malla este verano, liviana, fresca y super canchera con estampado tropical con colores sobre fondo negro que combina con todo.">
+                        <img src="playera-verde.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Kimono playera</p><p class="watch-price border-gray-300 text-base">$ 18,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" 
+                    data-id="indumentaria-mujer-vestido" 
+                    data-categoria="Indumentaria mujer" 
+                    data-imagen="" 
+                    data-imagenes="playera-marron-2.jpeg" 
+                    data-titulo="" 
+                    data-precios="$ 18,000" 
+                    data-marca="Auren" 
+                    data-talles="S,M,L,XL" 
+                    data-detalles="El toque que le falta a tu malla este verano, liviana, fresca y super canchera con estampado tropical con colores sobre fondo negro que combina con todo.">
+                        <img src="playera-marron.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Kimono playera</p><p class="watch-price border-gray-300 text-base">$ 18,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" 
+                    data-id="indumentaria-mujer-vestido" 
+                    data-categoria="Indumentaria mujer" 
+                    data-imagen="" 
+                    data-imagenes="playera-roja-2.jpeg" 
+                    data-titulo="" 
+                    data-precios="$ 18,000" 
+                    data-marca="Auren" 
+                    data-talles="S,M,L,XL" 
+                    data-detalles="El toque que le falta a tu malla este verano, liviana, fresca y super canchera con estampado tropical con colores sobre fondo negro que combina con todo.">
+                        <img src="playera-roja.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Kimono playera</p><p class="watch-price border-gray-300 text-base">$ 18,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                </div>
+            </section>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="mt-10 border-t border-white/10 bg-[#02090a] text-slate-700">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+            <div>
+                <span class="text-xl font-extrabold text-white">AUREN<span class="text-[#a78e68]">.</span></span>
+                <p class="mt-3 text-sm text-white">Tu tienda de accesorios de confianza. Estilo, calidad y buen precio.</p>
+            </div>
+            <div>
+                <h3 class="mb-3 font-semibold text-white">Enlaces</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html" class="text-white transition-colors hover:text-[#725a32]">Inicio</a></li>
+                    <li><a href="index.html#catalogos" class="text-white transition-colors hover:text-[#725a32]">Categorías</a></li>
+                    <li><a href="index.html#destacados" class="text-white transition-colors hover:text-[#725a32]">Productos</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="mb-3 font-semibold text-white">Ayuda</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html#newsletter-title" class="text-white transition-colors hover:text-[#725a32]">Envíos</a></li>
+                    <li><a href="index.html#newsletter-title" class="text-white transition-colors hover:text-[#725a32]">Devoluciones</a></li>
+                    <li><a href="index.html#newsletter-title" class="text-white transition-colors hover:text-[#725a32]">Contacto</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="mb-3 font-semibold text-white">Seguinos</h3>
+                <div class="flex gap-3">
+                    <a href="https://www.instagram.com/auren.accesorio.estilo?utm_source=qr&knvt=OHl0a3hrZXdxaHI4" aria-label="Instagram" class="flex h-9 w-9 items-center justify-center rounded-full border border-white bg-white/5 text-white transition-colors hover:bg-[#725a32] hover:text-slate-950">IG</a>
+                    <a href="#" aria-label="Facebook" class="flex h-9 w-9 items-center justify-center rounded-full border border-white bg-white/5 text-white transition-colors hover:bg-[#725a32] hover:text-slate-950">FB</a>
+                    <a href="#" aria-label="Twitter" class="flex h-9 w-9 items-center justify-center rounded-full border border-white bg-white/5 text-white transition-colors hover:bg-[#725a32] hover:text-slate-950">X</a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-black/40 py-4 text-center text-sm text-slate-600">
+            © 2026 Tienda. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <section id="product-page" aria-labelledby="titulo" aria-describedby="detalles" hidden>
+        <a href="#" class="flex gap-2 text-sm tracking-tight text-brand-300 xl:ml-[70px] mt-6" aria-label="Auren Shop, inicio">
+            <span class="border-r border-slate-500 pr-2">AUREN</span>
+            <span class="">SHOP</span>
+        </a>
+        <button type="button" class="product-page-back" id="product-page-back">Volver a indumentaria</button>
+        <div class="modal-layout">
+            <div class="modal-visual">
+                <div class="modal-carousel" aria-label="Galería del producto">
+                    <div class="modal-carousel-track" id="modal-carousel-track"></div>
+                    <button type="button" class="carousel-control anterior" aria-label="Imagen anterior">❮</button>
+                    <button type="button" class="carousel-control siguiente" aria-label="Imagen siguiente">❯</button>
+                    <div class="carousel-dots" id="carousel-dots" aria-label="Seleccionar imagen"></div>
+                </div>
+              
+            </div>
+            <div class="modal-copy">
+                <p class="modal-label">Detalle del producto</p>
+                <h2 id="titulo"></h2>
+                <p class="modal-price" id="precios"></p>
+                <div class="modal-meta">
+                    <p><span>Marca</span><strong id="marca"></strong></p>
+                    <p><span>Categoría</span><strong id="product-category">Indumentaria</strong></p>
+                </div>
+
+                <div class="quantity-control">
+                    <h4>Cantidad</h4>
+                    <button type="button" class="query-min" aria-label="Disminuir cantidad">-</button>
+                    <span class="query-numer text-slate-500">1</span>
+                    <button type="button" class="query-max" aria-label="Aumentar cantidad">+</button>
+                </div>
+                <p class="modal-description" id="detalles"></p>
+                <div class="size-selector" id="size-selector" hidden>
+                    <h3>Seleccioná un talle</h3>
+                    <div class="size-options" id="size-options"></div>
+                </div>
+                <details class="size-guide" open>
+                    <summary>
+                        <span class="size-guide-title">Guía de talles</span>
+                        <span class="size-guide-units" role="group" aria-label="Unidad de medida">
+                            <button type="button" data-size-unit="cm" aria-pressed="true">cm</button>
+                            <button type="button" data-size-unit="in" aria-pressed="false">in</button>
+                        </span>
+                    </summary>
+                    <div class="size-guide-table-wrap">
+                        <table class="size-guide-table">
+                            <caption class="sr-only">Medidas corporales por talle</caption>
+                            <thead>
+                                <tr><th scope="col">Talla</th><th scope="col">Altura</th><th scope="col">Pecho</th><th scope="col">Cintura</th><th scope="col">Caderas</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">XS</th><td data-cm="160-165">160–165</td><td data-cm="82-86">82–86</td><td data-cm="62-66">62–66</td><td data-cm="87-91">87–91</td></tr>
+                                <tr><th scope="row">S</th><td data-cm="165-170">165–170</td><td data-cm="86-90">86–90</td><td data-cm="66-70">66–70</td><td data-cm="91-95">91–95</td></tr>
+                                <tr><th scope="row">M</th><td data-cm="165-170">165–170</td><td data-cm="90-94">90–94</td><td data-cm="70-74">70–74</td><td data-cm="95-99">95–99</td></tr>
+                                <tr><th scope="row">L</th><td data-cm="170-175">170–175</td><td data-cm="94-100">94–100</td><td data-cm="74-80">74–80</td><td data-cm="99-105">99–105</td></tr>
+                                <tr><th scope="row">XL</th><td data-cm="170-175">170–175</td><td data-cm="100-106">100–106</td><td data-cm="80-86">80–86</td><td data-cm="105-111">105–111</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+                <div class="modal-actions">
+                    <button type="button">Agregar al carrito</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="mx-auto w-full max-w-[90rem] px-4 py-6 sm:px-6 sm:py-8 lg:px-12" aria-labelledby="related-products-title">
+            <div class="mb-5 border-b border-[#e8e4dc] pb-3">
+                <p class="mb-1 text-[10px] font-semibold uppercase tracking-[.2em] text-[#9a8355]">Selección Auren</p>
+                <h2 id="related-products-title" class="font-sans text-base font-semibold text-[#211f1b] sm:text-xl">Más estilos que te pueden interesar</h2>
+            </div>
+            <div class="related-products-grid grid grid-cols-2 gap-4 sm:grid-cols-[repeat(3,minmax(0,12rem))] lg:grid-cols-[repeat(4,minmax(0,12rem))]" data-recommendation-category="Indumentaria hombre">
+                 <article class="tarjeta watch-card !max-w-[14rem] !justify-self-center !shadow-sm transition hover:-translate-y-1 hover:!shadow-lg" 
+                    data-id="indumentaria-hombre-abrigo" 
+                    data-categoria="Indumentaria hombre" 
+                    data-imagen="" 
+                    data-imagenes="" 
+                    data-titulo="Remera de algodon" 
+                    data-precios="$ 28,000" 
+                    data-marca="Auren" 
+                    data-talles="S,M,L,XL" 
+                    data-detalles="Remera de calce clásico en tono verde suave con estampa tipográfica al frente, fresca, versátil y fácil de combinar.">
+                        <img src="remera-nueva-milano.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remara Milano</p><p class="watch-price text-base font-bold">$ 28,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card !max-w-[14rem] !justify-self-center !shadow-sm transition hover:-translate-y-1 hover:!shadow-lg" 
+                    data-id="indumentaria-hombre-abrigo" 
+                    data-categoria="Indumentaria hombre" 
+                    data-imagen="" 
+                    data-imagenes="remera-nueva-gris-2.jpeg, remera-nueva-gris-3.jpeg" 
+                    data-titulo="Remera de algodon" 
+                    data-precios="$ 36,000" 
+                    data-marca="Auren" 
+                    data-talles="S,M,L,XL" 
+                    data-detalles="Remera amplia con acabado desgastado tipo acid wash y gráfica frontal, ideal para un look streetwear moderno y con carácter.">
+                        <img src="remera-nueva-gris.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remara gris oscura</p><p class="watch-price text-base font-bold">$ 36,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card !max-w-[14rem] !justify-self-center !shadow-sm transition hover:-translate-y-1 hover:!shadow-lg" 
+                    data-id="indumentaria-hombre-abrigo" 
+                    data-categoria="Indumentaria hombre" 
+                    data-imagen="" 
+                    data-imagenes="remera-nueva-bitage-2.jpeg" 
+                    data-titulo="Remera de algodon" 
+                    data-precios="$ 36,000" 
+                    data-marca="Auren" 
+                    data-talles="S,M,L,XL" 
+                    data-detalles="Remera oversize de estética urbana en gris suave con estampa minimalista en el pecho, cómoda y con mucha presencia para el día a día.">
+                        <img src="remera-nueva-bitage.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remara verde menta</p><p class="watch-price text-base font-bold">$ 36,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+                    <article class="tarjeta watch-card" data-id="indumentaria-hombre-remera" data-categoria="Indumentaria hombre" data-imagen="" data-imagenes="remeras-hombres-tres.jpeg" data-titulo="Set/3 Remeras" data-precios="$ 15.000" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Set de 3 remeras de manga corta con etiqueta casual. Tambien puedes conseguirla individualmente.">
+                        <img src="remera-casual.jpeg" alt="Imagen pendiente de cargar" class="watch-product-image">
+                        <div class="watch-info"><p class="watch-name">Remera lisa oscura</p><p class="watch-price border-gray-300 text-base">$ 20,000</p><p class="watch-card-action">Ver producto</p></div>
+                    </article>
+
+            </div>
+            <div class="related-products-grid grid grid-cols-2 gap-4 sm:grid-cols-[repeat(3,minmax(0,12rem))]" data-recommendation-category="Indumentaria mujer" hidden>
+                <article class="tarjeta watch-card !max-w-[14rem] !justify-self-center !shadow-sm transition hover:-translate-y-1 hover:!shadow-lg" data-id="indumentaria-mujer-elegante" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="remera-mujer-elegante-2.jpeg, remera-mujer-elegante-3.jpeg, remera-mujer-elegante-4.jpeg" data-titulo="Remera elegante" data-precios="$ 35,000" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Prenda de corte holgado con cuello polo, escote en V y franja contrastante en la manga, de estilo casual-elegante.">
+                    <img src="remera-mujer-elegante.jpeg" alt="Remera elegante para mujer" class="watch-product-image">
+                    <div class="watch-info"><p class="watch-name">Remera collagica</p><p class="watch-price text-base font-bold">$ 35,000</p><p class="watch-card-action">Ver producto</p></div>
+                </article>
+                <article class="tarjeta watch-card !max-w-[14rem] !justify-self-center !shadow-sm transition hover:-translate-y-1 hover:!shadow-lg" data-id="indumentaria-mujer-faith" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="remera-mujer-faith-3.jpeg, remera-mujer-faith-2.jpeg" data-titulo="Remera algodon" data-precios="$ 28,000" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Remera de estilo oversize con gran gráfica en la espalda, ideal para un look casual con mensaje.">
+                    <img src="remera-mujer-faith.jpeg" alt="Remera Faith para mujer" class="watch-product-image">
+                    <div class="watch-info"><p class="watch-name">Remera faith overy</p><p class="watch-price text-base font-bold">$ 28,000</p><p class="watch-card-action">Ver producto</p></div>
+                </article>
+                <article class="tarjeta watch-card !max-w-[14rem] !justify-self-center !shadow-sm transition hover:-translate-y-1 hover:!shadow-lg" data-id="indumentaria-mujer-verde" data-categoria="Indumentaria mujer" data-imagen="" data-imagenes="remera-mujer-verde-2.jpeg, remera-mujer-verde-3.jpeg" data-titulo="Remera algodon" data-precios="$ 28,000" data-marca="Auren" data-talles="S,M,L,XL" data-detalles="Remera de calce relajado en verde suave con estampa tipográfica en la espalda, cómoda y llamativa.">
+                    <img src="remera-mujer-verde.jpeg" alt="Remera verde para mujer" class="watch-product-image">
+                    <div class="watch-info"><p class="watch-name">Remera verde</p><p class="watch-price text-base font-bold">$ 28,000</p><p class="watch-card-action">Ver producto</p></div>
+                </article>
+            </div>
+
+        </section>
+        <footer class="w-full border-t border-white/10 bg-[#02090a] text-white">
+            <div class="mx-auto grid w-full max-w-7xl grid-cols-1 gap-8 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:px-8">
+                <div>
+                    <a href="index.html" class="inline-block text-xl font-extrabold tracking-wide text-white" aria-label="Auren, inicio">AUREN<span class="text-[#a78e68]">.</span></a>
+                    <p class="mt-3 max-w-sm text-sm leading-relaxed text-slate-300">Tu tienda de accesorios de confianza. Estilo, calidad y buen precio.</p>
+                </div>
+                <nav aria-label="Enlaces del pie de página">
+                    <h3 class="mb-3 font-semibold text-white">Enlaces</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html" class="text-slate-300 transition-colors hover:text-[#a78e68]">Inicio</a></li>
+                        <li><a href="index.html#catalogos" class="text-slate-300 transition-colors hover:text-[#a78e68]">Categorías</a></li>
+                        <li><a href="index.html#destacados" class="text-slate-300 transition-colors hover:text-[#a78e68]">Productos</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="border-t border-white/10 px-4 py-4 text-center text-xs text-slate-400 sm:text-sm">© 2026 Tienda. Todos los derechos reservados.</div>
+        </footer>
+    </section>
+
+    <dialog id="promotion-purchase-dialog" class="promotion-purchase-dialog" aria-labelledby="promotion-purchase-title">
+        <div class="promotion-purchase-content">
+            <h2 id="promotion-purchase-title">Compra directa</h2>
+            <p id="promotion-purchase-summary"></p>
+            <div class="promotion-purchase-actions">
+                <button id="promotion-purchase-close" type="button">Seguir viendo</button>
+                <a id="promotion-purchase-whatsapp" href="#" target="_blank" rel="noopener noreferrer">Continuar por WhatsApp</a>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="funciones.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const catalogHeader = document.getElementById('catalog-header-bar');
+            const updateCatalogHeader = () => {
+                catalogHeader.classList.toggle('is-scrolled', window.scrollY > 8);
+            };
+            window.addEventListener('scroll', updateCatalogHeader, { passive: true });
+            updateCatalogHeader();
+
+            const tabs = [...document.querySelectorAll('[role="tab"]')];
+
+            const selectTab = (tab) => {
+                tabs.forEach((item) => {
+                    const selected = item === tab;
+                    item.setAttribute('aria-selected', String(selected));
+                    item.tabIndex = selected ? 0 : -1;
+                    document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+                });
+            };
+
+            tabs.forEach((tab, index) => {
+                tab.addEventListener('click', () => selectTab(tab));
+                tab.addEventListener('keydown', (event) => {
+                    let nextIndex = index;
+                    if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+                    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+                    else if (event.key === 'Home') nextIndex = 0;
+                    else if (event.key === 'End') nextIndex = tabs.length - 1;
+                    else return;
+
+                    event.preventDefault();
+                    tabs[nextIndex].focus();
+                    selectTab(tabs[nextIndex]);
+                });
+            });
+
+            if (window.location.hash === '#remera-mujer') {
+                const womenTab = document.getElementById('tab-mujer');
+                const womenPanel = document.getElementById('panel-mujer');
+                if (womenTab && womenPanel) {
+                    selectTab(womenTab);
+                    requestAnimationFrame(() => womenPanel.scrollIntoView({ block: 'start' }));
+                }
+            }
+
+            document.querySelectorAll('.tarjeta').forEach((card) => {
+                const category = card.dataset.categoria;
+                const updateProductModal = () => {
+                    document.getElementById('product-category').textContent = category;
+                    document.querySelectorAll('#product-page [data-recommendation-category]').forEach((group) => {
+                        group.hidden = group.dataset.recommendationCategory !== category;
+                    });
+                    const addButton = document.querySelector('.modal-actions button[type="button"]');
+                    const hasPrice = card.dataset.precios !== 'Precio a definir';
+                    const needsSize = Boolean(card.dataset.talles);
+                    const hasSize = Boolean(document.querySelector('.size-option.selected'));
+                    addButton.disabled = !hasPrice || (needsSize && !hasSize);
+                    addButton.textContent = !hasPrice
+                        ? 'Precio pendiente'
+                        : needsSize && !hasSize
+                            ? 'Elegí un talle'
+                            : 'Agregar al carrito';
+                };
+                card.addEventListener('click', updateProductModal);
+                card.addEventListener('keydown', (event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        updateProductModal();
+                    }
+                });
+            });
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelector('[data-promotion-product="remera-mujer-elegante"]')?.click();
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const addButton = document.querySelector('#product-page .modal-actions button[type="button"]');
+            const dialog = document.getElementById('promotion-purchase-dialog');
+            const summary = document.getElementById('promotion-purchase-summary');
+            const whatsappLink = document.getElementById('promotion-purchase-whatsapp');
+            const closeButton = document.getElementById('promotion-purchase-close');
+            const unitButtons = document.querySelectorAll('[data-size-unit]');
+            const sizeCells = document.querySelectorAll('.size-guide-table [data-cm]');
+
+            unitButtons.forEach((button) => {
+                button.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    const unit = button.dataset.sizeUnit;
+                    unitButtons.forEach((option) => option.setAttribute('aria-pressed', String(option === button)));
+                    sizeCells.forEach((cell) => {
+                        const cmRange = cell.dataset.cm.split('-').map(Number);
+                        cell.textContent = unit === 'cm'
+                            ? cmRange.join('–')
+                            : cmRange.map((value) => (Math.round(value / 2.54 * 10) / 10).toString()).join('–');
+                    });
+                });
+            });
+
+            addButton?.addEventListener('click', (event) => {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+
+                const name = document.getElementById('titulo').textContent.trim();
+                const price = document.getElementById('precios').textContent.trim();
+                const quantity = document.querySelector('.query-numer').textContent.trim();
+                const size = document.querySelector('.size-option.selected')?.textContent.trim() || '';
+                const sizeText = size ? ` · Talle ${size}` : '';
+                summary.textContent = `${name} · ${price} · Cantidad: ${quantity}${sizeText}. Se abrirá WhatsApp para coordinar la compra.`;
+
+                const message = [
+                    'Hola, quiero comprar directamente este producto en Auren.',
+                    `Producto: ${name}`,
+                    `Precio: ${price}`,
+                    `Cantidad: ${quantity}`,
+                    ...(size ? [`Talle: ${size}`] : [])
+                ].join('\n');
+                whatsappLink.href = `https://wa.me/5493516137651?text=${encodeURIComponent(message)}`;
+                dialog.showModal();
+            }, true);
+
+            closeButton?.addEventListener('click', () => dialog.close());
+            dialog?.addEventListener('click', (event) => {
+                if (event.target === dialog) dialog.close();
+            });
+        });
+    </script>
+</body>
+</html>

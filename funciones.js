@@ -142,12 +142,6 @@ tarjetas.forEach(tarjeta => {
     })
 })
 
-const productoSolicitado = new URLSearchParams(window.location.search).get('producto')
-if (productoSolicitado) {
-    const tarjetaDirecta = [...tarjetas].find(tarjeta => tarjeta.dataset.linkId === productoSolicitado)
-    tarjetaDirecta?.click()
-}
-
 addToCartButton.addEventListener('click', () => {
     if (tarjetaActual?.dataset.talles && !talleSeleccionado) return
     const cart = readCart()
